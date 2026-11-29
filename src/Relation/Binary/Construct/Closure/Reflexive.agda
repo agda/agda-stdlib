@@ -14,42 +14,53 @@ open import Function.Base using (_∋_)
 open import Relation.Binary.Core using (Rel; _=[_]⇒_; _⇒_)
 open import Relation.Binary.Definitions using (Reflexive)
 open import Relation.Binary.Construct.Constant.Core using (Const)
-open import Relation.Binary.PropositionalEquality.Core using (_≡_ ; refl)
+import Relation.Binary.Construct.StrictToNonStrict
+  as StrictToNonStrict
+open import Relation.Binary.PropositionalEquality.Core as ≡
+  using (_≡_)
 
 private
   variable
     a ℓ ℓ₁ ℓ₂ : Level
     A B : Set a
+    x y : A
 
 ------------------------------------------------------------------------
 -- Definition
 
-data ReflClosure {A : Set a} (_∼_ : Rel A ℓ) : Rel A (a ⊔ ℓ) where
-  refl : Reflexive (ReflClosure _∼_)
-  [_]  : ∀ {x y} (x∼y : x ∼ y) → ReflClosure _∼_ x y
+module _ {a ℓ} {A : Set a} (R : Rel A ℓ) where
+
+  open module R≡ = StrictToNonStrict (_≡_ {A = A}) R public
+    using ()
+    renaming (_≤_ to ReflClosure; ≤-strict to [_])
+  pattern refl = R≡.≤-reflexive ≡.refl
 
 ------------------------------------------------------------------------
 -- Operations
 
 map : ∀ {R : Rel A ℓ₁} {S : Rel B ℓ₂} {f : A → B} →
       R =[ f ]⇒ S → ReflClosure R =[ f ]⇒ ReflClosure S
+
 map R⇒S [ xRy ] = [ R⇒S xRy ]
-map R⇒S refl    = refl
+map R⇒S refl = refl
 
 ------------------------------------------------------------------------
 -- Properties
 
+module _ {R : Rel A ℓ} where
+
+-- The reflexive closure is reflexive.
+  reflexive : _≡_ ⇒ ReflClosure R
+  reflexive ≡.refl = refl
+
 -- The reflexive closure has no effect on reflexive relations.
-drop-refl : {R : Rel A ℓ} → Reflexive R → ReflClosure R ⇒ R
-drop-refl rfl [ xRy ] = xRy
-drop-refl rfl refl    = rfl
+  drop-refl : Reflexive R → ReflClosure R ⇒ R
+  drop-refl rfl [ xRy ] = xRy
+  drop-refl rfl refl    = rfl
 
-reflexive : {R : Rel A ℓ} → _≡_ ⇒ ReflClosure R
-reflexive refl = refl
-
-[]-injective : {R : Rel A ℓ} → ∀ {x y p q} →
-               (ReflClosure R x y ∋ [ p ]) ≡ [ q ] → p ≡ q
-[]-injective refl = refl
+  []-injective : ∀ {p q} →
+                 (ReflClosure R x y ∋ [ p ]) ≡ [ q ] → p ≡ q
+  []-injective ≡.refl = ≡.refl
 
 ------------------------------------------------------------------------
 -- Example usage

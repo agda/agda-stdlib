@@ -9,7 +9,7 @@
 module Data.Char.Properties where
 
 open import Data.Bool.Base using (Bool)
-open import Data.Char.Base as Char using (Char; _≈_; _≉_; _<_; _≤_; toℕ)
+open import Data.Char.BaseALT as Char using (Char; _≈_; _≉_; _<_; _≤_; toℕ)
 import Data.Nat.Base as ℕ using (ℕ; _<_; _≤_)
 import Data.Nat.Properties as ℕ
   using (_<?_; <-cmp; <-isStrictPartialOrder; <-isStrictTotalOrder
@@ -21,10 +21,10 @@ open import Relation.Nullary using (¬_; yes; no)
 open import Relation.Nullary.Decidable using (map′; isYes)
 open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; StrictPartialOrder; StrictTotalOrder; Preorder
+  using (Setoid; DecSetoid; StrictPartialOrder; DecStrictPartialOrder; StrictTotalOrder; Preorder
         ; Poset; DecPoset)
 open import Relation.Binary.Structures
-  using (IsDecEquivalence; IsStrictPartialOrder; IsStrictTotalOrder
+  using (IsDecEquivalence; IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictTotalOrder
         ; IsPreorder; IsPartialOrder; IsDecPartialOrder; IsEquivalence)
 open import Relation.Binary.Definitions
   using (Decidable; DecidableEquality; Trichotomous; Irreflexive
@@ -34,10 +34,10 @@ import Relation.Binary.Construct.On as On
   using (setoid; decSetoid
         ; decidable; transitive; asymmetric; isStrictPartialOrder
         ; isStrictTotalOrder; strictPartialOrder; strictTotalOrder)
-import Relation.Binary.Construct.Closure.Reflexive as Refl
+import Relation.Binary.Construct.Closure.ReflexiveALT as Refl
   using (reflexive)
-import Relation.Binary.Construct.Closure.Reflexive.Properties as Refl
-  using (trans; antisym; decidable)
+import Relation.Binary.Construct.Closure.Reflexive.PropertiesALT as Refl
+  using (trans; antisym; decidable; isDecPartialOrder)
 open import Relation.Binary.PropositionalEquality.Core as ≡
   using (_≡_; _≢_; refl; cong; sym; trans; subst)
 import Relation.Binary.PropositionalEquality.Properties as ≡ using
@@ -73,14 +73,13 @@ infix 4 _≡?_
 _≡?_ : DecidableEquality Char
 x ≡? y = map′ ≈⇒≡ ≈-reflexive (x ≈? y)
 
-setoid : Setoid _ _
-setoid = ≡.setoid Char
-
 decSetoid : DecSetoid _ _
 decSetoid = ≡.decSetoid _≡?_
 
-isDecEquivalence : IsDecEquivalence _≡_
-isDecEquivalence = ≡.isDecEquivalence _≡?_
+-- re-export sub-bundles/structures
+
+open DecSetoid decSetoid public
+  using (setoid; isDecEquivalence)
 
 ------------------------------------------------------------------------
 -- Boolean equality test.
@@ -109,11 +108,13 @@ private
 ------------------------------------------------------------------------
 -- Properties of _≈ᵢ_
 
-≈ᵢ-setoid : Setoid _ _
-≈ᵢ-setoid = On.setoid setoid Char.toLower
-
 ≈ᵢ-decSetoid : DecSetoid _ _
 ≈ᵢ-decSetoid = On.decSetoid decSetoid Char.toLower
+
+-- re-export sub-bundles/structures
+open DecSetoid ≈ᵢ-decSetoid public
+  using ()
+  renaming (setoid to ≈ᵢ-setoid)
 
 ------------------------------------------------------------------------
 -- Properties of _<_
@@ -146,6 +147,13 @@ _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
                   , (λ {c} → ≡.subst (c <_))
   }
 
+<-isDecStrictPartialOrder : IsDecStrictPartialOrder _≡_ _<_
+<-isDecStrictPartialOrder = record
+  { isStrictPartialOrder = <-isStrictPartialOrder
+  ; _≈?_ = _≡?_
+  ; _<?_ = _<?_
+  }
+
 <-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
 <-isStrictTotalOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
@@ -157,6 +165,11 @@ _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
+<-decStrictPartialOrder : DecStrictPartialOrder _ _ _
+<-decStrictPartialOrder = record
+  { isDecStrictPartialOrder = <-isDecStrictPartialOrder
+  }
+
 <-strictTotalOrder : StrictTotalOrder _ _ _
 <-strictTotalOrder = record
   { isStrictTotalOrder = <-isStrictTotalOrder
@@ -165,47 +178,23 @@ _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
 ------------------------------------------------------------------------
 -- Properties of _≤_
 
-infix 4 _≤?_
-_≤?_ : Decidable _≤_
-_≤?_ = Refl.decidable <-cmp
-
-≤-reflexive : _≡_ ⇒ _≤_
-≤-reflexive = Refl.reflexive
-
-≤-trans : Transitive _≤_
-≤-trans = Refl.trans (λ {a} {b} {c} → <-trans {a} {b} {c})
-
-≤-antisym : Antisymmetric _≡_ _≤_
-≤-antisym = Refl.antisym _≡_ refl ℕ.<-asym
-
-≤-isPreorder : IsPreorder _≡_ _≤_
-≤-isPreorder = record
-  { isEquivalence = ≡.isEquivalence
-  ; reflexive     = ≤-reflexive
-  ; trans         = ≤-trans
-  }
-
-≤-isPartialOrder : IsPartialOrder _≡_ _≤_
-≤-isPartialOrder = record
-  { isPreorder = ≤-isPreorder
-  ; antisym    = ≤-antisym
-  }
-
 ≤-isDecPartialOrder : IsDecPartialOrder _≡_ _≤_
-≤-isDecPartialOrder = record
-  { isPartialOrder = ≤-isPartialOrder
-  ; _≈?_           = _≡?_
-  ; _≤?_           = _≤?_
-  }
-
-≤-preorder : Preorder _ _ _
-≤-preorder = record { isPreorder = ≤-isPreorder }
-
-≤-poset : Poset _ _ _
-≤-poset = record { isPartialOrder = ≤-isPartialOrder }
+≤-isDecPartialOrder = Refl.isDecPartialOrder <-isDecStrictPartialOrder
 
 ≤-decPoset : DecPoset _ _ _
 ≤-decPoset = record { isDecPartialOrder = ≤-isDecPartialOrder }
+
+-- re-export sub-bundles/structures
+
+open DecPoset ≤-decPoset public
+  using (_≤?_)
+  renaming (poset to ≤-poset; preorder to ≤-preorder
+           ; isPartialOrder to ≤-isPartialOrder
+           ; isPreorder to ≤-isPreorder
+           ; antisym to ≤-antisym
+           ; trans to ≤-trans
+           ; reflexive to ≤-reflexive
+           )
 
 ------------------------------------------------------------------------
 -- DEPRECATED NAMES

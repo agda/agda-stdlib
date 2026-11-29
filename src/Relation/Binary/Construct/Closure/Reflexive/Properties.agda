@@ -23,8 +23,8 @@ open import Relation.Binary.Definitions
         ; Trichotomous; Total; Decidable; DecidableEquality; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects_; _Respects₂_)
 open import Relation.Binary.Construct.Closure.Reflexive
-  using (ReflClosure; [_]; refl)
-open import Relation.Binary.PropositionalEquality.Core using (_≡_; refl)
+  using (ReflClosure; [_]; refl; reflexive)
+open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 import Relation.Binary.PropositionalEquality.Properties as ≡
 open import Relation.Nullary.Negation.Core using (contradiction)
 open import Relation.Nullary.Decidable as Dec using (yes; no)
@@ -51,12 +51,12 @@ module _ {_~_ : Rel A ℓ} where
     _~ᵒ_ = ReflClosure _~_
 
   fromSum : ∀ {x y} → x ≡ y ⊎ x ~ y → x ~ᵒ y
-  fromSum (inj₁ refl) = refl
+  fromSum (inj₁ ≡.refl) = refl
   fromSum (inj₂ y) = [ y ]
 
   toSum : ∀ {x y} → x ~ᵒ y → x ≡ y ⊎ x ~ y
   toSum [ x∼y ] = inj₂ x∼y
-  toSum refl = inj₁ refl
+  toSum refl = inj₁ ≡.refl
 
   ⊎⇔Refl : ∀ {a b} → (a ≡ b ⊎ a ~ b) ⇔ a ~ᵒ b
   ⊎⇔Refl = mk⇔ fromSum toSum
@@ -79,18 +79,18 @@ module _ {_~_ : Rel A ℓ} where
 
   total : Trichotomous _≡_ _~_ → Total _~ᵒ_
   total compare x y with compare x y
-  ... | tri< a _    _ = inj₁ [ a ]
-  ... | tri≈ _ refl _ = inj₁ refl
-  ... | tri> _ _    c = inj₂ [ c ]
+  ... | tri< a _      _ = inj₁ [ a ]
+  ... | tri≈ _ ≡.refl _ = inj₁ refl
+  ... | tri> _ _      c = inj₂ [ c ]
 
   dec : DecidableEquality A → Decidable _~_ → Decidable _~ᵒ_
   dec ≡? ~? a b = Dec.map ⊎⇔Refl (≡? a b Dec.⊎? ~? a b)
 
   decidable : Trichotomous _≡_ _~_ → Decidable _~ᵒ_
   decidable ~-tri a b with ~-tri a b
-  ... | tri< a~b  _  _ = yes [ a~b ]
-  ... | tri≈ _  refl _ = yes refl
-  ... | tri> ¬a ¬b   _ = no λ { refl → ¬b refl ; [ p ] → ¬a p }
+  ... | tri< a~b  _    _ = yes [ a~b ]
+  ... | tri≈ _  ≡.refl _ = yes refl
+  ... | tri> ¬a ¬b     _ = no λ { refl → ¬b ≡.refl ; [ p ] → ¬a p }
 
   respˡ : ∀ {P : REL A B p} → P Respectsˡ _~_ → P Respectsˡ _~ᵒ_
   respˡ p-respˡ-~ [ x∼y ] = p-respˡ-~ x∼y
@@ -121,14 +121,14 @@ module _ {_~_ : Rel A ℓ} where
   isPreorder : Transitive _~_ → IsPreorder _≡_ _~ᵒ_
   isPreorder ~-trans = record
     { isEquivalence = ≡.isEquivalence
-    ; reflexive     = λ { refl → refl }
+    ; reflexive     = reflexive {R = _~_} -- λ { ≡.refl → refl }
     ; trans         = trans ~-trans
     }
 
   isPartialOrder : IsStrictPartialOrder _≡_ _~_ → IsPartialOrder _≡_ _~ᵒ_
   isPartialOrder O = record
     { isPreorder = isPreorder O.trans
-    ; antisym    = antisym _≡_ refl O.asym
+    ; antisym    = antisym _≡_ ≡.refl O.asym
     } where module O = IsStrictPartialOrder O
 
   isDecPartialOrder : IsDecStrictPartialOrder _≡_ _~_ → IsDecPartialOrder _≡_ _~ᵒ_
