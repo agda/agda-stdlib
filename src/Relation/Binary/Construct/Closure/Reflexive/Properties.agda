@@ -16,8 +16,8 @@ open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (Rel; REL; _=[_]⇒_)
 open import Relation.Binary.Structures
   using (IsPreorder; IsStrictPartialOrder; IsPartialOrder
-        ; IsDecStrictPartialOrder; IsDecPartialOrder; IsStrictTotalOrder
-        ; IsTotalOrder; IsDecTotalOrder)
+        ; IsDecStrictPartialOrder; IsDecPartialOrder
+        ; IsStrictTotalOrder; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
   using (Symmetric; Transitive; Reflexive; Asymmetric; Antisymmetric
         ; Trichotomous; Total; Decidable; DecidableEquality; tri<; tri≈; tri>
@@ -35,6 +35,7 @@ private
     a b ℓ p q : Level
     A : Set a
     B : Set b
+
 
 ------------------------------------------------------------------------
 -- Relational properties

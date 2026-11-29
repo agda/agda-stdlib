@@ -23,17 +23,17 @@ private
   variable
     a ℓ ℓ₁ ℓ₂ : Level
     A B : Set a
-    x y : A
+
 
 ------------------------------------------------------------------------
 -- Definition
 
-module _ {a ℓ} {A : Set a} (R : Rel A ℓ) where
+module _ {A : Set a} (R : Rel A ℓ) where
 
   open StrictToNonStrict (_≡_ {A = A}) R public
     using ()
     renaming (_≤_ to ReflClosure; ≤-strict to [_]; ≤-reflexive to reflexive)
-  -- The reflexive closure is now reflexive *by definition*.
+  -- The reflexive closure is now `reflexive` *by definition*.
 
   pattern refl = reflexive ≡.refl
 
@@ -44,20 +44,25 @@ map : ∀ {R : Rel A ℓ₁} {S : Rel B ℓ₂} {f : A → B} →
       R =[ f ]⇒ S → ReflClosure R =[ f ]⇒ ReflClosure S
 
 map R⇒S [ xRy ] = [ R⇒S xRy ]
-map R⇒S refl = refl
+map R⇒S refl    = refl
 
 ------------------------------------------------------------------------
 -- Properties
 
 module _ {R : Rel A ℓ} where
 
+  private
+    variable
+      x y : A
+      p q : R x y
+
 -- The reflexive closure has no effect on reflexive relations.
   drop-refl : Reflexive R → ReflClosure R ⇒ R
   drop-refl rfl [ xRy ] = xRy
   drop-refl rfl refl    = rfl
 
-  []-injective : ∀ {p q} →
-                 (ReflClosure R x y ∋ [ p ]) ≡ [ q ] → p ≡ q
+-- [_] preserves and reflects equality on proofs of R x y
+  []-injective : (ReflClosure R x y ∋ [ p ]) ≡ [ q ] → p ≡ q
   []-injective ≡.refl = ≡.refl
 
 ------------------------------------------------------------------------
