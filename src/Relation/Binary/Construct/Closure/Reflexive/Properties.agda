@@ -121,7 +121,7 @@ module _ {_~_ : Rel A ℓ} where
   isPreorder : Transitive _~_ → IsPreorder _≡_ _~ᵒ_
   isPreorder ~-trans = record
     { isEquivalence = ≡.isEquivalence
-    ; reflexive     = reflexive {R = _~_} -- λ { ≡.refl → refl }
+    ; reflexive     = reflexive
     ; trans         = trans ~-trans
     }
 

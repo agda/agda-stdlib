@@ -30,10 +30,12 @@ private
 
 module _ {a ℓ} {A : Set a} (R : Rel A ℓ) where
 
-  open module R≡ = StrictToNonStrict (_≡_ {A = A}) R public
+  open StrictToNonStrict (_≡_ {A = A}) R public
     using ()
-    renaming (_≤_ to ReflClosure; ≤-strict to [_])
-  pattern refl = R≡.≤-reflexive ≡.refl
+    renaming (_≤_ to ReflClosure; ≤-strict to [_]; ≤-reflexive to reflexive)
+  -- The reflexive closure is now reflexive *by definition*.
+
+  pattern refl = reflexive ≡.refl
 
 ------------------------------------------------------------------------
 -- Operations
@@ -48,10 +50,6 @@ map R⇒S refl = refl
 -- Properties
 
 module _ {R : Rel A ℓ} where
-
--- The reflexive closure is reflexive.
-  reflexive : _≡_ ⇒ ReflClosure R
-  reflexive ≡.refl = refl
 
 -- The reflexive closure has no effect on reflexive relations.
   drop-refl : Reflexive R → ReflClosure R ⇒ R

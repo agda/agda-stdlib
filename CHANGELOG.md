@@ -218,7 +218,9 @@ Non-backwards compatible changes
 
 * [Issue #1344](https://github.com/agda/agda-stdlib/issues/1344)
   The relation `Relation.Binary.Construct.Closure.ReflClosure` has been
-  redefined as an instance of `Relation.Binary.Construct.StrictToNonStrict`.
+  redefined as an instance of `Relation.Binary.Construct.StrictToNonStrict`,
+  whose (new) pattern synonyms `≤-strict`, `≤-reflexive` are renamed to
+  `[_]`, `reflexive` for backwards compatibility with the old definitions.
 
 Minor improvements
 ------------------
