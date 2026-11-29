@@ -34,9 +34,9 @@ import Relation.Binary.Construct.On as On
   using (setoid; decSetoid
         ; decidable; transitive; asymmetric; isStrictPartialOrder
         ; isStrictTotalOrder; strictPartialOrder; strictTotalOrder)
-import Relation.Binary.Construct.Closure.ReflexiveALT as Refl
+import Relation.Binary.Construct.Closure.Reflexive as Refl
   using (reflexive)
-import Relation.Binary.Construct.Closure.Reflexive.PropertiesALT as Refl
+import Relation.Binary.Construct.Closure.Reflexive.Properties as Refl
   using (trans; antisym; decidable; isDecPartialOrder)
 open import Relation.Binary.PropositionalEquality.Core as ≡
   using (_≡_; _≢_; refl; cong; sym; trans; subst)
