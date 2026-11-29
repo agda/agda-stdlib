@@ -17,8 +17,7 @@ module Relation.Binary.Construct.StrictToNonStrict
   (_≈_ : Rel A ℓ₁) (_<_ : Rel A ℓ₂)
   where
 
-open import Data.Empty using (⊥; ⊥-elim)
-open import Data.Product.Base using (_×_; _,_; proj₁; proj₂)
+open import Data.Product.Base using (_,_)
 open import Data.Sum.Base as Sum using (inj₁; inj₂; [_,_]′)
 open import Function.Base using (_∘_; flip; _$_)
 open import Relation.Binary.Consequences using (trans∧irr⇒asym)
