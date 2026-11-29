@@ -237,6 +237,9 @@ Minor improvements
   of that module to make use of the addition of `Data.List.Base.foldMap` and
   its properties.
 
+* The definitions in `Relation.Binary.Construct.Union` have been made more
+  `Level`-polymorphic.
+
 Deprecated modules
 ------------------
 
