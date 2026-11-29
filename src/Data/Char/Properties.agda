@@ -9,7 +9,7 @@
 module Data.Char.Properties where
 
 open import Data.Bool.Base using (Bool)
-open import Data.Char.BaseALT as Char using (Char; _≈_; _≉_; _<_; _≤_; toℕ)
+open import Data.Char.Base as Char using (Char; _≈_; _≉_; _<_; _≤_; toℕ)
 import Data.Nat.Base as ℕ using (ℕ; _<_; _≤_)
 import Data.Nat.Properties as ℕ
   using (_<?_; <-cmp; <-isStrictPartialOrder; <-isStrictTotalOrder
