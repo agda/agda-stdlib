@@ -352,6 +352,11 @@ Deprecated names
   ≟⇒α     ↦   ≡?⇒α
   ```
 
+* In `Relation.Binary.Construct.Closure.Reflexive.Properties`:
+  ```agda
+  =[]⇒    ↦   Relation.Binary.Construct.Closure.Reflexive.map
+  ```
+
 * In `Relation.Binary.PropositionalEquality`:
   ```agda
   ≡-≟-identity     ↦   ≡-≡?-identity

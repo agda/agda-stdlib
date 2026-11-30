@@ -22,7 +22,7 @@ open import Relation.Binary.Definitions
   using (Symmetric; Transitive; Reflexive; Asymmetric; Antisymmetric
         ; Trichotomous; Total; Decidable; DecidableEquality; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects_; _Respects₂_)
-open import Relation.Binary.Construct.Closure.Reflexive
+open import Relation.Binary.Construct.Closure.Reflexive as Refl
   using (ReflClosure; [_]; refl; reflexive)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 import Relation.Binary.PropositionalEquality.Properties as ≡
@@ -39,12 +39,6 @@ private
 
 ------------------------------------------------------------------------
 -- Relational properties
-
-module _ {P : Rel A p} {Q : Rel B q} where
-
-  =[]⇒ : ∀ {f : A → B} → P =[ f ]⇒ Q → ReflClosure P =[ f ]⇒ ReflClosure Q
-  =[]⇒ x [ x∼y ] = [ x x∼y ]
-  =[]⇒ x refl    = refl
 
 module _ {_~_ : Rel A ℓ} where
 
@@ -100,16 +94,13 @@ module _ {_~_ : Rel A ℓ} where
   respʳ : ∀ {P : REL B A p} → P Respectsʳ _~_ → P Respectsʳ _~ᵒ_
   respʳ = respˡ
 
-module _ {_~_ : Rel A ℓ} {P : Pred A p} where
-
-  resp : P Respects _~_ → P Respects (ReflClosure _~_)
+  resp : ∀ {P : Pred A p} → P Respects _~_ → P Respects (ReflClosure _~_)
   resp p-resp-~ [ x∼y ] = p-resp-~ x∼y
   resp _        refl    = id
 
-module _ {_~_ : Rel A ℓ} {P : Rel A p} where
-
-  resp₂ : P Respects₂ _~_ → P Respects₂ (ReflClosure _~_)
+  resp₂ : ∀ {R : Rel A p} → R Respects₂ _~_ → R Respects₂ (ReflClosure _~_)
   resp₂ = Product.map respˡ respʳ
+
 
 ------------------------------------------------------------------------
 -- Structures
@@ -151,3 +142,21 @@ module _ {_~_ : Rel A ℓ} where
     ; _≈?_         = _≈?_
     ; _≤?_         = dec _≈?_ _<?_
     } where open IsStrictTotalOrder O
+
+------------------------------------------------------------------------
+-- DEPRECATED NAMES
+------------------------------------------------------------------------
+-- Please use the new names as continuing support for the old names is
+-- not guaranteed.
+
+-- Version 3.0
+
+module _ {P : Rel A p} {Q : Rel B q} {f : A → B} where
+
+  =[]⇒ : P =[ f ]⇒ Q → ReflClosure P =[ f ]⇒ ReflClosure Q
+  =[]⇒ = Refl.map {R = P} {S = Q}
+
+{-# WARNING_ON_USAGE =[]⇒
+"Warning: =[]⇒ was deprecated in v3.0.
+Please use Relation.Binary.Construct.Closure.Reflexive.map instead."
+#-}
