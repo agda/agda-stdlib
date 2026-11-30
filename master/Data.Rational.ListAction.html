@@ -1,0 +1,23 @@
+<!DOCTYPE HTML>
+<html><head><meta charset="utf-8"><title>Data.Rational.ListAction</title><link rel="stylesheet" href="Agda.css"></head><body><pre class="Agda"><a id="1" class="Comment">------------------------------------------------------------------------</a>
+<a id="74" class="Comment">-- The Agda standard library</a>
+<a id="103" class="Comment">--</a>
+<a id="106" class="Comment">-- Rational numbers: sum and product of lists</a>
+<a id="152" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="226" class="Symbol">{-#</a> <a id="230" class="Keyword">OPTIONS</a> <a id="238" class="Pragma">--safe</a> <a id="245" class="Pragma">--without-K</a> <a id="257" class="Symbol">#-}</a>
+
+<a id="262" class="Keyword">module</a> <a id="269" href="Data.Rational.ListAction.html" class="Module">Data.Rational.ListAction</a> <a id="294" class="Keyword">where</a>
+
+<a id="301" class="Keyword">open</a> <a id="306" class="Keyword">import</a> <a id="313" href="Data.List.Base.html" class="Module">Data.List.Base</a> <a id="328" class="Keyword">using</a> <a id="334" class="Symbol">(</a><a id="335" href="Agda.Builtin.List.html#164" class="Datatype">List</a><a id="339" class="Symbol">;</a> <a id="341" href="Data.List.Base.html#4279" class="Function">foldr</a><a id="346" class="Symbol">)</a>
+<a id="348" class="Keyword">open</a> <a id="353" class="Keyword">import</a> <a id="360" href="Data.Rational.Base.html" class="Module">Data.Rational.Base</a> <a id="379" class="Keyword">using</a> <a id="385" class="Symbol">(</a><a id="386" href="Data.Rational.Base.html#1420" class="Record">ℚ</a><a id="387" class="Symbol">;</a> <a id="389" href="Data.Rational.Base.html#4495" class="Function">0ℚ</a><a id="391" class="Symbol">;</a> <a id="393" href="Data.Rational.Base.html#4516" class="Function">1ℚ</a><a id="395" class="Symbol">;</a> <a id="397" href="Data.Rational.Base.html#6364" class="Function Operator">_+_</a><a id="400" class="Symbol">;</a> <a id="402" href="Data.Rational.Base.html#6473" class="Function Operator">_*_</a><a id="405" class="Symbol">)</a>
+
+<a id="408" class="Comment">------------------------------------------------------------------------</a>
+<a id="481" class="Comment">-- Definitions</a>
+
+<a id="sum"></a><a id="497" href="Data.Rational.ListAction.html#497" class="Function">sum</a> <a id="501" class="Symbol">:</a> <a id="503" href="Agda.Builtin.List.html#164" class="Datatype">List</a> <a id="508" href="Data.Rational.Base.html#1420" class="Record">ℚ</a> <a id="510" class="Symbol">→</a> <a id="512" href="Data.Rational.Base.html#1420" class="Record">ℚ</a>
+<a id="514" href="Data.Rational.ListAction.html#497" class="Function">sum</a> <a id="518" class="Symbol">=</a> <a id="520" href="Data.List.Base.html#4279" class="Function">foldr</a> <a id="526" href="Data.Rational.Base.html#6364" class="Function Operator">_+_</a> <a id="530" href="Data.Rational.Base.html#4495" class="Function">0ℚ</a>
+
+<a id="product"></a><a id="534" href="Data.Rational.ListAction.html#534" class="Function">product</a> <a id="542" class="Symbol">:</a> <a id="544" href="Agda.Builtin.List.html#164" class="Datatype">List</a> <a id="549" href="Data.Rational.Base.html#1420" class="Record">ℚ</a> <a id="551" class="Symbol">→</a> <a id="553" href="Data.Rational.Base.html#1420" class="Record">ℚ</a>
+<a id="555" href="Data.Rational.ListAction.html#534" class="Function">product</a> <a id="563" class="Symbol">=</a> <a id="565" href="Data.List.Base.html#4279" class="Function">foldr</a> <a id="571" href="Data.Rational.Base.html#6473" class="Function Operator">_*_</a> <a id="575" href="Data.Rational.Base.html#4516" class="Function">1ℚ</a>
+</pre></body></html>
