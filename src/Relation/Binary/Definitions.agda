@@ -17,7 +17,10 @@ open import Function.Base using (_on_; flip)
 open import Function.Core using (Fun₁; Fun₂)
 open import Level using (Level; _⊔_; suc)
 open import Relation.Binary.Core
-open import Relation.Nullary as Nullary using (¬_; Dec)
+open import Relation.Nullary.Decidable.Core using (Dec)
+open import Relation.Nullary.Negation.Core using (¬_)
+import Relation.Nullary as Nullary
+  using (Irrelevant; Recomputable; Stable; WeaklyDecidable)
 
 private
   variable
@@ -147,7 +150,7 @@ Cotransitive : Rel A ℓ → Set _
 Cotransitive _#_ = ∀ {x y} → x # y → ∀ z → (x # z) ⊎ (z # y)
 
 Tight : Rel A ℓ₁ → Rel A ℓ₂ → Set _
-Tight _≈_ _#_ = ∀ x y → (¬ x # y → x ≈ y) × (x ≈ y → ¬ x # y)
+Tight _≈_ _#_ = ∀ x y → ¬ x # y → x ≈ y
 
 -- Properties of order morphisms, aka order-preserving maps
 
