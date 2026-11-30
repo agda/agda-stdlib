@@ -11,11 +11,14 @@ open import Algebra.Bundles using (Monoid)
 module Algebra.Properties.Monoid.Divisibility
   {a ℓ} (M : Monoid a ℓ) where
 
-open import Data.Product.Base using (_,_)
+open import Data.Product.Base using (_,_; proj₁)
 open import Relation.Binary.Core using (_⇒_)
-open import Relation.Binary.Bundles using (Preorder)
-open import Relation.Binary.Structures using (IsPreorder; IsEquivalence)
-open import Relation.Binary.Definitions using (Reflexive)
+open import Relation.Binary.Bundles
+  using (Preorder; Poset)
+open import Relation.Binary.Structures
+  using (IsPartialOrder; IsPreorder; IsEquivalence)
+open import Relation.Binary.Definitions
+  using (Reflexive; Antisymmetric)
 
 open Monoid M
 
@@ -91,6 +94,28 @@ infix 4 ε∣ˡ_
   ; sym   = ∥-sym
   ; trans = ∥-trans
   }
+
+∣ʳ-∥-reflexive : _∥_ ⇒ _∣ʳ_
+∣ʳ-∥-reflexive = proj₁
+
+∣ʳ-∥-antisym : Antisymmetric _∥_ _∣ʳ_
+∣ʳ-∥-antisym = _,_
+
+∣ʳ-∥-isPreorder : IsPreorder _∥_ _∣ʳ_
+∣ʳ-∥-isPreorder = record
+  { isEquivalence = ∥-isEquivalence
+  ; reflexive = ∣ʳ-∥-reflexive
+  ; trans = ∣ʳ-trans
+  }
+
+∣ʳ-∥-isPartialOrder : IsPartialOrder _∥_ _∣ʳ_
+∣ʳ-∥-isPartialOrder = record
+  { isPreorder = ∣ʳ-∥-isPreorder
+  ; antisym = ∣ʳ-∥-antisym
+  }
+
+∣ʳ-∥-Poset : Poset _ _ _
+∣ʳ-∥-Poset = record { isPartialOrder = ∣ʳ-∥-isPartialOrder }
 
 
 ------------------------------------------------------------------------

@@ -467,6 +467,15 @@ Additions to existing modules
   x-ε≈x : RightIdentity ε _-_
   ```
 
+* In `Algebra.Properties.Monoid.Divisibility`:
+  ```agda
+  ∣ʳ-∥-reflexive : _∥_ ⇒ _∣ʳ_
+  ∣ʳ-∥-antisym : Antisymmetric _∥_ _∣ʳ_
+  ∣ʳ-∥-isPreorder : IsPreorder _∥_ _∣ʳ_
+  ∣ʳ-∥-isPartialOrder : IsPartialOrder _∥_ _∣ʳ_
+  ∣ʳ-∥-Poset : Poset _ _ _
+  ```
+
 * In `Algebra.Properties.RingWithoutOne`:
   ```agda
   x-0#≈x : RightIdentity 0# _-_
