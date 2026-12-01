@@ -844,6 +844,7 @@ if-cong₂ _ refl refl = refl
 
 ------------------------------------------------------------------------
 -- Properties of _⇨_
+
 x⇨y≡not[x]∨y : ∀ x y → x ⇨ y ≡ not x ∨ y
 x⇨y≡not[x]∨y false y = refl
 x⇨y≡not[x]∨y true y = refl
