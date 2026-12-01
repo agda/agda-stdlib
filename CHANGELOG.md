@@ -905,6 +905,18 @@ Additions to existing modules
   ```
   has been redefined to reflect the change in the definition of `Tight`.
 
+* In `Relation.Nullary.Decidable.Core`:
+  ```agda
+  [¬A⇒B]⇒[A⊎B] : Dec A → (¬ A → B) → A ⊎ B
+  [A⇒B]⇒[¬A⊎B] : Dec A → (A → B) → ¬ A ⊎ B
+  ```
+
+* In `Relation.Nullary.Negation.Core`:
+  ```agda
+  [A⊎B]⇒[¬A⇒B] : A ⊎ B → ¬ A → B
+  [¬A⊎B]⇒[A⇒B] : ¬ A ⊎ B → A → B
+  ```
+
 * In `Relation.Unary`:
   ```agda
   Unique         : Rel A ℓ₁ → Pred A ℓ₂ → Pred A _
