@@ -216,6 +216,11 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* The definition `Relation.Binary.Lattice.Definitions.Exponential` now
+  delegates to that of `Relation.Binary.Definitions.Adjoint`, with the
+  corresponding redefinition of the manifest fields `transpose-⇨` and
+  `transpose-∧` in `Relation.Binary.Lattice.Structures.IsHeytingAlgebra`.
+
 Minor improvements
 ------------------
 
