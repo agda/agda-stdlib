@@ -42,7 +42,6 @@ module _ {A : Set a} (R : Rel A ℓ) where
 
 map : ∀ {R : Rel A ℓ₁} {S : Rel B ℓ₂} {f : A → B} →
       R =[ f ]⇒ S → ReflClosure R =[ f ]⇒ ReflClosure S
-
 map R⇒S [ xRy ] = [ R⇒S xRy ]
 map R⇒S refl    = refl
 
