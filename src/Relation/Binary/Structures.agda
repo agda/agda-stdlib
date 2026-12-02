@@ -20,7 +20,7 @@ open import Level using (Level; _⊔_)
 open import Relation.Nullary.Negation.Core using (¬_)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 open import Relation.Binary.Consequences
-  using (tri⇒dec≈; tri⇒dec<; trans∧irr⇒asym)
+  using (tri⇒dec≈; tri⇒dec<; trans∧acyc⇒asym)
 open import Relation.Binary.Definitions
 
 private
@@ -197,8 +197,11 @@ record IsStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wh
 
   module Eq = IsEquivalence isEquivalence
 
+  acyc : Acyclic _<_
+  acyc = irrefl Eq.refl
+
   asym : Asymmetric _<_
-  asym {x} {y} = trans∧irr⇒asym Eq.refl trans irrefl {x = x} {y}
+  asym {x} {y} = trans∧acyc⇒asym trans acyc {x = x} {y}
 
   <-respˡ-≈ : _<_ Respectsˡ _≈_
   <-respˡ-≈ = proj₁ <-resp-≈
