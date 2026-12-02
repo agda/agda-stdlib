@@ -124,7 +124,7 @@ module _ (≤₁ : Rel A ℓ₁) (≤₂ : Rel B ℓ₂) (≤₃ : Rel C ℓ₂)
 module _ {_<_ : Rel A ℓ₂} where
 
   trans∧acyc⇒asym : Transitive _<_ → Acyclic _<_ → Asymmetric _<_
-  trans∧acyc⇒asym trans acyc x<y y<x = acyc (trans x<y y<x)
+  trans∧acyc⇒asym trans acyc x<y = acyc ∘ trans x<y
 
 module _ {_≈_ : Rel A ℓ₁} {_<_ : Rel A ℓ₂} where
 
