@@ -53,8 +53,6 @@ record _≤_ (x y : A) : Set (ℓ₁ ⊔ ℓ₂) where
   field
     unwrap : x ≤′ y
 
-open _≤_ using (unwrap)
-
 -- introducing these avoids having `public` re-export `inj₁`, `inj₂` from `Sum`
 pattern ≤-strict p = wrap (inj₁ p)
 pattern ≤-reflexive q = wrap (inj₂ q)
