@@ -53,8 +53,8 @@ open import Algebra.Structures {A = ℕᵇ} _≡_
 import Algebra.Properties.CommutativeSemigroup as CommSemigProp
 import Algebra.Properties.CommutativeSemigroup ℕ.+-commutativeSemigroup
   as ℕ-+-semigroupProperties
-import Relation.Binary.Construct.StrictToNonStrict _≡_ _<_
-  as StrictToNonStrict
+open import Relation.Binary.Construct.StrictToNonStrict _≡_ _<_
+  as StrictToNonStrict using (≤-strict; ≤-reflexive; reflexive)
 open +-*-Solver
 
 private
@@ -263,9 +263,6 @@ x≢0⇒x>0 {zero}     0≢0 =  contradiction refl 0≢0
 x≢0⇒x>0 {2[1+ _ ]} _   =  0<even
 x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
 
-1+[2x]<2[1+x] : ∀ x → 1+[2 x ] < 2[1+ x ]
-1+[2x]<2[1+x] x =  odd<even (inj₂ refl)
-
 <⇒≢ : _<_ ⇒ _≢_
 <⇒≢ (even<even x<x) refl = <⇒≢ x<x refl
 <⇒≢ (odd<odd   x<x) refl = <⇒≢ x<x refl
@@ -291,7 +288,7 @@ x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
 >⇒≮ y<x =  <⇒≯ y<x
 
 <⇒≤ : _<_ ⇒ _≤_
-<⇒≤ = inj₁
+<⇒≤ = StrictToNonStrict.<⇒≤
 
 ------------------------------------------------------------------------
 -- Properties of _<_ and toℕ & fromℕ.
@@ -443,6 +440,9 @@ _<?_ = tri⇒dec< <-cmp
 ------------------------------------------------------------------------
 -- Other properties of _<_
 
+1+[2x]<2[1+x] : ∀ x → 1+[2 x ] < 2[1+ x ]
+1+[2x]<2[1+x] x =  odd<even ≤-refl
+
 x<2[1+x] : ∀ x → x < 2[1+ x ]
 x<1+[2x] : ∀ x → x < 1+[2 x ]
 
@@ -460,8 +460,8 @@ x<1+[2x] 1+[2 x ] = odd<odd (x<1+[2x] x)
 -- Basic properties
 
 <⇒≱ : _<_ ⇒ _≱_
-<⇒≱ x<y (inj₁ y<x) =  contradiction y<x (<⇒≯ x<y)
-<⇒≱ x<y (inj₂ y≡x) =  contradiction (sym y≡x) (<⇒≢ x<y)
+<⇒≱ x<y (≤-strict y<x) =  contradiction y<x (<⇒≯ x<y)
+<⇒≱ x<y (≤-reflexive y≡x) =  contradiction (sym y≡x) (<⇒≢ x<y)
 
 ≤⇒≯ : _≤_ ⇒ _≯_
 ≤⇒≯ x≤y x>y =  <⇒≱ x>y x≤y
@@ -469,38 +469,70 @@ x<1+[2x] 1+[2 x ] = odd<odd (x<1+[2x] x)
 ≮⇒≥ : _≮_ ⇒ _≥_
 ≮⇒≥ {x} {y} x≮y  with <-cmp x y
 ... | tri< lt _  _   =  contradiction lt x≮y
-... | tri≈ _  eq _   =  inj₂ (sym eq)
+... | tri≈ _  eq _   =  reflexive (sym eq)
 ... | tri> _  _  y<x =  <⇒≤ y<x
 
 ≰⇒> : _≰_ ⇒ _>_
 ≰⇒> {x} {y} x≰y  with <-cmp x y
-... | tri< lt _  _   =  contradiction (<⇒≤ lt) x≰y
-... | tri≈ _  eq _   =  contradiction (inj₂ eq) x≰y
+... | tri< x<y _  _  =  contradiction (<⇒≤ x<y) x≰y
+... | tri≈ _   eq _  =  contradiction (reflexive eq) x≰y
 ... | tri> _  _  x>y =  x>y
 
 ≤∧≢⇒< : ∀ {x y} → x ≤ y → x ≢ y → x < y
-≤∧≢⇒< (inj₁ x<y) _   =  x<y
-≤∧≢⇒< (inj₂ x≡y) x≢y =  contradiction x≡y x≢y
+≤∧≢⇒< (≤-strict x<y) _   =  x<y
+≤∧≢⇒< (≤-reflexive x≡y) x≢y =  contradiction x≡y x≢y
+
+------------------------------------------------------------------------
+-- Relational properties of _≤_
+
+≤-refl : Reflexive _≤_
+≤-refl = reflexive refl
+
+≤-trans : Transitive _≤_
+≤-trans = StrictToNonStrict.trans <-trans isEquivalence (resp₂ _<_)
+
+<-≤-trans : ∀ {x y z} → x < y → y ≤ z → x < z
+<-≤-trans = StrictToNonStrict.<-≤-trans <-trans (subst (_ <_))
+
+≤-<-trans : ∀ {x y z} → x ≤ y → y < z → x < z
+≤-<-trans = StrictToNonStrict.≤-<-trans <-trans (subst (_< _)) sym
+
+≤-antisym : Antisymmetric _≡_ _≤_
+≤-antisym = StrictToNonStrict.antisym <-trans isEquivalence <-irrefl
+
+≤-total : Total _≤_
+≤-total x y with <-cmp x y
+... | tri< x<y _  _   = inj₁ (<⇒≤ x<y)
+... | tri≈ _  x≡y _   = inj₁ (≤-reflexive x≡y)
+... | tri> _  _   y<x = inj₂ (<⇒≤ y<x)
+
+-- Should not be implemented via the morphism `toℕ` in order to
+-- preserve O(log n) time requirement.
+_≤?_ : Decidable _≤_
+x ≤? y with <-cmp x y
+... | tri< x<y _   _   = yes (<⇒≤ x<y)
+... | tri≈ _   x≡y _   = yes (≤-reflexive x≡y)
+... | tri> _   _   y<x = no (<⇒≱ y<x)
 
 0≤x : ∀ x → zero ≤ x
-0≤x zero     =  inj₂ refl
-0≤x 2[1+ _ ] =  inj₁ 0<even
-0≤x 1+[2 x ] =  inj₁ 0<odd
+0≤x zero     =  ≤-refl
+0≤x 2[1+ _ ] =  <⇒≤ 0<even
+0≤x 1+[2 x ] =  <⇒≤ 0<odd
 
 x≤0⇒x≡0 : x ≤ zero → x ≡ zero
-x≤0⇒x≡0 (inj₂ x≡0) = x≡0
+x≤0⇒x≡0 (≤-reflexive x≡0) = x≡0
 
 ------------------------------------------------------------------------
 -- Properties of _<_ and toℕ & fromℕ.
 
 fromℕ-mono-≤ : fromℕ Preserves ℕ._≤_ ⟶ _≤_
 fromℕ-mono-≤ m≤n  with ℕ.m≤n⇒m<n∨m≡n m≤n
-... | inj₁ m<n =  inj₁ (fromℕ-mono-< m<n)
-... | inj₂ m≡n =  inj₂ (cong fromℕ m≡n)
+... | inj₁ m<n =  <⇒≤ (fromℕ-mono-< m<n)
+... | inj₂ m≡n =  reflexive (cong fromℕ m≡n)
 
 toℕ-mono-≤ : toℕ Preserves _≤_ ⟶ ℕ._≤_
-toℕ-mono-≤ (inj₁ x<y)  =  ℕ.<⇒≤ (toℕ-mono-< x<y)
-toℕ-mono-≤ (inj₂ refl) =  ℕ.≤-reflexive refl
+toℕ-mono-≤ (≤-strict x<y)  =  ℕ.<⇒≤ (toℕ-mono-< x<y)
+toℕ-mono-≤ (≤-reflexive refl) =  ℕ.≤-refl
 
 toℕ-cancel-≤ : ∀ {x y} → toℕ x ℕ.≤ toℕ y → x ≤ y
 toℕ-cancel-≤ = subst₂ _≤_ (fromℕ-toℕ _) (fromℕ-toℕ _) ∘ fromℕ-mono-≤
@@ -520,44 +552,6 @@ toℕ-isMonomorphism-≤ = record
   ; injective           = toℕ-injective
   ; cancel              = toℕ-cancel-≤
   }
-
-------------------------------------------------------------------------
--- Relational properties of _≤_
-
-≤-refl : Reflexive _≤_
-≤-refl =  inj₂ refl
-
-≤-reflexive : _≡_ ⇒ _≤_
-≤-reflexive {x} {_} refl =  ≤-refl {x}
-
-≤-trans : Transitive _≤_
-≤-trans = StrictToNonStrict.trans isEquivalence (resp₂ _<_) <-trans
-
-<-≤-trans : ∀ {x y z} → x < y → y ≤ z → x < z
-<-≤-trans x<y (inj₁ y<z)  =  <-trans x<y y<z
-<-≤-trans x<y (inj₂ refl) =  x<y
-
-≤-<-trans : ∀ {x y z} → x ≤ y → y < z → x < z
-≤-<-trans (inj₁ x<y)  y<z =  <-trans x<y y<z
-≤-<-trans (inj₂ refl) y<z =  y<z
-
-≤-antisym : Antisymmetric _≡_ _≤_
-≤-antisym = StrictToNonStrict.antisym isEquivalence <-trans <-irrefl
-
-≤-total : Total _≤_
-≤-total x y with <-cmp x y
-... | tri< x<y _  _   = inj₁ (<⇒≤ x<y)
-... | tri≈ _  x≡y _   = inj₁ (≤-reflexive x≡y)
-... | tri> _  _   y<x = inj₂ (<⇒≤ y<x)
-
--- Should not be implemented via the morphism `toℕ` in order to
--- preserve O(log n) time requirement.
-_≤?_ : Decidable _≤_
-x ≤? y with <-cmp x y
-... | tri< x<y _   _   = yes (<⇒≤ x<y)
-... | tri≈ _   x≡y _   = yes (≤-reflexive x≡y)
-... | tri> _   _   y<x = no (<⇒≱ y<x)
-
 
 ------------------------------------------------------------------------
 -- Structures
@@ -1399,8 +1393,8 @@ suc-mono-≤ {x} {y} x≤y =  begin
   where open ≤-Reasoning
 
 suc[x]≤y⇒x<y : ∀ {x y} → suc x ≤ y → x < y
-suc[x]≤y⇒x<y {x} (inj₁ sx<y) = <-trans (x<suc[x] x) sx<y
-suc[x]≤y⇒x<y {x} (inj₂ refl) = x<suc[x] x
+suc[x]≤y⇒x<y {x} (≤-strict sx<y)    = <-trans (x<suc[x] x) sx<y
+suc[x]≤y⇒x<y {x} (≤-reflexive refl) = x<suc[x] x
 
 x<y⇒suc[x]≤y : ∀ {x y} → x < y → suc x ≤ y
 x<y⇒suc[x]≤y {x} {y} x<y = begin

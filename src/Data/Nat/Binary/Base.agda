@@ -21,6 +21,7 @@ open import Function.Base using (_on_)
 open import Level using (0ℓ)
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
+import Relation.Binary.Construct.StrictToNonStrict as StrictToNonStrict
 open import Relation.Nullary.Negation.Core using (¬_)
 
 ------------------------------------------------------------------------
@@ -36,20 +37,21 @@ data ℕᵇ : Set where
 
 infix 4 _<_ _>_ _≤_ _≥_ _≮_ _≯_ _≰_ _≱_
 
-data _<_ : Rel ℕᵇ 0ℓ  where
+data _<_ : Rel ℕᵇ 0ℓ
+_≤_ : Rel ℕᵇ 0ℓ
+_≤_ = _≡_ StrictToNonStrict.≤ _<_
+
+data _<_ where
   0<even    : ∀ {x} → zero < 2[1+ x ]
   0<odd     : ∀ {x} → zero < 1+[2 x ]
   even<even : ∀ {x y} → x < y → 2[1+ x ] < 2[1+ y ]
   even<odd  : ∀ {x y} → x < y → 2[1+ x ] < 1+[2 y ]
-  odd<even  : ∀ {x y} → x < y ⊎ x ≡ y → 1+[2 x ] < 2[1+ y ]
+  odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]
   odd<odd   : ∀ {x y} → x < y → 1+[2 x ] < 1+[2 y ]
   -- In these constructors "even" stands for nonzero even.
 
 _>_ : Rel ℕᵇ 0ℓ
 x > y = y < x
-
-_≤_ : Rel ℕᵇ 0ℓ
-x ≤ y = x < y ⊎ x ≡ y
 
 _≥_ : Rel ℕᵇ 0ℓ
 x ≥ y = y ≤ x
