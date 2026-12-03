@@ -49,8 +49,6 @@ x ≤ y = (x < y) ⊎ (x ≈ y)
 reflexive : _≈_ ⇒ _≤_
 reflexive = inj₂
 
-antisym : IsEquivalence _≈_ → Transitive _<_ → Irreflexive _≈_ _<_ →
-          Antisymmetric _≈_ _≤_
 antisym′ : Symmetric _≈_ → Transitive _<_ → Acyclic _<_ →
            Antisymmetric _≈_ _≤_
 antisym′ sym trans acyc = as
@@ -60,6 +58,8 @@ antisym′ sym trans acyc = as
   as (inj₁ _)   (inj₂ y≈x) = sym y≈x
   as (inj₁ x<y) (inj₁ y<x) = contradiction y<x (acyc ∘ trans x<y)
 
+antisym : IsEquivalence _≈_ → Transitive _<_ → Irreflexive _≈_ _<_ →
+          Antisymmetric _≈_ _≤_
 antisym eq trans irrefl = antisym′ Eq.sym trans (irrefl Eq.refl)
   where
   module Eq = IsEquivalence eq
