@@ -63,13 +63,7 @@ antisym′ sym trans acyc = as
 antisym eq trans irrefl = antisym′ Eq.sym trans (irrefl Eq.refl)
   where
   module Eq = IsEquivalence eq
-{-
-  as : Antisymmetric _≈_ _≤_
-  as (inj₂ x≈y) _          = x≈y
-  as (inj₁ _)   (inj₂ y≈x) = Eq.sym y≈x
-  as (inj₁ x<y) (inj₁ y<x) =
-    contradiction y<x (irrefl Eq.refl ∘ trans x<y)
--}
+
 trans : IsEquivalence _≈_ → _<_ Respects₂ _≈_ → Transitive _<_ →
         Transitive _≤_
 trans eq (respˡ , respʳ) <-trans = tr
