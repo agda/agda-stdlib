@@ -887,6 +887,7 @@ Additions to existing modules
   ```agda
   pattern ≤-strict p = wrap (inj₁ p)
   pattern ≤-reflexive q = wrap (inj₂ q)
+  isDecPreorder : IsDecPreorder _≈_ _<_ → IsDecPreorder _≈_ _≤_
   ```
 
 * In `Relation.Binary.Definitions`:
