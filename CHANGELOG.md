@@ -883,6 +883,12 @@ Additions to existing modules
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
   ```
 
+* In `Relation.Binary.Construct.StrictToNonStrict`:
+  ```agda
+  pattern ≤-strict p = wrap (inj₁ p)
+  pattern ≤-reflexive q = wrap (inj₂ q)
+  ```
+
 * In `Relation.Binary.Definitions`:
   ```agda
   HalfLeftAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
