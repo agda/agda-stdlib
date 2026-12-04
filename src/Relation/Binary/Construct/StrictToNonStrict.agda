@@ -28,7 +28,7 @@ open import Relation.Binary.Structures
         ; IsStrictPartialOrder; IsPartialOrder; IsDecPartialOrder
         ; IsStrictTotalOrder; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Trans; Transitive; Symmetric; Irreflexive; Antisymmetric
+  using (Reflexive; Irreflexive; Trans; Transitive; Symmetric; Antisymmetric
         ; _Respects₂_; _Respectsʳ_; _Respectsˡ_
         ; Decidable; Total; Trichotomous; tri<; tri≈; tri>)
 open import Relation.Nullary.Decidable.Core using (_⊎?_; yes; no)
@@ -51,7 +51,7 @@ record _≤_ (x y : A) : Set (ℓ₁ ⊔ ℓ₂) where
   constructor wrap
   pattern; no-eta-equality
   field
-    unwrap : x ≤′ y
+    wrap⁻¹ : x ≤′ y
 
 -- introducing these avoids having `public` re-export `inj₁`, `inj₂` from `Sum`
 pattern ≤-strict p = wrap (inj₁ p)
@@ -66,6 +66,9 @@ pattern ≤-reflexive q = wrap (inj₂ q)
 
 reflexive : _≈_ ⇒ _≤_
 reflexive = ≤-reflexive
+
+refl : Reflexive _≈_ → Reflexive _≤_
+refl rfl = reflexive rfl
 
 module _ (≈-trans : Transitive _≈_) where
 
@@ -119,14 +122,14 @@ module _ (compare : Trichotomous _≈_ _<_) where
 
   total : Total _≤_
   total x y with compare x y
-  ... | tri< x<y x≉y x≯y = inj₁ (≤-strict x<y)
-  ... | tri≈ x≮y x≈y x≯y = inj₁ (≤-reflexive x≈y)
-  ... | tri> x≮y x≉y x>y = inj₂ (≤-strict x>y)
+  ... | tri< x<y x≉y x≯y = inj₁ (<⇒≤ x<y)
+  ... | tri≈ x≮y x≈y x≯y = inj₁ (reflexive x≈y)
+  ... | tri> x≮y x≉y x>y = inj₂ (<⇒≤ x>y)
 
   decidable′ : Decidable _≤_
   decidable′ x y with compare x y
-  ... | tri< x<y _   _ = yes (≤-strict x<y)
-  ... | tri≈ _   x≈y _ = yes (≤-reflexive x≈y)
+  ... | tri< x<y _   _ = yes (<⇒≤ x<y)
+  ... | tri≈ _   x≈y _ = yes (reflexive x≈y)
   ... | tri> x≮y x≉y _ = no λ where (wrap x≤y) → [ x≮y , x≉y ] x≤y
 
 decidable : Decidable _≈_ → Decidable _<_ → Decidable _≤_
