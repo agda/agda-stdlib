@@ -82,6 +82,10 @@ Bug-fixes
 * [issue #3155](https://github.com/agda/agda-stdlib/issues/3155)
   Exposed the `≡-syntax` combinators for `Relation.Binary.Reasoning.MultiSetoid`.
 
+* In `Reflection.TCM`, add `declareData` and `defineData` to the public import
+  list of `Builtin`. This removes the need to import them manually from
+  `Agda.Builtin.Reflection`.
+
 Non-backwards compatible changes
 --------------------------------
 
