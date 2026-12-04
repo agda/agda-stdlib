@@ -90,6 +90,11 @@ Antisymmetric _≈_ _≤_ = Antisym _≤_ _≤_ _≈_
 Irreflexive : REL A B ℓ₁ → REL A B ℓ₂ → Set _
 Irreflexive _≈_ _<_ = ∀ {x y} → x ≈ y → ¬ (x < y)
 
+-- Acyclicity - the `Reflexive` counterpart of `Irreflexive`
+
+Acyclic : Rel A ℓ₁ → Set _
+Acyclic _<_ = ∀ {x} → ¬ (x < x)
+
 -- Asymmetry.
 
 Asymmetric : Rel A ℓ → Set _
