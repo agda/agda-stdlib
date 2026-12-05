@@ -220,6 +220,10 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* The definitions of `_<_` and `_≤_` in `Data.Nat.Binary.Base` have been
+  refactored so as to define `_≤_ = ReflClosure _<_`, mutually with `_<_`,
+  via the constructor `odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]`.
+
 Minor improvements
 ------------------
 
