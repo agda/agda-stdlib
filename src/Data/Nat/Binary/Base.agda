@@ -51,9 +51,6 @@ data _<_ where
   odd<odd   : ∀ {x y} → x < y → 1+[2 x ] < 1+[2 y ]
   -- In these constructors "even" stands for nonzero even.
 
-pattern odd<even≡ = odd<even refl
-pattern odd<even< x<y = odd<even [ x<y ]
-
 _>_ : Rel ℕᵇ 0ℓ
 x > y = y < x
 

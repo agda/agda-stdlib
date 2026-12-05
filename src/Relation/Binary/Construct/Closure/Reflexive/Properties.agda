@@ -66,21 +66,11 @@ module _ {_~_ : Rel A ℓ} where
   sym ~-sym [ x∼y ] = [ ~-sym x∼y ]
   sym ~-sym refl    = refl
 
-  module _ (~-trans : Transitive _~_) where
-
-    trans : Transitive _~ᵒ_
-    trans [ x∼y ] [ y∼z ] = [ ~-trans x∼y y∼z ]
-    trans [ x∼y ] refl     = [ x∼y ]
-    trans refl    [ x∼y ]  = [ x∼y ]
-    trans refl    refl     = refl
-
-    ∼-~ᵒ-trans : RightTrans _~_ _~ᵒ_
-    ∼-~ᵒ-trans x∼y [ y∼z ] = ~-trans x∼y y∼z
-    ∼-~ᵒ-trans x∼y refl    = x∼y
-
-    ∼ᵒ-~-trans : LeftTrans _~ᵒ_ _~_
-    ∼ᵒ-~-trans [ x∼y ] y∼z = ~-trans x∼y y∼z
-    ∼ᵒ-~-trans refl x∼y    = x∼y
+  trans : Transitive _~_ → Transitive _~ᵒ_
+  trans ~-trans [ x∼y ] [ y∼z ] = [ ~-trans x∼y y∼z ]
+  trans ~-trans [ x∼y ] refl    = [ x∼y ]
+  trans ~-trans refl    [ x∼y ] = [ x∼y ]
+  trans ~-trans refl    refl    = refl
 
   antisym : (_≈_ : Rel A p) → Reflexive _≈_ →
             Asymmetric _~_ → Antisymmetric _≈_ _~ᵒ_

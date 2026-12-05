@@ -605,12 +605,6 @@ Additions to existing modules
   Null-irrelevant : Irrelevant Null
   ```
 
-* In `Data.Nat.Binary.Base`:
-  ```agda
-  pattern odd<even≡ = odd<even refl
-  pattern odd<even< x<y = odd<even [ x<y ]
-  ```
-
 * In `Data.Nat.DivMod`:
   ```agda
   m<suc[m/n]*n : ∀ m n → m < suc (m / n) * n
@@ -889,12 +883,6 @@ Additions to existing modules
 * In `Relation.Binary.Construct.Add.Supremum.NonStrict`:
   ```agda
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
-  ```
-
-* In `Relation.Binary.Construct.Closure.Reflexive.Properties`:
-  ```agda
-  ∼-~ᵒ-trans : Transitive _~_ → RightTrans _~_ _~ᵒ_
-  ∼ᵒ-~-trans : Transitive _~_ → LeftTrans _~ᵒ_ _~_
   ```
 
 * In `Relation.Binary.Definitions`:
