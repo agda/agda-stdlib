@@ -220,6 +220,10 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* The definitions of `_<_` and `_≤_` in `Data.Nat.Binary.Base` have been
+  refactored so as to define `_≤_ = ReflClosure _<_`, mutually with `_<_`,
+  via the constructor `odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]`.
+
 Minor improvements
 ------------------
 
@@ -601,6 +605,12 @@ Additions to existing modules
   Null-irrelevant : Irrelevant Null
   ```
 
+* In `Data.Nat.Binary.Base`:
+  ```agda
+  pattern odd<even≡ = odd<even refl
+  pattern odd<even< x<y = odd<even [ x<y ]
+  ```
+
 * In `Data.Nat.DivMod`:
   ```agda
   m<suc[m/n]*n : ∀ m n → m < suc (m / n) * n
@@ -879,6 +889,12 @@ Additions to existing modules
 * In `Relation.Binary.Construct.Add.Supremum.NonStrict`:
   ```agda
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
+  ```
+
+* In `Relation.Binary.Construct.Closure.Reflexive.Properties`:
+  ```agda
+  ∼-~ᵒ-trans : Transitive _~_ → RightTrans _~_ _~ᵒ_
+  ∼ᵒ-~-trans : Transitive _~_ → LeftTrans _~ᵒ_ _~_
   ```
 
 * In `Relation.Binary.Definitions`:

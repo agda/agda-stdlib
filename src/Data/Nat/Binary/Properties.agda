@@ -33,14 +33,17 @@ open import Function.Consequences.Propositional
 open import Level using (0ℓ)
 open import Relation.Binary
 open import Relation.Binary.Consequences using (trans∧irr⇒asym; tri⇒dec<)
+open import Relation.Binary.Construct.Closure.Reflexive as Refl
+  hiding (refl)
+import Relation.Binary.Construct.Closure.Reflexive.Properties as Refl
 open import Relation.Binary.Morphism
   using (IsRelHomomorphism; IsOrderHomomorphism; IsOrderMonomorphism)
 import Relation.Binary.Morphism.OrderMonomorphism as OrderMonomorphism
 open import Relation.Binary.PropositionalEquality.Algebra
   using (magma; isMagma)
-open import Relation.Binary.PropositionalEquality.Core
-  using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym; subst₂;
-        subst; resp₂)
+open import Relation.Binary.PropositionalEquality.Core as ≡
+  using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym
+        ; subst; subst₂; resp₂)
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence; setoid; decSetoid; module ≡-Reasoning;
          isEquivalence)
@@ -53,8 +56,6 @@ open import Algebra.Structures {A = ℕᵇ} _≡_
 import Algebra.Properties.CommutativeSemigroup as CommSemigProp
 import Algebra.Properties.CommutativeSemigroup ℕ.+-commutativeSemigroup
   as ℕ-+-semigroupProperties
-import Relation.Binary.Construct.StrictToNonStrict _≡_ _<_
-  as StrictToNonStrict
 open +-*-Solver
 
 private
@@ -255,17 +256,6 @@ toℕ[x]≡0⇒x≡0 {zero} _ = refl
 ------------------------------------------------------------------------
 -- Basic properties
 
-x≮0 : x ≮ zero
-x≮0 ()
-
-x≢0⇒x>0 : x ≢ zero → x > zero
-x≢0⇒x>0 {zero}     0≢0 =  contradiction refl 0≢0
-x≢0⇒x>0 {2[1+ _ ]} _   =  0<even
-x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
-
-1+[2x]<2[1+x] : ∀ x → 1+[2 x ] < 2[1+ x ]
-1+[2x]<2[1+x] x =  odd<even (inj₂ refl)
-
 <⇒≢ : _<_ ⇒ _≢_
 <⇒≢ (even<even x<x) refl = <⇒≢ x<x refl
 <⇒≢ (odd<odd   x<x) refl = <⇒≢ x<x refl
@@ -281,17 +271,42 @@ x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
 
 <⇒≯ : _<_ ⇒ _≯_
 <⇒≯ (even<even x<y)        (even<even y<x)        = <⇒≯ x<y y<x
-<⇒≯ (even<odd x<y)         (odd<even (inj₁ y<x))  = <⇒≯ x<y y<x
-<⇒≯ (even<odd x<y)         (odd<even (inj₂ refl)) = <⇒≢ x<y refl
-<⇒≯ (odd<even (inj₁ x<y))  (even<odd y<x)         = <⇒≯ x<y y<x
-<⇒≯ (odd<even (inj₂ refl)) (even<odd y<x)         = <⇒≢ y<x refl
+<⇒≯ (even<odd x<y)         (odd<even [ y<x ])  = <⇒≯ x<y y<x
+<⇒≯ (even<odd x<y)         (odd<even≡) = <⇒≢ x<y refl
+<⇒≯ (odd<even< x<y)  (even<odd y<x)         = <⇒≯ x<y y<x
+<⇒≯ (odd<even≡) (even<odd y<x)         = <⇒≢ y<x refl
 <⇒≯ (odd<odd x<y)          (odd<odd y<x)          = <⇒≯ x<y y<x
 
 >⇒≮ : _>_ ⇒ _≮_
 >⇒≮ y<x =  <⇒≯ y<x
 
 <⇒≤ : _<_ ⇒ _≤_
-<⇒≤ = inj₁
+<⇒≤ = [_]
+
+------------------------------------------------------------------------
+-- Other properties of _<_
+
+x≮0 : x ≮ zero
+x≮0 ()
+
+x≢0⇒x>0 : x ≢ zero → x > zero
+x≢0⇒x>0 {zero}     0≢0 =  contradiction refl 0≢0
+x≢0⇒x>0 {2[1+ _ ]} _   =  0<even
+x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
+
+1+[2x]<2[1+x] : ∀ x → 1+[2 x ] < 2[1+ x ]
+1+[2x]<2[1+x] x =  odd<even≡
+
+x<2[1+x] : ∀ x → x < 2[1+ x ]
+x<1+[2x] : ∀ x → x < 1+[2 x ]
+
+x<2[1+x] zero     = 0<even
+x<2[1+x] 2[1+ x ] = even<even (x<2[1+x] x)
+x<2[1+x] 1+[2 x ] = odd<even< (x<1+[2x] x)
+
+x<1+[2x] zero     = 0<odd
+x<1+[2x] 2[1+ x ] = even<odd (x<2[1+x] x)
+x<1+[2x] 1+[2 x ] = odd<odd (x<1+[2x] x)
 
 ------------------------------------------------------------------------
 -- Properties of _<_ and toℕ & fromℕ.
@@ -307,14 +322,14 @@ toℕ-mono-< {2[1+ x ]} {2[1+ y ]} (even<even x<y) =  begin
   where open ℕ.≤-Reasoning;  xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
 toℕ-mono-< {2[1+ x ]} {1+[2 y ]} (even<odd x<y) =
   ℕ.+-monoʳ-≤ 1 (ℕ.*-monoʳ-≤ 2 (toℕ-mono-< x<y))
-toℕ-mono-< {1+[2 x ]} {2[1+ y ]} (odd<even (inj₁ x<y)) =   begin
+toℕ-mono-< {1+[2 x ]} {2[1+ y ]} (odd<even< x<y) =   begin
   ℕ.suc (ℕ.suc (2 ℕ.* xN))    ≡⟨⟩
   2 ℕ.+ (2 ℕ.* xN)            ≡⟨ sym (ℕ.*-distribˡ-+ 2 1 xN) ⟩
   2 ℕ.* (ℕ.suc xN)            ≤⟨ ℕ.*-monoʳ-≤ 2 xN<yN ⟩
   2 ℕ.* yN                    ≤⟨ ℕ.*-monoʳ-≤ 2 (ℕ.n≤1+n _) ⟩
   2 ℕ.* (ℕ.suc yN)            ∎
   where open ℕ.≤-Reasoning;  xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
-toℕ-mono-< {1+[2 x ]} {2[1+ .x ]} (odd<even (inj₂ refl)) =
+toℕ-mono-< {1+[2 x ]} {2[1+ .x ]} (odd<even≡) =
   ℕ.≤-reflexive (sym (ℕ.*-distribˡ-+ 2 1 (toℕ x)))
 toℕ-mono-< {1+[2 x ]} {1+[2 y ]} (odd<odd x<y) =  ℕ.+-monoʳ-< 1 (ℕ.*-monoʳ-< 2 xN<yN)
   where xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
@@ -328,10 +343,10 @@ toℕ-cancel-< {2[1+ x ]} {1+[2 y ]} x<y
   rewrite ℕ.*-distribˡ-+ 2 1 (toℕ x) =
   even<odd (toℕ-cancel-< (ℕ.*-cancelˡ-< 2 _ _ (ℕ.≤-trans (s≤s (ℕ.n≤1+n _)) (s<s⁻¹ x<y))))
 toℕ-cancel-< {1+[2 x ]} {2[1+ y ]} x<y with toℕ x ℕ.≡? toℕ y
-... | yes x≡y = odd<even (inj₂ (toℕ-injective x≡y))
+... | yes x≡y = odd<even (reflexive (toℕ-injective x≡y))
 ... | no  x≢y
   rewrite ℕ.+-suc (toℕ y) (toℕ y ℕ.+ 0) =
-  odd<even (inj₁ (toℕ-cancel-< (ℕ.≤∧≢⇒< (ℕ.*-cancelˡ-≤ 2 (ℕ.+-cancelˡ-≤ 2 _ _ x<y)) x≢y)))
+  odd<even< (toℕ-cancel-< (ℕ.≤∧≢⇒< (ℕ.*-cancelˡ-≤ 2 (ℕ.+-cancelˡ-≤ 2 _ _ x<y)) x≢y))
 toℕ-cancel-< {1+[2 x ]} {1+[2 y ]} x<y =
   odd<odd (toℕ-cancel-< (ℕ.*-cancelˡ-< 2 _ _ (s<s⁻¹ x<y)))
 
@@ -366,15 +381,15 @@ toℕ-isMonomorphism-< = record
 <-trans {zero} {_}      {1+[2 _ ]} _  _        =  0<odd
 <-trans (even<even x<y) (even<even y<z)        =  even<even (<-trans x<y y<z)
 <-trans (even<even x<y) (even<odd y<z)         =  even<odd (<-trans x<y y<z)
-<-trans (even<odd x<y)  (odd<even (inj₁ y<z))  =  even<even (<-trans x<y y<z)
-<-trans (even<odd x<y)  (odd<even (inj₂ refl)) =  even<even x<y
+<-trans (even<odd x<y)  (odd<even< y<z)  =  even<even (<-trans x<y y<z)
+<-trans (even<odd x<y)  (odd<even≡) =  even<even x<y
 <-trans (even<odd x<y)  (odd<odd y<z)          =  even<odd (<-trans x<y y<z)
-<-trans (odd<even (inj₁ x<y))  (even<even y<z) =  odd<even (inj₁ (<-trans x<y y<z))
-<-trans (odd<even (inj₂ refl)) (even<even x<z) =  odd<even (inj₁ x<z)
-<-trans (odd<even (inj₁ x<y))  (even<odd y<z)  =  odd<odd (<-trans x<y y<z)
-<-trans (odd<even (inj₂ refl)) (even<odd x<z)  =  odd<odd x<z
-<-trans (odd<odd x<y) (odd<even (inj₁ y<z))    =  odd<even (inj₁ (<-trans x<y y<z))
-<-trans (odd<odd x<y) (odd<even (inj₂ refl))   =  odd<even (inj₁ x<y)
+<-trans (odd<even< x<y)  (even<even y<z) =  odd<even< (<-trans x<y y<z)
+<-trans (odd<even≡) (even<even x<z) =  odd<even< x<z
+<-trans (odd<even< x<y)  (even<odd y<z)  =  odd<odd (<-trans x<y y<z)
+<-trans (odd<even≡) (even<odd x<z)  =  odd<odd x<z
+<-trans (odd<odd x<y) (odd<even< y<z)    =  odd<even< (<-trans x<y y<z)
+<-trans (odd<odd x<y) (odd<even≡)   =  odd<even< x<y
 <-trans (odd<odd x<y) (odd<odd y<z)            =  odd<odd (<-trans x<y y<z)
 
 <-asym : Asymmetric _<_
@@ -396,12 +411,12 @@ toℕ-isMonomorphism-< = record
 ... | tri≈ _   refl _ =  tri> (>⇒≮ gt) (>⇒≢ gt) gt
   where
   gt = subst (_< 2[1+ x ]) refl (1+[2x]<2[1+x] x)
-... | tri> _ _ y<x =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = odd<even (inj₁ y<x)
+... | tri> _ _ y<x =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = odd<even< y<x
 <-cmp 1+[2 _ ] zero =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = 0<odd
 <-cmp 1+[2 x ] 2[1+ y ]  with <-cmp x y
-... | tri< x<y _ _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even (inj₁ x<y)
-... | tri≈ _ x≡y _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even (inj₂ x≡y)
-... | tri> _ _ x>y =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = even<odd x>y
+... | tri< x<y _ _  =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even< x<y
+... | tri≈ _ refl _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even≡
+... | tri> _ _ x>y  =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = even<odd x>y
 <-cmp 1+[2 x ] 1+[2 y ]  with <-cmp x y
 ... | tri< x<y _  _   =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<odd x<y
 ... | tri≈ _ refl _   =  tri≈ (≡⇒≮ refl) refl (≡⇒≯ refl)
@@ -441,66 +456,55 @@ _<?_ = tri⇒dec< <-cmp
   }
 
 ------------------------------------------------------------------------
--- Other properties of _<_
-
-x<2[1+x] : ∀ x → x < 2[1+ x ]
-x<1+[2x] : ∀ x → x < 1+[2 x ]
-
-x<2[1+x] zero     = 0<even
-x<2[1+x] 2[1+ x ] = even<even (x<2[1+x] x)
-x<2[1+x] 1+[2 x ] = odd<even (inj₁ (x<1+[2x] x))
-
-x<1+[2x] zero     = 0<odd
-x<1+[2x] 2[1+ x ] = even<odd (x<2[1+x] x)
-x<1+[2x] 1+[2 x ] = odd<odd (x<1+[2x] x)
-
-------------------------------------------------------------------------
 -- Properties of _≤_
 ------------------------------------------------------------------------
 -- Basic properties
 
 <⇒≱ : _<_ ⇒ _≱_
-<⇒≱ x<y (inj₁ y<x) =  contradiction y<x (<⇒≯ x<y)
-<⇒≱ x<y (inj₂ y≡x) =  contradiction (sym y≡x) (<⇒≢ x<y)
+<⇒≱ x<y [ y<x ] =  contradiction y<x (<⇒≯ x<y)
+<⇒≱ x<y Refl.refl =  contradiction refl (<⇒≢ x<y)
 
 ≤⇒≯ : _≤_ ⇒ _≯_
 ≤⇒≯ x≤y x>y =  <⇒≱ x>y x≤y
 
 ≮⇒≥ : _≮_ ⇒ _≥_
 ≮⇒≥ {x} {y} x≮y  with <-cmp x y
-... | tri< lt _  _   =  contradiction lt x≮y
-... | tri≈ _  eq _   =  inj₂ (sym eq)
+... | tri< x<y _  _   =  contradiction x<y x≮y
+... | tri≈ _  x≡y _   =  reflexive (sym x≡y)
 ... | tri> _  _  y<x =  <⇒≤ y<x
 
 ≰⇒> : _≰_ ⇒ _>_
 ≰⇒> {x} {y} x≰y  with <-cmp x y
-... | tri< lt _  _   =  contradiction (<⇒≤ lt) x≰y
-... | tri≈ _  eq _   =  contradiction (inj₂ eq) x≰y
+... | tri< x<y _  _  =  contradiction (<⇒≤ x<y) x≰y
+... | tri≈ _  x≡y _ = contradiction (reflexive x≡y) x≰y
 ... | tri> _  _  x>y =  x>y
 
 ≤∧≢⇒< : ∀ {x y} → x ≤ y → x ≢ y → x < y
-≤∧≢⇒< (inj₁ x<y) _   =  x<y
-≤∧≢⇒< (inj₂ x≡y) x≢y =  contradiction x≡y x≢y
+≤∧≢⇒< [ x<y ] _   =  x<y
+≤∧≢⇒< Refl.refl x≢y =  contradiction refl x≢y
+
+------------------------------------------------------------------------
+-- Other properties of _≤_
 
 0≤x : ∀ x → zero ≤ x
-0≤x zero     =  inj₂ refl
-0≤x 2[1+ _ ] =  inj₁ 0<even
-0≤x 1+[2 x ] =  inj₁ 0<odd
+0≤x zero     =  Refl.refl
+0≤x 2[1+ _ ] =  [ 0<even ]
+0≤x 1+[2 x ] =  [ 0<odd ]
 
 x≤0⇒x≡0 : x ≤ zero → x ≡ zero
-x≤0⇒x≡0 (inj₂ x≡0) = x≡0
+x≤0⇒x≡0 Refl.refl = refl
 
 ------------------------------------------------------------------------
 -- Properties of _<_ and toℕ & fromℕ.
 
 fromℕ-mono-≤ : fromℕ Preserves ℕ._≤_ ⟶ _≤_
 fromℕ-mono-≤ m≤n  with ℕ.m≤n⇒m<n∨m≡n m≤n
-... | inj₁ m<n =  inj₁ (fromℕ-mono-< m<n)
-... | inj₂ m≡n =  inj₂ (cong fromℕ m≡n)
+... | inj₁ m<n  =  [ fromℕ-mono-< m<n ]
+... | inj₂ m≡n  =  reflexive (cong fromℕ m≡n)
 
 toℕ-mono-≤ : toℕ Preserves _≤_ ⟶ ℕ._≤_
-toℕ-mono-≤ (inj₁ x<y)  =  ℕ.<⇒≤ (toℕ-mono-< x<y)
-toℕ-mono-≤ (inj₂ refl) =  ℕ.≤-reflexive refl
+toℕ-mono-≤ [ x<y ]  =  ℕ.<⇒≤ (toℕ-mono-< x<y)
+toℕ-mono-≤ Refl.refl =  ℕ.≤-refl
 
 toℕ-cancel-≤ : ∀ {x y} → toℕ x ℕ.≤ toℕ y → x ≤ y
 toℕ-cancel-≤ = subst₂ _≤_ (fromℕ-toℕ _) (fromℕ-toℕ _) ∘ fromℕ-mono-≤
@@ -525,39 +529,30 @@ toℕ-isMonomorphism-≤ = record
 -- Relational properties of _≤_
 
 ≤-refl : Reflexive _≤_
-≤-refl =  inj₂ refl
+≤-refl = Refl.refl
 
 ≤-reflexive : _≡_ ⇒ _≤_
-≤-reflexive {x} {_} refl =  ≤-refl {x}
+≤-reflexive refl =  ≤-refl
 
 ≤-trans : Transitive _≤_
-≤-trans = StrictToNonStrict.trans isEquivalence (resp₂ _<_) <-trans
+≤-trans = Refl.trans <-trans
 
-<-≤-trans : ∀ {x y z} → x < y → y ≤ z → x < z
-<-≤-trans x<y (inj₁ y<z)  =  <-trans x<y y<z
-<-≤-trans x<y (inj₂ refl) =  x<y
+<-≤-trans : RightTrans _<_ _≤_
+<-≤-trans = Refl.∼-~ᵒ-trans <-trans
 
-≤-<-trans : ∀ {x y z} → x ≤ y → y < z → x < z
-≤-<-trans (inj₁ x<y)  y<z =  <-trans x<y y<z
-≤-<-trans (inj₂ refl) y<z =  y<z
+≤-<-trans : LeftTrans _≤_ _<_
+≤-<-trans = Refl.∼ᵒ-~-trans <-trans
 
 ≤-antisym : Antisymmetric _≡_ _≤_
-≤-antisym = StrictToNonStrict.antisym isEquivalence <-trans <-irrefl
+≤-antisym = Refl.antisym _≡_ refl <-asym
 
 ≤-total : Total _≤_
-≤-total x y with <-cmp x y
-... | tri< x<y _  _   = inj₁ (<⇒≤ x<y)
-... | tri≈ _  x≡y _   = inj₁ (≤-reflexive x≡y)
-... | tri> _  _   y<x = inj₂ (<⇒≤ y<x)
+≤-total = Refl.total <-cmp
 
 -- Should not be implemented via the morphism `toℕ` in order to
 -- preserve O(log n) time requirement.
 _≤?_ : Decidable _≤_
-x ≤? y with <-cmp x y
-... | tri< x<y _   _   = yes (<⇒≤ x<y)
-... | tri≈ _   x≡y _   = yes (≤-reflexive x≡y)
-... | tri> _   _   y<x = no (<⇒≱ y<x)
-
+_≤?_ = Refl.decidable <-cmp
 
 ------------------------------------------------------------------------
 -- Structures
@@ -1399,8 +1394,8 @@ suc-mono-≤ {x} {y} x≤y =  begin
   where open ≤-Reasoning
 
 suc[x]≤y⇒x<y : ∀ {x y} → suc x ≤ y → x < y
-suc[x]≤y⇒x<y {x} (inj₁ sx<y) = <-trans (x<suc[x] x) sx<y
-suc[x]≤y⇒x<y {x} (inj₂ refl) = x<suc[x] x
+suc[x]≤y⇒x<y {x} [ sx<y ] = <-trans (x<suc[x] x) sx<y
+suc[x]≤y⇒x<y {x} Refl.refl = x<suc[x] x
 
 x<y⇒suc[x]≤y : ∀ {x y} → x < y → suc x ≤ y
 x<y⇒suc[x]≤y {x} {y} x<y = begin
