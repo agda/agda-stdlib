@@ -220,6 +220,12 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* [Issue #1344](https://github.com/agda/agda-stdlib/issues/1344)
+  The relation `Relation.Binary.Construct.Closure.ReflClosure` has been
+  redefined as an instance of `Relation.Binary.Construct.StrictToNonStrict`,
+  whose (new) pattern synonyms `≤-strict`, `≤-reflexive` are renamed to
+  `[_]`, `reflexive` for backwards compatibility with the old definitions.
+
 Minor improvements
 ------------------
 
@@ -351,6 +357,11 @@ Deprecated names
 * In `Reflection.AST.AlphaEquality`:
   ```agda
   ≟⇒α     ↦   ≡?⇒α
+  ```
+
+* In `Relation.Binary.Construct.Closure.Reflexive.Properties`:
+  ```agda
+  =[]⇒    ↦   Relation.Binary.Construct.Closure.Reflexive.map
   ```
 
 * In `Relation.Binary.PropositionalEquality`:
@@ -879,6 +890,13 @@ Additions to existing modules
 * In `Relation.Binary.Construct.Add.Supremum.NonStrict`:
   ```agda
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
+  ```
+
+* In `Relation.Binary.Construct.StrictToNonStrict`:
+  ```agda
+  pattern ≤-strict p
+  pattern ≤-reflexive p
+  isDecPreorder : IsDecPreorder _≈_ _<_ → IsDecPreorder _≈_ _≤_
   ```
 
 * In `Relation.Binary.Definitions`:
