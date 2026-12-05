@@ -78,11 +78,11 @@ x ≱ y = ¬ (x ≥ y)
 double : ℕᵇ → ℕᵇ
 double zero     = zero
 double 2[1+ x ] = 2[1+ 1+[2 x ] ]
-double 1+[2 x ] = 2[1+ (double x) ]
+double 1+[2 x ] = 2[1+ double x ]
 
 suc : ℕᵇ → ℕᵇ
 suc zero     =  1+[2 zero ]
-suc 2[1+ x ] =  1+[2 (suc x) ]
+suc 2[1+ x ] =  1+[2 suc x ]
 suc 1+[2 x ] =  2[1+ x ]
 
 pred : ℕᵇ → ℕᵇ
@@ -100,9 +100,9 @@ _+_ : Op₂ ℕᵇ
 zero     + y        =  y
 x        + zero     =  x
 2[1+ x ] + 2[1+ y ] =  2[1+ suc (x + y) ]
-2[1+ x ] + 1+[2 y ] =  suc 2[1+ (x + y) ]
-1+[2 x ] + 2[1+ y ] =  suc 2[1+ (x + y) ]
-1+[2 x ] + 1+[2 y ] =  suc 1+[2 (x + y) ]
+2[1+ x ] + 1+[2 y ] =  suc 2[1+ x + y ]
+1+[2 x ] + 2[1+ y ] =  suc 2[1+ x + y ]
+1+[2 x ] + 1+[2 y ] =  suc 1+[2 x + y ]
 
 _*_ : Op₂ ℕᵇ
 zero     * _        =  zero

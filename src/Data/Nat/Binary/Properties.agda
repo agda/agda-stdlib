@@ -23,16 +23,17 @@ open import Data.Nat.Divisibility using (∣-refl)
 import Data.Nat.Properties as ℕ
 open import Data.Nat.Solver using (module +-*-Solver)
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂; ∃)
-open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
-open import Function.Base using (_∘_; _$_; id)
+open import Data.Sum.Base as Sum using (_⊎_; inj₁; inj₂)
+open import Function.Base using (_∘_; _$_; id; flip)
 open import Function.Definitions using (Injective; Surjective;
   Inverseˡ; Inverseʳ; Inverseᵇ)
 open import Function.Consequences.Propositional
  using (strictlySurjective⇒surjective; strictlyInverseˡ⇒inverseˡ
         ; strictlyInverseʳ⇒inverseʳ)
-open import Level using (0ℓ)
-open import Relation.Binary
-open import Relation.Binary.Consequences using (trans∧irr⇒asym; tri⇒dec<)
+open import Relation.Binary.Bundles
+open import Relation.Binary.Core using (_⇒_)
+open import Relation.Binary.Definitions
+open import Relation.Binary.Consequences using (tri⇒dec<)
 open import Relation.Binary.Construct.Closure.Reflexive as Refl
   hiding (refl)
 import Relation.Binary.Construct.Closure.Reflexive.Properties as Refl
@@ -42,14 +43,14 @@ import Relation.Binary.Morphism.OrderMonomorphism as OrderMonomorphism
 open import Relation.Binary.PropositionalEquality.Algebra
   using (magma; isMagma)
 open import Relation.Binary.PropositionalEquality.Core as ≡
-  using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym
-        ; subst; subst₂; resp₂)
+  using (_≡_; refl; cong; cong₂; sym; _≗_; trans
+        ; subst; subst₂; resp₂; _≢_; ≢-sym; ¬[x≢x])
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence; setoid; decSetoid; module ≡-Reasoning;
          isEquivalence)
-open import Relation.Nullary using (¬_; yes; no)
-import Relation.Nullary.Decidable as Dec
-open import Relation.Nullary.Negation.Core using (contradiction)
+open import Relation.Binary.Structures
+open import Relation.Nullary.Decidable.Core as Dec using (Dec; yes; no)
+open import Relation.Nullary.Negation.Core using (¬_; contradiction)
 
 open import Algebra.Definitions {A = ℕᵇ} _≡_
 open import Algebra.Structures {A = ℕᵇ} _≡_
@@ -60,7 +61,8 @@ open +-*-Solver
 
 private
   variable
-    x : ℕᵇ
+    x y : ℕᵇ
+
 
 infix 4  _<?_ _≡?_ _≤?_
 
@@ -94,10 +96,10 @@ zero     ≡? 1+[2 _ ] =  no λ()
 ≡-isDecEquivalence : IsDecEquivalence {A = ℕᵇ} _≡_
 ≡-isDecEquivalence = isDecEquivalence _≡?_
 
-≡-setoid : Setoid 0ℓ 0ℓ
+≡-setoid : Setoid _ _
 ≡-setoid = setoid ℕᵇ
 
-≡-decSetoid : DecSetoid 0ℓ 0ℓ
+≡-decSetoid : DecSetoid _ _
 ≡-decSetoid = decSetoid _≡?_
 
 ------------------------------------------------------------------------
@@ -239,11 +241,11 @@ toℕ-inverseᵇ = toℕ-inverseˡ , toℕ-inverseʳ
 fromℕ-pred : ∀ n → fromℕ (ℕ.pred n) ≡ pred (fromℕ n)
 fromℕ-pred n = begin
   fromℕ (ℕ.pred n)        ≡⟨ cong (fromℕ ∘ ℕ.pred) (sym (toℕ-fromℕ n)) ⟩
-  fromℕ (ℕ.pred (toℕ y))  ≡⟨ cong fromℕ (sym (toℕ-pred y)) ⟩
-  fromℕ (toℕ (pred y))    ≡⟨ fromℕ-toℕ (pred y) ⟩
-  pred y                  ≡⟨ refl ⟩
+  fromℕ (ℕ.pred (toℕ nᵇ)) ≡⟨ cong fromℕ (sym (toℕ-pred nᵇ)) ⟩
+  fromℕ (toℕ (pred nᵇ))   ≡⟨ fromℕ-toℕ (pred nᵇ) ⟩
+  pred nᵇ                 ≡⟨⟩
   pred (fromℕ n)          ∎
-  where open ≡-Reasoning;  y = fromℕ n
+  where open ≡-Reasoning; nᵇ = fromℕ n
 
 x≡0⇒toℕ[x]≡0 : x ≡ zero → toℕ x ≡ 0
 x≡0⇒toℕ[x]≡0 {zero} _ = refl
@@ -257,17 +259,17 @@ toℕ[x]≡0⇒x≡0 {zero} _ = refl
 -- Basic properties
 
 <⇒≢ : _<_ ⇒ _≢_
-<⇒≢ (even<even x<x) refl = <⇒≢ x<x refl
-<⇒≢ (odd<odd   x<x) refl = <⇒≢ x<x refl
+<⇒≢ (even<even x<x) = <⇒≢ x<x ∘ 2[1+_]-injective
+<⇒≢ (odd<odd   x<x) = <⇒≢ x<x ∘ 1+[2_]-injective
 
 >⇒≢ : _>_ ⇒ _≢_
->⇒≢ y<x =  ≢-sym (<⇒≢ y<x)
+>⇒≢ = ≢-sym ∘ <⇒≢
 
 ≡⇒≮ : _≡_ ⇒ _≮_
-≡⇒≮ x≡y x<y =  <⇒≢ x<y x≡y
+≡⇒≮ = flip <⇒≢
 
 ≡⇒≯ : _≡_ ⇒ _≯_
-≡⇒≯ x≡y x>y =  >⇒≢ x>y x≡y
+≡⇒≯ = flip >⇒≢
 
 <⇒≯ : _<_ ⇒ _≯_
 <⇒≯ (even<even x<y)        (even<even y<x)        = <⇒≯ x<y y<x
@@ -278,7 +280,7 @@ toℕ[x]≡0⇒x≡0 {zero} _ = refl
 <⇒≯ (odd<odd x<y)          (odd<odd y<x)          = <⇒≯ x<y y<x
 
 >⇒≮ : _>_ ⇒ _≮_
->⇒≮ y<x =  <⇒≯ y<x
+>⇒≮ = <⇒≯
 
 <⇒≤ : _<_ ⇒ _≤_
 <⇒≤ = [_]
@@ -290,7 +292,7 @@ x≮0 : x ≮ zero
 x≮0 ()
 
 x≢0⇒x>0 : x ≢ zero → x > zero
-x≢0⇒x>0 {zero}     0≢0 =  contradiction refl 0≢0
+x≢0⇒x>0 {zero}     0≢0 =  ¬[x≢x] 0≢0
 x≢0⇒x>0 {2[1+ _ ]} _   =  0<even
 x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
 
@@ -311,7 +313,7 @@ x<1+[2x] 1+[2 x ] = odd<odd (x<1+[2x] x)
 ------------------------------------------------------------------------
 -- Properties of _<_ and toℕ & fromℕ.
 
-toℕ-mono-< : toℕ Preserves _<_ ⟶ ℕ._<_
+toℕ-mono-< : Monotonic₁ _<_ ℕ._<_ toℕ
 toℕ-mono-< {zero}     {2[1+ _ ]} _               =  ℕ.0<1+n
 toℕ-mono-< {zero}     {1+[2 _ ]} _               =  ℕ.0<1+n
 toℕ-mono-< {2[1+ x ]} {2[1+ y ]} (even<even x<y) =  begin
@@ -334,7 +336,7 @@ toℕ-mono-< {1+[2 x ]} {2[1+ .x ]} (odd<even≡) =
 toℕ-mono-< {1+[2 x ]} {1+[2 y ]} (odd<odd x<y) =  ℕ.+-monoʳ-< 1 (ℕ.*-monoʳ-< 2 xN<yN)
   where xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
 
-toℕ-cancel-< : ∀ {x y} → toℕ x ℕ.< toℕ y → x < y
+toℕ-cancel-< : toℕ x ℕ.< toℕ y → x < y
 toℕ-cancel-< {zero}     {2[1+ y ]} x<y = 0<even
 toℕ-cancel-< {zero}     {1+[2 y ]} x<y = 0<odd
 toℕ-cancel-< {2[1+ x ]} {2[1+ y ]} x<y =
@@ -350,10 +352,10 @@ toℕ-cancel-< {1+[2 x ]} {2[1+ y ]} x<y with toℕ x ℕ.≡? toℕ y
 toℕ-cancel-< {1+[2 x ]} {1+[2 y ]} x<y =
   odd<odd (toℕ-cancel-< (ℕ.*-cancelˡ-< 2 _ _ (s<s⁻¹ x<y)))
 
-fromℕ-cancel-< : ∀ {x y} → fromℕ x < fromℕ y → x ℕ.< y
+fromℕ-cancel-< : ∀ {m n} → fromℕ m < fromℕ n → m ℕ.< n
 fromℕ-cancel-< = subst₂ ℕ._<_ (toℕ-fromℕ _) (toℕ-fromℕ _) ∘ toℕ-mono-<
 
-fromℕ-mono-< : fromℕ Preserves ℕ._<_ ⟶ _<_
+fromℕ-mono-< : Monotonic₁ ℕ._<_ _<_ fromℕ
 fromℕ-mono-< = toℕ-cancel-< ∘ subst₂ ℕ._<_ (sym (toℕ-fromℕ _)) (sym (toℕ-fromℕ _))
 
 toℕ-isHomomorphism-< : IsOrderHomomorphism _≡_ _≡_ _<_ ℕ._<_ toℕ
@@ -373,8 +375,7 @@ toℕ-isMonomorphism-< = record
 -- Relational properties of _<_
 
 <-irrefl : Irreflexive _≡_ _<_
-<-irrefl refl (even<even x<x) =  <-irrefl refl x<x
-<-irrefl refl (odd<odd x<x)   =  <-irrefl refl x<x
+<-irrefl = flip <⇒≢
 
 <-trans : Transitive _<_
 <-trans {zero} {_}      {2[1+ _ ]} _  _        =  0<even
@@ -393,7 +394,7 @@ toℕ-isMonomorphism-< = record
 <-trans (odd<odd x<y) (odd<odd y<z)            =  odd<odd (<-trans x<y y<z)
 
 <-asym : Asymmetric _<_
-<-asym {x} {y} = trans∧irr⇒asym refl <-trans <-irrefl {x} {y}
+<-asym x<y = <-irrefl refl ∘ <-trans x<y
 
 -- Should not be implemented via the morphism `toℕ` in order to
 -- preserve O(log n) time requirement.
@@ -403,16 +404,16 @@ toℕ-isMonomorphism-< = record
 <-cmp zero     1+[2 _ ]  = tri< 0<odd  (λ()) x≮0
 <-cmp 2[1+ _ ] zero      = tri> (λ())  (λ()) 0<even
 <-cmp 2[1+ x ] 2[1+ y ]  with <-cmp x y
-... | tri< x<y _    _   =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = even<even x<y
+... | tri< x<y _    _   =  tri< lt (flip <-irrefl lt) (<-asym lt)  where lt = even<even x<y
 ... | tri≈ _   refl _   =  tri≈ (<-irrefl refl) refl (<-irrefl refl)
-... | tri> _   _    x>y =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = even<even x>y
+... | tri> _   _    x>y =  tri> (<-asym gt) (>⇒≢ gt) gt  where gt = even<even x>y
 <-cmp 2[1+ x ] 1+[2 y ]  with <-cmp x y
-... | tri< x<y _    _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = even<odd x<y
-... | tri≈ _   refl _ =  tri> (>⇒≮ gt) (>⇒≢ gt) gt
+... | tri< x<y _    _ =  tri< lt (flip <-irrefl lt) (<-asym lt)  where lt = even<odd x<y
+... | tri≈ _   refl _ =  tri> (<-asym gt) (>⇒≢ gt) gt
   where
   gt = subst (_< 2[1+ x ]) refl (1+[2x]<2[1+x] x)
-... | tri> _ _ y<x =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = odd<even< y<x
-<-cmp 1+[2 _ ] zero =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = 0<odd
+... | tri> _ _ y<x =  tri> (<-asym gt) (>⇒≢ gt) gt  where gt = odd<even< y<x
+<-cmp 1+[2 _ ] zero =  tri> (<-asym gt) (>⇒≢ gt) gt  where gt = 0<odd
 <-cmp 1+[2 x ] 2[1+ y ]  with <-cmp x y
 ... | tri< x<y _ _  =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even< x<y
 ... | tri≈ _ refl _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even≡
@@ -479,7 +480,7 @@ _<?_ = tri⇒dec< <-cmp
 ... | tri≈ _  x≡y _ = contradiction (reflexive x≡y) x≰y
 ... | tri> _  _  x>y =  x>y
 
-≤∧≢⇒< : ∀ {x y} → x ≤ y → x ≢ y → x < y
+≤∧≢⇒< : x ≤ y → x ≢ y → x < y
 ≤∧≢⇒< [ x<y ] _   =  x<y
 ≤∧≢⇒< Refl.refl x≢y =  contradiction refl x≢y
 
@@ -497,12 +498,12 @@ x≤0⇒x≡0 Refl.refl = refl
 ------------------------------------------------------------------------
 -- Properties of _<_ and toℕ & fromℕ.
 
-fromℕ-mono-≤ : fromℕ Preserves ℕ._≤_ ⟶ _≤_
+fromℕ-mono-≤ : Monotonic₁ ℕ._≤_ _≤_ fromℕ
 fromℕ-mono-≤ m≤n  with ℕ.m≤n⇒m<n∨m≡n m≤n
 ... | inj₁ m<n  =  [ fromℕ-mono-< m<n ]
 ... | inj₂ m≡n  =  reflexive (cong fromℕ m≡n)
 
-toℕ-mono-≤ : toℕ Preserves _≤_ ⟶ ℕ._≤_
+toℕ-mono-≤ : Monotonic₁ _≤_ ℕ._≤_ toℕ
 toℕ-mono-≤ [ x<y ]  =  ℕ.<⇒≤ (toℕ-mono-< x<y)
 toℕ-mono-≤ Refl.refl =  ℕ.≤-refl
 
@@ -586,22 +587,22 @@ _≤?_ = Refl.decidable <-cmp
 ------------------------------------------------------------------------
 -- Bundles
 
-≤-preorder : Preorder 0ℓ 0ℓ 0ℓ
+≤-preorder : Preorder _ _ _
 ≤-preorder = record
   { isPreorder = ≤-isPreorder
   }
 
-≤-partialOrder : Poset 0ℓ 0ℓ 0ℓ
+≤-partialOrder : Poset _ _ _
 ≤-partialOrder = record
   { isPartialOrder = ≤-isPartialOrder
   }
 
-≤-totalOrder : TotalOrder 0ℓ 0ℓ 0ℓ
+≤-totalOrder : TotalOrder _ _ _
 ≤-totalOrder = record
   { isTotalOrder = ≤-isTotalOrder
   }
 
-≤-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
+≤-decTotalOrder : DecTotalOrder _ _ _
 ≤-decTotalOrder = record
   { isDecTotalOrder = ≤-isDecTotalOrder
   }
@@ -626,10 +627,10 @@ module ≤-Reasoning where
 -- Properties of _<ℕ_
 ------------------------------------------------------------------------
 
-<⇒<ℕ : ∀ {x y} → x < y → x <ℕ y
-<⇒<ℕ x<y = toℕ-mono-< x<y
+<⇒<ℕ : x < y → x <ℕ y
+<⇒<ℕ = toℕ-mono-<
 
-<ℕ⇒< : ∀ {x y} → x <ℕ y → x < y
+<ℕ⇒< : x <ℕ y → x < y
 <ℕ⇒< {x} {y} t[x]<t[y] = begin-strict
   x             ≡⟨ sym (fromℕ-toℕ x) ⟩
   fromℕ (toℕ x) <⟨ fromℕ-mono-< t[x]<t[y] ⟩
@@ -667,7 +668,7 @@ toℕ-homo-+ 2[1+ x ] 1+[2 y ] = begin
                                              refl m n ⟩
   (2 ℕ.* ℕ.suc m) ℕ.+ (ℕ.suc (2 ℕ.* n)) ≡⟨⟩
   toℕ 2[1+ x ] ℕ.+ toℕ 1+[2 y ]         ∎
-  where open ≡-Reasoning;  m = toℕ x; n = toℕ y
+  where open ≡-Reasoning;  m = toℕ x;  n = toℕ y
 
 toℕ-homo-+ 1+[2 x ] 2[1+ y ] = begin
   toℕ (1+[2 x ] + 2[1+ y ])                 ≡⟨⟩
@@ -796,26 +797,26 @@ private
 ------------------------------------------------------------------------
 -- Bundles for _+_
 
-+-magma : Magma 0ℓ 0ℓ
++-magma : Magma _ _
 +-magma = magma _+_
 
-+-semigroup : Semigroup 0ℓ 0ℓ
++-semigroup : Semigroup _ _
 +-semigroup = record
   { isSemigroup = +-isSemigroup
   }
 
-+-commutativeSemigroup : CommutativeSemigroup 0ℓ 0ℓ
++-commutativeSemigroup : CommutativeSemigroup _ _
 +-commutativeSemigroup = record
   { isCommutativeSemigroup = +-isCommutativeSemigroup
   }
 
-+-0-monoid : Monoid 0ℓ 0ℓ
++-0-monoid : Monoid _ _
 +-0-monoid = record
   { ε        = zero
   ; isMonoid = +-0-isMonoid
   }
 
-+-0-commutativeMonoid : CommutativeMonoid 0ℓ 0ℓ
++-0-commutativeMonoid : CommutativeMonoid _ _
 +-0-commutativeMonoid = record
   { isCommutativeMonoid = +-0-isCommutativeMonoid
   }
@@ -825,7 +826,7 @@ module Bin+CSemigroup = CommSemigProp +-commutativeSemigroup
 ------------------------------------------------------------------------
 -- Properties of _+_ and _≤_
 
-+-mono-≤ : _+_ Preserves₂ _≤_ ⟶ _≤_ ⟶ _≤_
++-mono-≤ : Monotonic₂ _≤_ _≤_ _≤_ _+_
 +-mono-≤ {x} {x′} {y} {y′} x≤x′ y≤y′ =  begin
   x + y                 ≡⟨ sym $ cong₂ _+_ (fromℕ-toℕ x) (fromℕ-toℕ y) ⟩
   fromℕ m + fromℕ n     ≡⟨ sym (fromℕ-homo-+ m n) ⟩
@@ -839,13 +840,13 @@ module Bin+CSemigroup = CommSemigProp +-commutativeSemigroup
   n    = toℕ y;             n′   = toℕ y′
   m≤m′ = toℕ-mono-≤ x≤x′;   n≤n′ = toℕ-mono-≤ y≤y′
 
-+-monoˡ-≤ : ∀ x → (_+ x) Preserves _≤_ ⟶ _≤_
++-monoˡ-≤ : ∀ x → Monotonic₁ _≤_ _≤_ (_+ x)
 +-monoˡ-≤ x y≤z =  +-mono-≤ y≤z (≤-refl {x})
 
-+-monoʳ-≤ : ∀ x → (x +_) Preserves _≤_ ⟶ _≤_
++-monoʳ-≤ : ∀ x → Monotonic₁ _≤_ _≤_ (x +_)
 +-monoʳ-≤ x y≤z =  +-mono-≤ (≤-refl {x}) y≤z
 
-+-mono-<-≤ : _+_ Preserves₂ _<_ ⟶ _≤_ ⟶ _<_
++-mono-<-≤ : Monotonic₂ _<_ _≤_ _<_ _+_
 +-mono-<-≤ {x} {x′} {y} {y′} x<x′ y≤y′ =  begin-strict
   x + y                  ≡⟨ sym $ cong₂ _+_ (fromℕ-toℕ x) (fromℕ-toℕ y) ⟩
   fromℕ m + fromℕ n      ≡⟨ sym (fromℕ-homo-+ m n) ⟩
@@ -859,15 +860,15 @@ module Bin+CSemigroup = CommSemigProp +-commutativeSemigroup
   m′   = toℕ x′;            n′   = toℕ y′
   m<m′ = toℕ-mono-< x<x′;   n≤n′ = toℕ-mono-≤ y≤y′
 
-+-mono-≤-< : _+_ Preserves₂ _≤_ ⟶ _<_ ⟶ _<_
++-mono-≤-< : Monotonic₂ _≤_ _<_ _<_ _+_
 +-mono-≤-< {x} {x′} {y} {y′} x≤x′ y<y′ =  subst₂ _<_ (+-comm y x) (+-comm y′ x′) y+x<y′+x′
   where
   y+x<y′+x′ =  +-mono-<-≤ y<y′ x≤x′
 
-+-monoˡ-< : ∀ x → (_+ x) Preserves _<_ ⟶ _<_
++-monoˡ-< : ∀ x → Monotonic₁ _<_ _<_ (_+ x)
 +-monoˡ-< x y<z =  +-mono-<-≤ y<z (≤-refl {x})
 
-+-monoʳ-< : ∀ x → (x +_) Preserves _<_ ⟶ _<_
++-monoʳ-< : ∀ x → Monotonic₁ _<_ _<_ (x +_)
 +-monoʳ-< x y<z =  +-mono-≤-< (≤-refl {x}) y<z
 
 x≤y+x : ∀ x y → x ≤ y + x
@@ -905,9 +906,9 @@ x<1⇒x≡0 0<odd = refl
 ------------------------------------------------------------------------
 -- Other properties
 
-x≢0⇒x+y≢0 : ∀ {x} (y : ℕᵇ) → x ≢ zero → x + y ≢ zero
+x≢0⇒x+y≢0 : ∀ (y : ℕᵇ) → x ≢ zero → x + y ≢ zero
 x≢0⇒x+y≢0 {2[1+ _ ]} zero _   =  λ()
-x≢0⇒x+y≢0 {zero}     _    0≢0 =  contradiction refl 0≢0
+x≢0⇒x+y≢0 {zero}     _    0≢0 =  ¬[x≢x] 0≢0
 
 ------------------------------------------------------------------------
 -- Properties of _*_
@@ -1128,32 +1129,32 @@ private
 ------------------------------------------------------------------------
 -- Bundles
 
-*-magma : Magma 0ℓ 0ℓ
+*-magma : Magma _ _
 *-magma = record
   { isMagma = *-isMagma
   }
 
-*-semigroup : Semigroup 0ℓ 0ℓ
+*-semigroup : Semigroup _ _
 *-semigroup = record
   { isSemigroup = *-isSemigroup
   }
 
-*-1-monoid : Monoid 0ℓ 0ℓ
+*-1-monoid : Monoid _ _
 *-1-monoid = record
   { isMonoid = *-1-isMonoid
   }
 
-*-1-commutativeMonoid : CommutativeMonoid 0ℓ 0ℓ
+*-1-commutativeMonoid : CommutativeMonoid _ _
 *-1-commutativeMonoid = record
   { isCommutativeMonoid = *-1-isCommutativeMonoid
   }
 
-+-*-semiring : Semiring 0ℓ 0ℓ
++-*-semiring : Semiring _ _
 +-*-semiring = record
   { isSemiring = +-*-isSemiring
   }
 
-+-*-commutativeSemiring : CommutativeSemiring 0ℓ 0ℓ
++-*-commutativeSemiring : CommutativeSemiring _ _
 +-*-commutativeSemiring = record
   { isCommutativeSemiring = +-*-isCommutativeSemiring
   }
@@ -1161,7 +1162,7 @@ private
 ------------------------------------------------------------------------
 -- Properties of _*_ and _≤_ & _<_
 
-*-mono-≤ : _*_ Preserves₂ _≤_ ⟶ _≤_ ⟶ _≤_
+*-mono-≤ : Monotonic₂ _≤_ _≤_ _≤_ _*_
 *-mono-≤ {x} {u} {y} {v} x≤u y≤v = toℕ-cancel-≤ (begin
   toℕ (x * y)      ≡⟨ toℕ-homo-* x y ⟩
   toℕ x ℕ.* toℕ y  ≤⟨ ℕ.*-mono-≤ (toℕ-mono-≤ x≤u) (toℕ-mono-≤ y≤v) ⟩
@@ -1169,13 +1170,13 @@ private
   toℕ (u * v)      ∎)
   where open ℕ.≤-Reasoning
 
-*-monoʳ-≤ : ∀ x → (x *_) Preserves _≤_ ⟶ _≤_
+*-monoʳ-≤ : ∀ x → Monotonic₁ _≤_ _≤_ (x *_)
 *-monoʳ-≤ x y≤y′ = *-mono-≤ (≤-refl {x}) y≤y′
 
-*-monoˡ-≤ : ∀ x → (_* x) Preserves _≤_ ⟶ _≤_
+*-monoˡ-≤ : ∀ x → Monotonic₁ _≤_ _≤_ (_* x)
 *-monoˡ-≤ x y≤y′ = *-mono-≤ y≤y′ (≤-refl {x})
 
-*-mono-< : _*_ Preserves₂ _<_ ⟶ _<_ ⟶ _<_
+*-mono-< : Monotonic₂ _<_ _<_ _<_ _*_
 *-mono-< {x} {u} {y} {v} x<u y<v = toℕ-cancel-< (begin-strict
   toℕ (x * y)      ≡⟨ toℕ-homo-* x y ⟩
   toℕ x ℕ.* toℕ y  <⟨ ℕ.*-mono-< (toℕ-mono-< x<u) (toℕ-mono-< y<v) ⟩
@@ -1183,7 +1184,7 @@ private
   toℕ (u * v)      ∎)
   where open ℕ.≤-Reasoning
 
-*-monoʳ-< : ∀ x → ((1ᵇ + x) *_) Preserves _<_ ⟶ _<_
+*-monoʳ-< : ∀ x → Monotonic₁ _<_ _<_ ((1ᵇ + x) *_)
 *-monoʳ-< x {y} {z} y<z = begin-strict
   (1ᵇ + x) * y    ≡⟨ *-distribʳ-+ y 1ᵇ x ⟩
   1ᵇ * y + x * y  ≡⟨ cong (_+ x * y) (*-identityˡ y) ⟩
@@ -1193,7 +1194,7 @@ private
   (1ᵇ + x) * z    ∎
   where open ≤-Reasoning
 
-*-monoˡ-< : ∀ x → (_* (1ᵇ + x)) Preserves _<_ ⟶ _<_
+*-monoˡ-< : ∀ x → Monotonic₁ _<_ _<_ (_* (1ᵇ + x))
 *-monoˡ-< x {y} {z} y<z = begin-strict
   y * (1ᵇ + x)   ≡⟨ *-comm y (1ᵇ + x) ⟩
   (1ᵇ + x) * y   <⟨ *-monoʳ-< x y<z ⟩
@@ -1209,9 +1210,7 @@ x*y≡0⇒x≡0∨y≡0 zero {_}    _ =  inj₁ refl
 x*y≡0⇒x≡0∨y≡0 _    {zero} _ =  inj₂ refl
 
 x≢0∧y≢0⇒x*y≢0 : ∀ {x y} → x ≢ zero → y ≢ zero → x * y ≢ zero
-x≢0∧y≢0⇒x*y≢0 {x} {_} x≢0 y≢0 xy≡0  with x*y≡0⇒x≡0∨y≡0 x xy≡0
-... | inj₁ x≡0 =  x≢0 x≡0
-... | inj₂ y≡0 =  y≢0 y≡0
+x≢0∧y≢0⇒x*y≢0 {x = x} x≢0 y≢0 = Sum.[ x≢0 , y≢0 ] ∘ x*y≡0⇒x≡0∨y≡0 x
 
 2*x≡x+x : ∀ x → 2ᵇ * x ≡ x + x
 2*x≡x+x x = begin
@@ -1277,7 +1276,7 @@ double-distrib-+ x y = begin
   double x + double y    ∎
   where open ≡-Reasoning
 
-double-mono-≤ : double Preserves _≤_ ⟶ _≤_
+double-mono-≤ : Monotonic₁ _≤_ _≤_ double
 double-mono-≤ {x} {y} x≤y =  begin
   double x   ≡⟨ double≗2* x ⟩
   2ᵇ * x     ≤⟨ *-monoʳ-≤ 2ᵇ x≤y ⟩
@@ -1285,7 +1284,7 @@ double-mono-≤ {x} {y} x≤y =  begin
   double y   ∎
   where open ≤-Reasoning
 
-double-mono-< : double Preserves _<_ ⟶ _<_
+double-mono-< : Monotonic₁ _<_ _<_ double
 double-mono-< {x} {y} x<y =  begin-strict
   double x   ≡⟨ double≗2* x ⟩
   2ᵇ * x     <⟨ *-monoʳ-< 1ᵇ x<y ⟩
@@ -1385,7 +1384,7 @@ x≤suc[x] x = <⇒≤ (x<suc[x] x)
 x≢suc[x] : ∀ x → x ≢ suc x
 x≢suc[x] x = <⇒≢ (x<suc[x] x)
 
-suc-mono-≤ : suc Preserves _≤_ ⟶ _≤_
+suc-mono-≤ : Monotonic₁ _≤_ _≤_ suc
 suc-mono-≤ {x} {y} x≤y =  begin
   suc x     ≡⟨ suc≗1+ x ⟩
   1ᵇ + x    ≤⟨ +-monoʳ-≤ 1ᵇ x≤y ⟩
@@ -1454,11 +1453,11 @@ pred-suc 2[1+ x ] =  sym (2[1+_]-double-suc x)
 pred-suc 1+[2 x ] =  refl
 
 suc-pred : x ≢ zero → suc (pred x) ≡ x
-suc-pred {zero}     0≢0 =  contradiction refl 0≢0
+suc-pred {zero}     0≢0 =  ¬[x≢x] 0≢0
 suc-pred {2[1+ _ ]} _   =  refl
 suc-pred {1+[2 x ]} _   =  sym (1+[2_]-suc-double x)
 
-pred-mono-≤ : pred Preserves _≤_ ⟶ _≤_
+pred-mono-≤ : Monotonic₁ _≤_ _≤_ pred
 pred-mono-≤ {x} {y} x≤y = begin
   pred x             ≡⟨ cong pred (sym (fromℕ-toℕ x)) ⟩
   pred (fromℕ m)     ≡⟨ sym (fromℕ-pred m) ⟩
@@ -1476,7 +1475,7 @@ pred[x]<x {x} x≢0 = begin-strict
   x            ∎
   where open ≤-Reasoning
 
-pred[x]+y≡x+pred[y] : ∀ {x y} → x ≢ 0ᵇ → y ≢ 0ᵇ → (pred x) + y ≡ x + pred y
+pred[x]+y≡x+pred[y] : x ≢ 0ᵇ → y ≢ 0ᵇ → (pred x) + y ≡ x + pred y
 pred[x]+y≡x+pred[y] {x} {y} x≢0 y≢0 = begin
   px + y           ≡⟨ cong (px +_) (sym (suc-pred y≢0)) ⟩
   px + suc py      ≡⟨ cong (px +_) (suc≗1+ py) ⟩

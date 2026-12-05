@@ -59,7 +59,7 @@ module _ {_~_ : Rel A ℓ} where
   toSum [ x∼y ] = inj₂ x∼y
   toSum refl = inj₁ refl
 
-  ⊎⇔Refl : ∀ {a b} → (a ≡ b ⊎ a ~ b) ⇔ a ~ᵒ b
+  ⊎⇔Refl : ∀ {x y} → (x ≡ y ⊎ x ~ y) ⇔ x ~ᵒ y
   ⊎⇔Refl = mk⇔ fromSum toSum
 
   sym : Symmetric _~_ → Symmetric _~ᵒ_

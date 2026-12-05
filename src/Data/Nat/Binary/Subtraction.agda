@@ -13,17 +13,15 @@ open import Algebra.Bundles using (Magma)
 open import Algebra.Consequences.Propositional using (comm∧distrˡ⇒distrʳ)
 open import Algebra.Morphism.Consequences using (homomorphic₂-inv)
 open import Data.Bool.Base using (true; false; if_then_else_)
-open import Data.Nat as ℕ using (ℕ)
-open import Data.Nat.Binary.Base using (ℕᵇ; 0ᵇ; 2[1+_]; 1+[2_]; double;
-  pred; toℕ; fromℕ; even<odd; odd<even; odd<even<; odd<even≡; _≥_; _>_; _≤_; _<_; _+_; zero; suc; 1ᵇ;
-  _*_)
+open import Data.Nat.Base as ℕ using (ℕ)
+open import Data.Nat.Binary.Base
+  using (ℕᵇ; zero; 0ᵇ; 1ᵇ; 2[1+_]; 1+[2_]; suc;pred; double
+        ; toℕ; fromℕ; even<odd; odd<even; _≥_; _>_; _≤_; _<_; _+_; _*_)
 open import Data.Nat.Binary.Properties
 import Data.Nat.Properties as ℕ
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂; ∃)
-open import Data.Sum.Base using (inj₁; inj₂)
 open import Data.Vec.Base using ([]; _∷_)
 open import Function.Base using (_∘_; _$_)
-open import Level using (0ℓ)
 open import Relation.Binary.Construct.Closure.Reflexive using ([_])
 open import Relation.Binary.Definitions
   using (Tri; tri<; tri≈; tri>; Monotonic₁; Monotonic₂)
@@ -32,8 +30,8 @@ open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; cong; cong₂; sym; trans; subst; _≢_)
 open import Relation.Binary.PropositionalEquality.Properties
   using (module ≡-Reasoning)
-open import Relation.Nullary using (Dec; yes; no; does)
-open import Relation.Nullary.Negation using (contradiction)
+open import Relation.Nullary.Decidable.Core using (Dec; yes; no; does)
+open import Relation.Nullary.Negation.Core using (contradiction)
 
 open import Algebra.Definitions {A = ℕᵇ} _≡_
 open import Algebra.Properties.CommutativeSemigroup +-commutativeSemigroup
@@ -60,7 +58,7 @@ x        ∸ zero     = x
 ------------------------------------------------------------------------
 -- Properties of _∸_ and _≡_
 
-∸-magma : Magma 0ℓ 0ℓ
+∸-magma : Magma _ _
 ∸-magma = magma _∸_
 
 x∸0≡x : ∀ x → x ∸ 0ᵇ ≡ x
@@ -217,7 +215,7 @@ x∸y≤x x y = begin
   x        ∎
   where open ≤-Reasoning
 
-x∸y<x : {x y : ℕᵇ} → x ≢ 0ᵇ → y ≢ 0ᵇ → x ∸ y < x
+x∸y<x : x ≢ 0ᵇ → y ≢ 0ᵇ → x ∸ y < x
 x∸y<x {x} {y} x≢0 y≢0 = begin-strict
   x ∸ y              ≡⟨ cong₂ _∸_ (sym (suc-pred x≢0)) (sym (suc-pred y≢0)) ⟩
   suc px ∸ suc py    ≡⟨ suc[x]∸suc[y] px py ⟩
