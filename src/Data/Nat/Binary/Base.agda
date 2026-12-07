@@ -10,7 +10,7 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-module Data.Nat.Binary.Base where
+module Data.Nat.Binary.BaseALT where
 
 open import Algebra.Bundles.Raw using (RawMagma; RawMonoid)
 open import Algebra.Core using (Op₂)
@@ -21,7 +21,7 @@ open import Function.Base using (_on_)
 open import Level using (0ℓ)
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
-import Relation.Binary.Construct.StrictToNonStrict as StrictToNonStrict
+open import Relation.Binary.Construct.Closure.Reflexive using (ReflClosure)
 open import Relation.Nullary.Negation.Core using (¬_)
 
 ------------------------------------------------------------------------
@@ -39,7 +39,7 @@ infix 4 _<_ _>_ _≤_ _≥_ _≮_ _≯_ _≰_ _≱_
 
 data _<_ : Rel ℕᵇ 0ℓ
 _≤_ : Rel ℕᵇ 0ℓ
-_≤_ = StrictToNonStrict._≤_ _≡_ _<_
+_≤_ = ReflClosure _<_
 
 data _<_ where
   0<even    : ∀ {x} → zero < 2[1+ x ]
@@ -49,10 +49,6 @@ data _<_ where
   odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]
   odd<odd   : ∀ {x y} → x < y → 1+[2 x ] < 1+[2 y ]
   -- In these constructors "even" stands for nonzero even.
-
-pattern ≤-refl = StrictToNonStrict.≤-reflexive ≡.refl
-pattern odd<even≡ = odd<even ≤-refl
-pattern odd<even< x<y = odd<even (StrictToNonStrict.≤-strict x<y)
 
 _>_ : Rel ℕᵇ 0ℓ
 x > y = y < x
