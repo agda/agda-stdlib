@@ -10,7 +10,7 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-module Data.Nat.Binary.BaseALT where
+module Data.Nat.Binary.Base where
 
 open import Algebra.Bundles.Raw using (RawMagma; RawMonoid)
 open import Algebra.Core using (Op₂)
