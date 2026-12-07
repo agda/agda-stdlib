@@ -12,7 +12,7 @@
 <a id="315" class="Keyword">open</a> <a id="320" class="Keyword">import</a> <a id="327" href="Algebra.Bundles.html" class="Module">Algebra.Bundles</a>
   <a id="345" class="Keyword">using</a> <a id="351" class="Symbol">(</a><a id="352" href="Algebra.Bundles.html#1750" class="Record">Magma</a><a id="357" class="Symbol">;</a> <a id="359" href="Algebra.Bundles.html#4748" class="Record">Semigroup</a><a id="368" class="Symbol">;</a> <a id="370" href="Algebra.Bundles.html#5111" class="Record">Band</a>
         <a id="383" class="Symbol">;</a> <a id="385" href="Algebra.Bundles.html#7308" class="Record">Monoid</a><a id="391" class="Symbol">;</a> <a id="393" href="Algebra.Bundles.html#7879" class="Record">CommutativeMonoid</a><a id="410" class="Symbol">;</a> <a id="412" href="Algebra.Bundles.html#9169" class="Record">IdempotentCommutativeMonoid</a>
-        <a id="448" class="Symbol">;</a> <a id="450" href="Algebra.Bundles.html#16819" class="Record">SemiringWithoutAnnihilatingZero</a><a id="481" class="Symbol">;</a> <a id="483" href="Algebra.Bundles.html#18451" class="Record">Semiring</a><a id="491" class="Symbol">;</a> <a id="493" href="Algebra.Bundles.html#19576" class="Record">CommutativeSemiring</a><a id="512" class="Symbol">)</a>
+        <a id="448" class="Symbol">;</a> <a id="450" href="Algebra.Bundles.html#16459" class="Record">SemiringWithoutAnnihilatingZero</a><a id="481" class="Symbol">;</a> <a id="483" href="Algebra.Bundles.html#18091" class="Record">Semiring</a><a id="491" class="Symbol">;</a> <a id="493" href="Algebra.Bundles.html#19216" class="Record">CommutativeSemiring</a><a id="512" class="Symbol">)</a>
 <a id="514" class="Keyword">import</a> <a id="521" href="Algebra.Definitions.html" class="Module">Algebra.Definitions</a> <a id="541" class="Symbol">as</a> <a id="544" class="Module">AlgebraicDefinitions</a>
 <a id="565" class="Keyword">open</a> <a id="570" class="Keyword">import</a> <a id="577" href="Algebra.Lattice.Bundles.html" class="Module">Algebra.Lattice.Bundles</a>
   <a id="603" class="Keyword">using</a> <a id="609" class="Symbol">(</a><a id="610" href="Algebra.Lattice.Bundles.html#1429" class="Record">Semilattice</a><a id="621" class="Symbol">;</a> <a id="623" href="Algebra.Lattice.Bundles.html#4616" class="Record">Lattice</a><a id="630" class="Symbol">;</a> <a id="632" href="Algebra.Lattice.Bundles.html#5199" class="Record">DistributiveLattice</a><a id="651" class="Symbol">)</a>
@@ -365,19 +365,19 @@
 <a id="9695" class="Comment">------------------------------------------------------------------------</a>
 <a id="9768" class="Comment">-- Algebraic bundles of _∩_ and _∪_</a>
 
-  <a id="9807" href="Relation.Unary.Algebra.html#9807" class="Function">∪-∩-semiringWithoutAnnihilatingZero</a> <a id="9843" class="Symbol">:</a> <a id="9845" href="Algebra.Bundles.html#16819" class="Record">SemiringWithoutAnnihilatingZero</a> <a id="9877" class="Symbol">_</a> <a id="9879" class="Symbol">_</a>
+  <a id="9807" href="Relation.Unary.Algebra.html#9807" class="Function">∪-∩-semiringWithoutAnnihilatingZero</a> <a id="9843" class="Symbol">:</a> <a id="9845" href="Algebra.Bundles.html#16459" class="Record">SemiringWithoutAnnihilatingZero</a> <a id="9877" class="Symbol">_</a> <a id="9879" class="Symbol">_</a>
   <a id="9883" href="Relation.Unary.Algebra.html#9807" class="Function">∪-∩-semiringWithoutAnnihilatingZero</a> <a id="9919" class="Symbol">=</a> <a id="9921" class="Keyword">record</a>
-    <a id="9932" class="Symbol">{</a> <a id="9934" href="Algebra.Bundles.html#17238" class="Field">isSemiringWithoutAnnihilatingZero</a> <a id="9968" class="Symbol">=</a> <a id="9970" href="Relation.Unary.Algebra.html#6602" class="Function">∪-∩-isSemiringWithoutAnnihilatingZero</a>
+    <a id="9932" class="Symbol">{</a> <a id="9934" href="Algebra.Bundles.html#16878" class="Field">isSemiringWithoutAnnihilatingZero</a> <a id="9968" class="Symbol">=</a> <a id="9970" href="Relation.Unary.Algebra.html#6602" class="Function">∪-∩-isSemiringWithoutAnnihilatingZero</a>
     <a id="10012" class="Symbol">}</a>
 
-  <a id="10017" href="Relation.Unary.Algebra.html#10017" class="Function">∪-∩-semiring</a> <a id="10030" class="Symbol">:</a> <a id="10032" href="Algebra.Bundles.html#18451" class="Record">Semiring</a> <a id="10041" class="Symbol">_</a> <a id="10043" class="Symbol">_</a>
+  <a id="10017" href="Relation.Unary.Algebra.html#10017" class="Function">∪-∩-semiring</a> <a id="10030" class="Symbol">:</a> <a id="10032" href="Algebra.Bundles.html#18091" class="Record">Semiring</a> <a id="10041" class="Symbol">_</a> <a id="10043" class="Symbol">_</a>
   <a id="10047" href="Relation.Unary.Algebra.html#10017" class="Function">∪-∩-semiring</a> <a id="10060" class="Symbol">=</a> <a id="10062" class="Keyword">record</a>
-    <a id="10073" class="Symbol">{</a> <a id="10075" href="Algebra.Bundles.html#18709" class="Field">isSemiring</a> <a id="10086" class="Symbol">=</a> <a id="10088" href="Relation.Unary.Algebra.html#6902" class="Function">∪-∩-isSemiring</a>
+    <a id="10073" class="Symbol">{</a> <a id="10075" href="Algebra.Bundles.html#18349" class="Field">isSemiring</a> <a id="10086" class="Symbol">=</a> <a id="10088" href="Relation.Unary.Algebra.html#6902" class="Function">∪-∩-isSemiring</a>
     <a id="10107" class="Symbol">}</a>
 
-  <a id="10112" href="Relation.Unary.Algebra.html#10112" class="Function">∪-∩-commutativeSemiring</a> <a id="10136" class="Symbol">:</a> <a id="10138" href="Algebra.Bundles.html#19576" class="Record">CommutativeSemiring</a> <a id="10158" class="Symbol">_</a> <a id="10160" class="Symbol">_</a>
+  <a id="10112" href="Relation.Unary.Algebra.html#10112" class="Function">∪-∩-commutativeSemiring</a> <a id="10136" class="Symbol">:</a> <a id="10138" href="Algebra.Bundles.html#19216" class="Record">CommutativeSemiring</a> <a id="10158" class="Symbol">_</a> <a id="10160" class="Symbol">_</a>
   <a id="10164" href="Relation.Unary.Algebra.html#10112" class="Function">∪-∩-commutativeSemiring</a> <a id="10188" class="Symbol">=</a> <a id="10190" class="Keyword">record</a>
-    <a id="10201" class="Symbol">{</a> <a id="10203" href="Algebra.Bundles.html#19911" class="Field">isCommutativeSemiring</a> <a id="10225" class="Symbol">=</a> <a id="10227" href="Relation.Unary.Algebra.html#7077" class="Function">∪-∩-isCommutativeSemiring</a>
+    <a id="10201" class="Symbol">{</a> <a id="10203" href="Algebra.Bundles.html#19551" class="Field">isCommutativeSemiring</a> <a id="10225" class="Symbol">=</a> <a id="10227" href="Relation.Unary.Algebra.html#7077" class="Function">∪-∩-isCommutativeSemiring</a>
     <a id="10257" class="Symbol">}</a>
 
   <a id="10262" href="Relation.Unary.Algebra.html#10262" class="Function">∪-∩-lattice</a> <a id="10274" class="Symbol">:</a> <a id="10276" href="Algebra.Lattice.Bundles.html#4616" class="Record">Lattice</a> <a id="10284" class="Symbol">_</a> <a id="10286" class="Symbol">_</a>
@@ -390,8 +390,8 @@
     <a id="10441" class="Symbol">{</a> <a id="10443" href="Algebra.Lattice.Bundles.html#5462" class="Field">isDistributiveLattice</a> <a id="10465" class="Symbol">=</a> <a id="10467" href="Relation.Unary.Algebra.html#7517" class="Function">∪-∩-isDistributiveLattice</a>
     <a id="10497" class="Symbol">}</a>
 
-  <a id="10502" href="Relation.Unary.Algebra.html#10502" class="Function">∩-∪-semiringWithoutAnnihilatingZero</a> <a id="10538" class="Symbol">:</a> <a id="10540" href="Algebra.Bundles.html#16819" class="Record">SemiringWithoutAnnihilatingZero</a> <a id="10572" class="Symbol">_</a> <a id="10574" class="Symbol">_</a>
+  <a id="10502" href="Relation.Unary.Algebra.html#10502" class="Function">∩-∪-semiringWithoutAnnihilatingZero</a> <a id="10538" class="Symbol">:</a> <a id="10540" href="Algebra.Bundles.html#16459" class="Record">SemiringWithoutAnnihilatingZero</a> <a id="10572" class="Symbol">_</a> <a id="10574" class="Symbol">_</a>
   <a id="10578" href="Relation.Unary.Algebra.html#10502" class="Function">∩-∪-semiringWithoutAnnihilatingZero</a> <a id="10614" class="Symbol">=</a> <a id="10616" class="Keyword">record</a>
-    <a id="10627" class="Symbol">{</a> <a id="10629" href="Algebra.Bundles.html#17238" class="Field">isSemiringWithoutAnnihilatingZero</a> <a id="10663" class="Symbol">=</a> <a id="10665" href="Relation.Unary.Algebra.html#7717" class="Function">∩-∪-isSemiringWithoutAnnihilatingZero</a>
+    <a id="10627" class="Symbol">{</a> <a id="10629" href="Algebra.Bundles.html#16878" class="Field">isSemiringWithoutAnnihilatingZero</a> <a id="10663" class="Symbol">=</a> <a id="10665" href="Relation.Unary.Algebra.html#7717" class="Function">∩-∪-isSemiringWithoutAnnihilatingZero</a>
     <a id="10707" class="Symbol">}</a>
 </pre></body></html>

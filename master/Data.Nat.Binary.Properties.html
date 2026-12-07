@@ -11,7 +11,7 @@
 
 <a id="283" class="Keyword">open</a> <a id="288" class="Keyword">import</a> <a id="295" href="Algebra.Bundles.html" class="Module">Algebra.Bundles</a>
   <a id="313" class="Keyword">using</a> <a id="319" class="Symbol">(</a><a id="320" href="Algebra.Bundles.html#1750" class="Record">Magma</a><a id="325" class="Symbol">;</a> <a id="327" href="Algebra.Bundles.html#7308" class="Record">Monoid</a><a id="333" class="Symbol">;</a> <a id="335" href="Algebra.Bundles.html#7879" class="Record">CommutativeMonoid</a><a id="352" class="Symbol">;</a> <a id="354" href="Algebra.Bundles.html#4748" class="Record">Semigroup</a><a id="363" class="Symbol">;</a> <a id="365" href="Algebra.Bundles.html#5473" class="Record">CommutativeSemigroup</a>
-        <a id="394" class="Symbol">;</a> <a id="396" href="Algebra.Bundles.html#18451" class="Record">Semiring</a><a id="404" class="Symbol">;</a> <a id="406" href="Algebra.Bundles.html#19576" class="Record">CommutativeSemiring</a><a id="425" class="Symbol">)</a>
+        <a id="394" class="Symbol">;</a> <a id="396" href="Algebra.Bundles.html#18091" class="Record">Semiring</a><a id="404" class="Symbol">;</a> <a id="406" href="Algebra.Bundles.html#19216" class="Record">CommutativeSemiring</a><a id="425" class="Symbol">)</a>
 <a id="427" class="Keyword">open</a> <a id="432" class="Keyword">import</a> <a id="439" href="Algebra.Morphism.Structures.html" class="Module">Algebra.Morphism.Structures</a>
 <a id="467" class="Keyword">import</a> <a id="474" href="Algebra.Morphism.MonoidMonomorphism.html" class="Module">Algebra.Morphism.MonoidMonomorphism</a> <a id="510" class="Symbol">as</a> <a id="513" class="Module">MonoidMonomorphism</a>
 <a id="532" class="Keyword">open</a> <a id="537" class="Keyword">import</a> <a id="544" href="Algebra.Consequences.Propositional.html" class="Module">Algebra.Consequences.Propositional</a> <a id="579" class="Keyword">using</a> <a id="585" class="Symbol">(</a><a id="586" href="Algebra.Consequences.Propositional.html#3426" class="Function">comm∧distrˡ⇒distrʳ</a><a id="604" class="Symbol">)</a>
@@ -1154,14 +1154,14 @@
   <a id="41798" class="Symbol">{</a> <a id="41800" href="Algebra.Bundles.html#8113" class="Field">isCommutativeMonoid</a> <a id="41820" class="Symbol">=</a> <a id="41822" href="Data.Nat.Binary.Properties.html#40549" class="Function">*-1-isCommutativeMonoid</a>
   <a id="41848" class="Symbol">}</a>
 
-<a id="+-*-semiring"></a><a id="41851" href="Data.Nat.Binary.Properties.html#41851" class="Function">+-*-semiring</a> <a id="41864" class="Symbol">:</a> <a id="41866" href="Algebra.Bundles.html#18451" class="Record">Semiring</a> <a id="41875" href="Level.html#512" class="Function">0ℓ</a> <a id="41878" href="Level.html#512" class="Function">0ℓ</a>
+<a id="+-*-semiring"></a><a id="41851" href="Data.Nat.Binary.Properties.html#41851" class="Function">+-*-semiring</a> <a id="41864" class="Symbol">:</a> <a id="41866" href="Algebra.Bundles.html#18091" class="Record">Semiring</a> <a id="41875" href="Level.html#512" class="Function">0ℓ</a> <a id="41878" href="Level.html#512" class="Function">0ℓ</a>
 <a id="41881" href="Data.Nat.Binary.Properties.html#41851" class="Function">+-*-semiring</a> <a id="41894" class="Symbol">=</a> <a id="41896" class="Keyword">record</a>
-  <a id="41905" class="Symbol">{</a> <a id="41907" href="Algebra.Bundles.html#18709" class="Field">isSemiring</a> <a id="41918" class="Symbol">=</a> <a id="41920" href="Data.Nat.Binary.Properties.html#41037" class="Function">+-*-isSemiring</a>
+  <a id="41905" class="Symbol">{</a> <a id="41907" href="Algebra.Bundles.html#18349" class="Field">isSemiring</a> <a id="41918" class="Symbol">=</a> <a id="41920" href="Data.Nat.Binary.Properties.html#41037" class="Function">+-*-isSemiring</a>
   <a id="41937" class="Symbol">}</a>
 
-<a id="+-*-commutativeSemiring"></a><a id="41940" href="Data.Nat.Binary.Properties.html#41940" class="Function">+-*-commutativeSemiring</a> <a id="41964" class="Symbol">:</a> <a id="41966" href="Algebra.Bundles.html#19576" class="Record">CommutativeSemiring</a> <a id="41986" href="Level.html#512" class="Function">0ℓ</a> <a id="41989" href="Level.html#512" class="Function">0ℓ</a>
+<a id="+-*-commutativeSemiring"></a><a id="41940" href="Data.Nat.Binary.Properties.html#41940" class="Function">+-*-commutativeSemiring</a> <a id="41964" class="Symbol">:</a> <a id="41966" href="Algebra.Bundles.html#19216" class="Record">CommutativeSemiring</a> <a id="41986" href="Level.html#512" class="Function">0ℓ</a> <a id="41989" href="Level.html#512" class="Function">0ℓ</a>
 <a id="41992" href="Data.Nat.Binary.Properties.html#41940" class="Function">+-*-commutativeSemiring</a> <a id="42016" class="Symbol">=</a> <a id="42018" class="Keyword">record</a>
-  <a id="42027" class="Symbol">{</a> <a id="42029" href="Algebra.Bundles.html#19911" class="Field">isCommutativeSemiring</a> <a id="42051" class="Symbol">=</a> <a id="42053" href="Data.Nat.Binary.Properties.html#41235" class="Function">+-*-isCommutativeSemiring</a>
+  <a id="42027" class="Symbol">{</a> <a id="42029" href="Algebra.Bundles.html#19551" class="Field">isCommutativeSemiring</a> <a id="42051" class="Symbol">=</a> <a id="42053" href="Data.Nat.Binary.Properties.html#41235" class="Function">+-*-isCommutativeSemiring</a>
   <a id="42081" class="Symbol">}</a>
 
 <a id="42084" class="Comment">------------------------------------------------------------------------</a>
