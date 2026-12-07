@@ -14,10 +14,10 @@ open import Algebra.Consequences.Propositional using (comm∧distrˡ⇒distrʳ)
 open import Algebra.Morphism.Consequences using (homomorphic₂-inv)
 open import Data.Bool.Base using (true; false; if_then_else_)
 open import Data.Nat as ℕ using (ℕ)
-open import Data.Nat.Binary.Base using (ℕᵇ; 0ᵇ; 2[1+_]; 1+[2_]; double;
+open import Data.Nat.Binary.BaseALT using (ℕᵇ; 0ᵇ; 2[1+_]; 1+[2_]; double;
   pred; toℕ; fromℕ; even<odd; odd<even; _≥_; _>_; _≤_; _<_; _+_; zero; suc; 1ᵇ;
   _*_)
-open import Data.Nat.Binary.Properties
+open import Data.Nat.Binary.PropertiesALT
 import Data.Nat.Properties as ℕ
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂; ∃)
 open import Data.Sum.Base using (inj₁; inj₂)
@@ -94,7 +94,7 @@ toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
   where open ≡-Reasoning
 toℕ-homo-∸ 1+[2 x ] zero     = refl
 toℕ-homo-∸ 1+[2 x ] 2[1+ y ] with x ≤? y
-... | yes x≤y = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ {!<⇒≤ (odd<even x≤y)!}))
+... | yes x≤y = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (<⇒≤ (odd<even x≤y))))
 ... | no  _   = begin
   toℕ (pred (double (x ∸ y)))                   ≡⟨ toℕ-pred (double (x ∸ y)) ⟩
   ℕ.pred (toℕ (double (x ∸ y)))                 ≡⟨ cong ℕ.pred (toℕ-double (x ∸ y)) ⟩
