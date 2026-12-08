@@ -75,10 +75,10 @@ open import Algebra.Definitions.RawSemiring rawSemiring
 data InjectionOrdering {n : ℕ} : ∀ {i j} (i≤n : i ≤′ n) (j≤n : j ≤′ n) → Set
                       where
   inj-lt : ∀ {i j-1} (i≤j-1 : i ≤′ j-1) (j≤n : suc j-1 ≤′ n) →
-           InjectionOrdering {!≤′-step i≤j-1 ⟨ ≤′-trans ⟩ j≤n!} j≤n
+           InjectionOrdering {!≤′-step i≤j-1 ⟨ {!≤′-trans!} ⟩ j≤n!} j≤n
 
   inj-gt : ∀ {i-1 j} (i≤n : suc i-1 ≤′ n) (j≤i-1 : j ≤′ i-1) →
-           InjectionOrdering i≤n {!≤′-step j≤i-1 ⟨ ≤′-trans ⟩ i≤n!}
+           InjectionOrdering i≤n {!≤′-step j≤i-1 ⟨ {!≤′-trans!} ⟩ i≤n!}
 
   inj-eq : ∀ {i} (i≤n : i ≤′ n) →
            InjectionOrdering i≤n i≤n
@@ -201,7 +201,7 @@ x Δ i ∷↓ xs = case zero? x of
 
 -- Inject a polynomial into a larger polynomial with more variables
 _⊐↑_ : ∀ {n m} → Poly n → (suc n ≤′ m) → Poly m
-(xs ⊐ i≤n) ⊐↑ n≤m = xs ⊐ (≤′-step i≤n ⟨ ≤′-trans ⟩ n≤m)
+(xs ⊐ i≤n) ⊐↑ n≤m = xs ⊐ (≤′-step i≤n ⟨ {!≤′-trans!} ⟩ n≤m)
 {-# INLINE _⊐↑_ #-}
 
 infixr 4 _⊐↓_
@@ -316,7 +316,7 @@ mutual
 
 ⊟-step : ∀ {n} → Acc _<′_ n → Poly n → Poly n
 ⊟-step (acc wf) (Κ x  ⊐ i≤n) = Κ (- x) ⊐ i≤n
-⊟-step (acc wf) (⅀ xs ⊐ i≤n) = poly-map (⊟-step (wf i≤n)) xs ⊐↓ i≤n
+⊟-step (acc wf) (⅀ xs ⊐ i≤n) = poly-map (⊟-step (wf {!i≤n!})) xs ⊐↓ i≤n
 
 ⊟_ : ∀ {n} → Poly n → Poly n
 ⊟_ = ⊟-step (<′-wellFounded _)
@@ -331,16 +331,16 @@ mutual
 
   ⊠-step : ∀ {i n} → Acc _<′_ n → FlatPoly i → i ≤′ n → Poly n → Poly n
   ⊠-step a (Κ x) _ = ⊠-Κ a x
-  ⊠-step a (⅀ xs)  = ⊠-⅀ a xs
+  ⊠-step a (⅀ xs)  = {!⊠-⅀ a xs!}
 
   ⊠-Κ : ∀ {n} → Acc _<′_ n → Carrier → Poly n → Poly n
   ⊠-Κ (acc _ ) x (Κ y  ⊐ i≤n) = Κ (x * y) ⊐ i≤n
-  ⊠-Κ (acc wf) x (⅀ xs ⊐ i≤n) = ⊠-Κ-inj (wf i≤n) x xs ⊐↓ i≤n
+  ⊠-Κ (acc wf) x (⅀ xs ⊐ i≤n) = ⊠-Κ-inj (wf {!i≤n!}) x xs ⊐↓ i≤n
   {-# INLINE ⊠-Κ #-}
 
   ⊠-⅀ : ∀ {i n} → Acc _<′_ n → Coeff i + → i <′ n → Poly n → Poly n
-  ⊠-⅀ (acc wf) xs i≤n (⅀ ys ⊐ j≤n) = ⊠-match  (acc wf) (inj-compare i≤n j≤n) xs ys
-  ⊠-⅀ (acc wf) xs i≤n (Κ y ⊐ _)    = ⊠-Κ-inj (wf i≤n) y xs ⊐↓ i≤n
+  ⊠-⅀ (acc wf) xs i≤n (⅀ ys ⊐ j≤n) = ⊠-match  (acc wf) (inj-compare {!i≤n!} j≤n) xs ys
+  ⊠-⅀ (acc wf) xs i≤n (Κ y ⊐ _)    = ⊠-Κ-inj (wf i≤n) y xs ⊐↓ {!i≤n!}
 
   ⊠-Κ-inj : ∀ {i}  → Acc _<′_ i → Carrier → Coeff i + → Coeff i *
   ⊠-Κ-inj a x xs = poly-map (⊠-Κ a x) (xs)
@@ -351,14 +351,15 @@ mutual
           → Coeff i +
           → Poly k
           → Poly k
-  ⊠-⅀-inj (acc wf) i≤k x (⅀ y ⊐ j≤k) = ⊠-match (acc wf) (inj-compare i≤k j≤k) x y
-  ⊠-⅀-inj (acc wf) i≤k x (Κ y ⊐ j≤k) = ⊠-Κ-inj (wf i≤k) y x ⊐↓ i≤k
+  ⊠-⅀-inj (acc wf) i≤k x (⅀ y ⊐ j≤k) = ⊠-match (acc wf) (inj-compare {!i≤k j≤k!}) x y
+  
+  ⊠-⅀-inj (acc wf) i≤k x (Κ y ⊐ j≤k) = ⊠-Κ-inj (wf i≤k) y x ⊐↓ {!i≤k!}
 
   ⊠-match : ∀ {i j n}
           → Acc _<′_ n
           → {i≤n : i <′ n}
           → {j≤n : j <′ n}
-          → InjectionOrdering i≤n j≤n
+          → {!InjectionOrdering i≤n j≤n!}
           → Coeff i +
           → Coeff j +
           → Poly n
