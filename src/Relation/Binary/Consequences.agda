@@ -61,7 +61,7 @@ module _ {_∼_ : Rel A ℓ} where
 
 module _ {_≈_ : Rel A ℓ₁} {_∼_ : Rel A ℓ₂} where
 
-  irrefl⇒¬-refl : Reflexive _≈_ → Irreflexive _≈_ _∼_ →
+  irrefl⇒¬-refl : Reflexive _≈_ → Irrefl _≈_ _∼_ →
                   Reflexive (¬_ ∘₂ _∼_)
   irrefl⇒¬-refl re irr = irr re
 
@@ -123,17 +123,20 @@ module _ (≤₁ : Rel A ℓ₁) (≤₂ : Rel B ℓ₂) (≤₃ : Rel C ℓ₂)
 
 module _ {_<_ : Rel A ℓ₂} where
 
-  trans∧acyc⇒asym : Transitive _<_ → Acyclic _<_ → Asymmetric _<_
-  trans∧acyc⇒asym trans acyc x<y = acyc ∘ trans x<y
+  trans∧irreflexive⇒asym : Transitive _<_ → Irreflexive _<_ → Asymmetric _<_
+  trans∧irreflexive⇒asym trans irr x<y = irr ∘ trans x<y
 
 module _ {_≈_ : Rel A ℓ₁} {_<_ : Rel A ℓ₂} where
 
-  trans∧irr⇒asym : Reflexive _≈_ → Transitive _<_ →
-                   Irreflexive _≈_ _<_ → Asymmetric _<_
-  trans∧irr⇒asym refl trans irrefl {x} {y} =
-    trans∧acyc⇒asym trans (irrefl refl) {x = x} {y}
+  refl∧irrefl⇒irreflexive : Reflexive _≈_ → Irrefl _≈_ _<_ → Irreflexive _<_
+  refl∧irrefl⇒irreflexive refl irrefl = irrefl refl
 
-  irr∧antisym⇒asym : Irreflexive _≈_ _<_ → Antisymmetric _≈_ _<_ →
+  trans∧irr⇒asym : Reflexive _≈_ → Transitive _<_ →
+                   Irrefl _≈_ _<_ → Asymmetric _<_
+  trans∧irr⇒asym refl trans irrefl {x} {y} =
+    trans∧irreflexive⇒asym trans (irrefl refl) {x = x} {y = y}
+
+  irr∧antisym⇒asym : Irrefl _≈_ _<_ → Antisymmetric _≈_ _<_ →
                      Asymmetric _<_
   irr∧antisym⇒asym irrefl antisym x<y y<x =
     irrefl (antisym x<y y<x) x<y
@@ -142,8 +145,8 @@ module _ {_≈_ : Rel A ℓ₁} {_<_ : Rel A ℓ₂} where
   asym⇒antisym asym x<y y<x = contradiction y<x (asym x<y)
 
   asym⇒irr : _<_ Respects₂ _≈_ → Symmetric _≈_ →
-             Asymmetric _<_ → Irreflexive _≈_ _<_
-  asym⇒irr (respˡ , respʳ) sym asym {x} {y} x≈y x<y =
+             Asymmetric _<_ → Irrefl _≈_ _<_
+  asym⇒irr (respˡ , respʳ) sym asym x≈y x<y =
     asym x<y (respʳ (sym x≈y) (respˡ x≈y x<y))
 
   tri⇒asym : Trichotomous _≈_ _<_ → Asymmetric _<_
@@ -152,7 +155,7 @@ module _ {_≈_ : Rel A ℓ₁} {_<_ : Rel A ℓ₂} where
   ... | tri≈ _   _ x≯y = x≯y x>y
   ... | tri> x≮y _ _   = x≮y x<y
 
-  tri⇒irr : Trichotomous _≈_ _<_ → Irreflexive _≈_ _<_
+  tri⇒irr : Trichotomous _≈_ _<_ → Irrefl _≈_ _<_
   tri⇒irr compare {x} {y} x≈y x<y with compare x y
   ... | tri< _   x≉y y≮x = x≉y x≈y
   ... | tri> x≮y x≉y y<x = x≉y x≈y

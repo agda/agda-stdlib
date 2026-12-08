@@ -25,7 +25,7 @@ open import Relation.Binary.Structures
   using (IsEquivalence; IsPreorder; IsStrictPartialOrder; IsPartialOrder
         ; IsStrictTotalOrder; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Trans; Transitive; Symmetric; Irreflexive; Acyclic; Antisymmetric; Decidable
+  using (Trans; Transitive; Symmetric; Irrefl; Irreflexive; Antisymmetric; Decidable
         ; Total; _Respects₂_; _Respectsʳ_; _Respectsˡ_; Trichotomous; tri<; tri≈; tri>)
 open import Relation.Nullary.Decidable.Core using (_⊎?_; yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction)
@@ -49,7 +49,7 @@ x ≤ y = (x < y) ⊎ (x ≈ y)
 reflexive : _≈_ ⇒ _≤_
 reflexive = inj₂
 
-antisym′ : Symmetric _≈_ → Transitive _<_ → Acyclic _<_ →
+antisym′ : Symmetric _≈_ → Transitive _<_ → Irreflexive _<_ →
            Antisymmetric _≈_ _≤_
 antisym′ sym trans acyc = as
   where
@@ -58,7 +58,7 @@ antisym′ sym trans acyc = as
   as (inj₁ _)   (inj₂ y≈x) = sym y≈x
   as (inj₁ x<y) (inj₁ y<x) = contradiction y<x (acyc ∘ trans x<y)
 
-antisym : IsEquivalence _≈_ → Transitive _<_ → Irreflexive _≈_ _<_ →
+antisym : IsEquivalence _≈_ → Transitive _<_ → Irrefl _≈_ _<_ →
           Antisymmetric _≈_ _≤_
 antisym eq trans irrefl = antisym′ Eq.sym trans (irrefl Eq.refl)
   where
@@ -133,7 +133,7 @@ isPreorder₂ SPO = record
 isPartialOrder : IsStrictPartialOrder _≈_ _<_ → IsPartialOrder _≈_ _≤_
 isPartialOrder SPO = record
   { isPreorder = isPreorder₂ SPO
-  ; antisym    = antisym′ S.Eq.sym S.trans S.acyc
+  ; antisym    = antisym′ S.Eq.sym S.trans S.irreflexive
   }
   where module S = IsStrictPartialOrder SPO
 

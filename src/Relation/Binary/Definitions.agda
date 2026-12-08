@@ -85,15 +85,20 @@ Antisym R S E = ∀ {x y} → R x y → S y x → E x y
 Antisymmetric : Rel A ℓ₁ → Rel A ℓ₂ → Set _
 Antisymmetric _≈_ _≤_ = Antisym _≤_ _≤_ _≈_
 
--- Irreflexivity - this is defined terms of the underlying equality.
+-- Generalised irreflexivity - this is defined terms of the underlying equality.
 
-Irreflexive : REL A B ℓ₁ → REL A B ℓ₂ → Set _
-Irreflexive _≈_ _<_ = ∀ {x y} → x ≈ y → ¬ (x < y)
+Irrefl : REL A B ℓ₁ → REL A B ℓ₂ → Set _
+Irrefl _≈_ _<_ = ∀ {x y} → x ≈ y → ¬ (x < y)
+
+-- Irreflexivity - this is equivalent to Irrefl _≡_ _<_
+
+Irreflexive : Rel A ℓ₁ → Set _
+Irreflexive _<_ = ∀ {x} → ¬ (x < x)
 
 -- Acyclicity - the `Reflexive` counterpart of `Irreflexive`
 
 Acyclic : Rel A ℓ₁ → Set _
-Acyclic _<_ = ∀ {x} → ¬ (x < x)
+Acyclic = Irreflexive
 
 -- Asymmetry.
 

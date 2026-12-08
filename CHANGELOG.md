@@ -216,6 +216,10 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* [Issue #3163](https://github.com/agda/agda-stdlib/issues/3163)
+  The property `Relation.Binary.Definitions.Irreflexive` has been renamed
+  to `Irrefl`, with `Irreflexive` instead defined as the diagonal notion.
+
 Minor improvements
 ------------------
 
@@ -864,7 +868,8 @@ Additions to existing modules
 
 * In `Relation.Binary.Consequences`:
   ```agda
-   trans∧acyc⇒asym : Transitive _<_ → Acyclic _<_ → Asymmetric _<_
+  refl∧irrefl⇒irreflexive : Reflexive _≈_ → Irrefl _≈_ ∼ → Irreflexive ∼
+  trans∧irreflexive⇒asym  : Transitive _<_ → Irreflexive _<_ → Asymmetric _<_
   ```
 
 * In `Relation.Binary.Construct.Add.Extrema.NonStrict`:
@@ -884,8 +889,8 @@ Additions to existing modules
 
 * In `Relation.Binary.Definitions`:
   ```agda
-  Acyclic : Rel A ℓ₁ → Set _
-  Acyclic _<_ = ∀ {x} → ¬ (x < x)
+  Irreflexive : Rel A ℓ₁ → Set _
+  Irreflexive _<_ = ∀ {x} → ¬ (x < x)
 
   HalfLeftAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
   HalfLeftAdjoint _≤_ _⊑_ f g = ∀ {x y} → (x ≤ g y → f x ⊑ y)
@@ -913,9 +918,15 @@ Additions to existing modules
   ```
   has been redefined to reflect the change in the definition of `Tight`.
 
+
+* In `Relation.Binary.PropositionalEquality.Core`:
+  ```agda
+  irreflexive⇒irrefl-≡ : Irreflexive ∼ → Irrefl {A = A} _≡_ ∼
+  ```
+
 * In `Relation.Binary.Structures.IsStrictPartialOrder`:
   ```agda
-  acyc : Acyclic _<_
+  irreflexive : Irreflexive _<_
   ```
 
 * In `Relation.Nullary.Decidable.Core`:
