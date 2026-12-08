@@ -913,6 +913,11 @@ Additions to existing modules
   ```
   has been redefined to reflect the change in the definition of `Tight`.
 
+* In `Relation.Binary.PropositionalEquality.Core`:
+  ```agda
+  acyclic⇒irrefl-≡ : ∀ (∼ : Rel A ℓ) → Acyclic ∼ → Irreflexive _≡_ ∼
+  ```
+
 * In `Relation.Binary.Structures.IsStrictPartialOrder`:
   ```agda
   acyc : Acyclic _<_
