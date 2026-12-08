@@ -92,7 +92,7 @@ Non-backwards compatible changes
   Specifically:
   - `Tight _≈_ _#_` has been redefined as `∀ x y → ¬ x # y → x ≈ y`,
     dropping the redundant second conjunct, because it is equivalent to
-    `Irreflexive _≈_ _#_`.
+    `Irrefl _≈_ _#_`.
   - new definitions: `(Is)TightApartnessRelation` structure/bundle, exploiting
     the above redefinition.
   - the definition of `IsHeytingCommutativeRing` now drops the properties of
