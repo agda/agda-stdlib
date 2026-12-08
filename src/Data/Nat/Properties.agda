@@ -28,7 +28,7 @@ open import Data.Nat.Base
 open import Data.Product.Base using (∃; _×_; _,_)
 open import Data.Sum.Base as Sum using (inj₁; inj₂; _⊎_; [_,_]′)
 open import Data.Unit.Base using (tt)
-open import Function.Base using (_∘_; flip; _$_; id; _∘′_; _$′_)
+open import Function.Base using (_∘_; flip; _$_; id; _∘′_; _$′_; _∋_)
 open import Function.Bundles using (_↣_)
 open import Function.Metric.Nat
   using (TriangleInequality; IsProtoMetric; IsPreMetric; IsQuasiSemiMetric
@@ -2138,9 +2138,6 @@ s≤′s [ m<n ]   = [ s<′s m<n ]
 
 s<′s (<′-intro m≤n) = <′-intro (s≤′s m≤n)
 
-≤′-step : (m≤n : m ≤′ n) → m ≤′ suc n
-≤′-step m≤n = [ <′-intro m≤n ]
-
 m<n⇒sm≤n : m <′ n → suc m ≤′ n
 m<n⇒sm≤n (<′-intro m≤n) = Refl.map s<′s m≤n
 
@@ -2186,7 +2183,7 @@ z≤′n {suc n} = [ z<′s ]
 ≤⇒≤′ z≤n       = z≤′n
 ≤⇒≤′ (s≤s m≤n) = s≤′s (≤⇒≤′ m≤n)
 
-≤′-step-injective : {p q : m ≤′ n} → ≤′-step p ≡ ≤′-step q → p ≡ q
+≤′-step-injective : {p q : m ≤′ n} → (m ≤′ suc n ∋ ≤′-step p) ≡ ≤′-step q → p ≡ q
 ≤′-step-injective refl = refl
 
 <⇒<′ : m < n → m <′ n

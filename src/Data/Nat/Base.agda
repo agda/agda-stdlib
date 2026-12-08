@@ -350,12 +350,13 @@ _≤′_ = ReflClosure _<′_
 data _<′_ k where
   <′-intro : (k≤n : k ≤′ n) → k <′ suc n
 
--- Smart constructors of _<′_
+-- Smart constructors of _<′_/_≤′_
 
 pattern <′-base {m}     = <′-intro {n = m} refl
 pattern <′-step {n} m<n = <′-intro {n = n} [ m<n ]
 pattern ≤′-base {m}     = [ <′-base {m} ]
 pattern ≤′-refl         = Refl.refl
+pattern ≤′-step m≤n     = [ <′-intro m≤n ]
 
 _≥′_ : Rel ℕ 0ℓ
 m ≥′ n = n ≤′ m
