@@ -6,7 +6,7 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-module Data.Nat.Binary.PropertiesSTRICTLY where
+module Data.Nat.Binary.Properties where
 
 open import Algebra.Bundles
   using (Magma; Monoid; CommutativeMonoid; Semigroup; CommutativeSemigroup
