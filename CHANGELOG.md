@@ -873,6 +873,11 @@ Additions to existing modules
   from-injective   : Injective _≈₂_ _≈₁_ from
   ```
 
+* In `Relation.Binary.Consequences`:
+  ```agda
+   trans∧acyc⇒asym : Transitive _<_ → Acyclic _<_ → Asymmetric _<_
+  ```
+
 * In `Relation.Binary.Construct.Add.Extrema.NonStrict`:
   ```agda
   ≤±-refl : Reflexive _≤_ → Reflexive _≤±_
@@ -890,6 +895,9 @@ Additions to existing modules
 
 * In `Relation.Binary.Definitions`:
   ```agda
+  Acyclic : Rel A ℓ₁ → Set _
+  Acyclic _<_ = ∀ {x} → ¬ (x < x)
+
   HalfLeftAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
   HalfLeftAdjoint _≤_ _⊑_ f g = ∀ {x y} → (x ≤ g y → f x ⊑ y)
 
@@ -915,6 +923,16 @@ Additions to existing modules
   ≉-tight : Tight _≈_ _≉_
   ```
   has been redefined to reflect the change in the definition of `Tight`.
+
+* In `Relation.Binary.PropositionalEquality.Core`:
+  ```agda
+  acyclic⇒irrefl-≡ : ∀ (∼ : Rel A ℓ) → Acyclic ∼ → Irreflexive _≡_ ∼
+  ```
+
+* In `Relation.Binary.Structures.IsStrictPartialOrder`:
+  ```agda
+  acyc : Acyclic _<_
+  ```
 
 * In `Relation.Nullary.Decidable.Core`:
   ```agda
