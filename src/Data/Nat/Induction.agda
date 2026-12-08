@@ -9,7 +9,7 @@
 module Data.Nat.Induction where
 
 open import Data.Nat.Base
-open import Data.Nat.Properties using (<⇒<′)
+--open import Data.Nat.Properties using (<⇒<′)
 open import Data.Product.Base using (_×_; _,_)
 open import Data.Unit.Polymorphic.Base using (⊤)
 open import Induction using (RecStruct; RecursorBuilder; Recursor; build)
@@ -82,7 +82,7 @@ module _ {ℓ : Level} where
 
 <-Rec : RecStruct ℕ ℓ ℓ
 <-Rec = WfRec _<_
-
+{-
 <-wellFounded : WellFounded _<_
 <-wellFounded = Subrelation.wellFounded <⇒<′ <′-wellFounded
 
@@ -108,3 +108,4 @@ module _ {ℓ : Level} where
              ; wfRec        to <-rec
              )
     hiding (wfRec-builder)
+-}

@@ -42,6 +42,8 @@ open import Relation.Binary.Bundles
 open import Relation.Binary.Definitions
 open import Relation.Binary.Consequences
   using (mono₂⇒monoˡ; mono₂⇒monoʳ; flip-Connex; wlog)
+open import Relation.Binary.Construct.Closure.Reflexive as Refl
+  using ([_])
 open import Relation.Binary.PropositionalEquality
 open import Relation.Binary.Structures
 open import Relation.Binary.Structures.Biased
@@ -2122,23 +2124,63 @@ _!*_!≢0 : ∀ m n → NonZero (m ! * n !)
 m !* n !≢0 = m*n≢0 _ _ {{m !≢0}} {{n !≢0}}
 
 ------------------------------------------------------------------------
--- Properties of _≤′_ and _<′_
+-- Properties of _≤′_/_<′_ wrt _≤_/_<_
 
-≤′-trans : Transitive _≤′_
-≤′-trans m≤n ≤′-refl       = m≤n
-≤′-trans m≤n (≤′-step n≤o) = ≤′-step (≤′-trans m≤n n≤o)
+≤′-intro : m ≤′ n → m ≤′ suc n
+≤′-intro ≤′-refl = ≤′-base
+≤′-intro [ m<n ]   = [ <′-step m<n ]
+
+s<′s : m <′ n → suc m <′ suc n
+s≤′s : m ≤′ n → suc m ≤′ suc n -- inline map s<s
+
+s≤′s ≤′-refl = ≤′-refl
+s≤′s [ m<n ]   = [ s<′s m<n ]
+
+s<′s (<′-intro m≤n) = <′-intro (s≤′s m≤n)
+
+≤′-step : (m≤n : m ≤′ n) → m ≤′ suc n
+≤′-step m≤n = [ <′-intro m≤n ]
+
+m<n⇒sm≤n : m <′ n → suc m ≤′ n
+m<n⇒sm≤n (<′-intro m≤n) = Refl.map s<′s m≤n
+
+s<′s⁻¹ : suc m <′ suc n → m <′ n
+s≤′s⁻¹ : suc m ≤′ suc n → m ≤′ n
+
+s≤′s⁻¹ ≤′-refl = ≤′-refl
+s≤′s⁻¹ [ sm<sn ] = [ s<′s⁻¹ sm<sn ]
+
+s<′s⁻¹ {n = zero}  (<′-step ())
+s<′s⁻¹ {n = suc n} (<′-intro sm≤sn) = <′-intro (s≤′s⁻¹ sm≤sn)
+
+sm≤′n⇒m<′n : suc m ≤′ n → m <′ n
+sm≤′n⇒m<′n {n = zero} [ () ]
+sm≤′n⇒m<′n {n = suc n} sm≤sn = <′-intro (s≤′s⁻¹ sm≤sn)
 
 z≤′n : zero ≤′ n
+z<′s : zero <′ suc n
+
+z<′s = <′-intro z≤′n
+
 z≤′n {zero}  = ≤′-refl
-z≤′n {suc n} = ≤′-step z≤′n
+z≤′n {suc n} = [ z<′s ]
+{-
+<′-trans : Transitive _<′_
+≤′-trans : Transitive _≤′_
 
-s≤′s : m ≤′ n → suc m ≤′ suc n
-s≤′s (≤′-reflexive m≡n) = ≤′-reflexive (cong suc m≡n)
-s≤′s (≤′-step m≤′n) = ≤′-step (s≤′s m≤′n)
+≤′-trans m≤n     ≤′-refl = m≤n
+≤′-trans ≤′-refl n≤o     = n≤o
+≤′-trans [ m<n ] [ n<o ] = [ <′-trans m<n n<o ]
 
+<′-trans (<′-intro m≤n) (<′-intro sn≤o) = <′-intro {!!}
+-}
 ≤′⇒≤ : _≤′_ ⇒ _≤_
-≤′⇒≤ (≤′-reflexive m≡n) = ≤-reflexive m≡n
-≤′⇒≤ (≤′-step m≤′n) = m≤n⇒m≤1+n (≤′⇒≤ m≤′n)
+<′⇒< : _<′_ ⇒ _<_
+
+<′⇒< (<′-intro m≤n) = s≤s (≤′⇒≤ m≤n)
+
+≤′⇒≤ ≤′-refl = ≤-refl
+≤′⇒≤ [ m<n ]   = <⇒≤ (<′⇒< m<n)
 
 ≤⇒≤′ : _≤_ ⇒ _≤′_
 ≤⇒≤′ z≤n       = z≤′n
@@ -2147,31 +2189,19 @@ s≤′s (≤′-step m≤′n) = ≤′-step (s≤′s m≤′n)
 ≤′-step-injective : {p q : m ≤′ n} → ≤′-step p ≡ ≤′-step q → p ≡ q
 ≤′-step-injective refl = refl
 
-------------------------------------------------------------------------
--- Properties of _<′_ and _<_
-------------------------------------------------------------------------
-
-z<′s : zero <′ suc n
-z<′s {zero}  = <′-base
-z<′s {suc n} = <′-step (z<′s {n})
-
-s<′s : m <′ n → suc m <′ suc n
-s<′s <′-base        = <′-base
-s<′s (<′-step m<′n) = <′-step (s<′s m<′n)
-
 <⇒<′ : m < n → m <′ n
 <⇒<′ z<s               = z<′s
 <⇒<′ (s<s m<n@(s≤s _)) = s<′s (<⇒<′ m<n)
 
-<′⇒< : m <′ n → m < n
-<′⇒< <′-base        = n<1+n _
-<′⇒< (<′-step m<′n) = m<n⇒m<1+n (<′⇒< m<′n)
-
 m<1+n⇒m<n∨m≡n′ : m < suc n → m < n ⊎ m ≡ n
-m<1+n⇒m<n∨m≡n′ m<n with <⇒<′ m<n
-... | <′-base      = inj₂ refl
-... | <′-step m<′n = inj₁ (<′⇒< m<′n)
-
+m<1+n⇒m<n∨m≡n′ m<n with <′-intro m≤n ← <⇒<′ m<n | m≤n
+... | ≤′-refl = inj₂ refl
+... | [ m<n ] = inj₁ (<′⇒< m<n)
+{-
+≤′-trans : Transitive _≤′_
+≤′-trans m≤n ≤′-refl       = m≤n
+≤′-trans m≤n (≤′-step n≤o) = ≤′-step (≤′-trans m≤n n≤o)
+-}
 ------------------------------------------------------------------------
 -- Other properties of _≤′_ and _<′_
 ------------------------------------------------------------------------
@@ -2182,7 +2212,7 @@ _≤′?_ : Decidable _≤′_
 m ≤′? n = map′ ≤⇒≤′ ≤′⇒≤ (m ≤? n)
 
 _<′?_ : Decidable _<′_
-m <′? n = suc m ≤′? n
+m <′? n = map′ <⇒<′ <′⇒< (m <? n)
 
 _≥′?_ : Decidable _≥′_
 _≥′?_ = flip _≤′?_

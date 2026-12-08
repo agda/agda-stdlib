@@ -16,6 +16,7 @@ open import Algebra.Definitions.RawMagma using (_∣ˡ_; _,_)
 open import Data.Bool.Base using (Bool; true; false; T; not)
 open import Data.Parity.Base using (Parity; 0ℙ; 1ℙ)
 open import Level using (0ℓ)
+open import Relation.Binary.Construct.Closure.Reflexive as Refl
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; _≢_; refl; cong; ¬[x≢x])
@@ -30,6 +31,10 @@ open import Agda.Builtin.Nat public
 
 --smart constructor
 pattern 2+ n = suc (suc n)
+
+private
+  variable
+    m n : ℕ
 
 ------------------------------------------------------------------------
 -- Boolean equality relation
@@ -337,19 +342,20 @@ suc n ! = suc n * n !
 
 infix 4 _≤′_ _<′_ _≥′_ _>′_
 
-data _≤′_ (m : ℕ) : ℕ → Set where
-  ≤′-reflexive : ∀ {n} → m ≡ n → m ≤′ n
-  ≤′-step : ∀ {n} → m ≤′ n → m ≤′ suc n
+data _<′_ (k : ℕ) : ℕ → Set
 
-pattern ≤′-refl {m} = ≤′-reflexive {n = m} refl
+_≤′_ : Rel ℕ 0ℓ
+_≤′_ = ReflClosure _<′_
 
-_<′_ : Rel ℕ 0ℓ
-m <′ n = suc m ≤′ n
+data _<′_ k where
+  <′-intro : (k≤n : k ≤′ n) → k <′ suc n
 
 -- Smart constructors of _<′_
 
-pattern <′-base          = ≤′-refl
-pattern <′-step {n} m<′n = ≤′-step {n} m<′n
+pattern <′-base {m}     = <′-intro {n = m} refl
+pattern <′-step {n} m<n = <′-intro {n = n} [ m<n ]
+pattern ≤′-base {m}     = [ <′-base {m} ]
+pattern ≤′-refl         = Refl.refl
 
 _≥′_ : Rel ℕ 0ℓ
 m ≥′ n = n ≤′ m
