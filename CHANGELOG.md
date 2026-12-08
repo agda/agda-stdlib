@@ -103,7 +103,7 @@ Non-backwards compatible changes
   Specifically:
   - `Tight _≈_ _#_` has been redefined as `∀ x y → ¬ x # y → x ≈ y`,
     dropping the redundant second conjunct, because it is equivalent to
-    `Irreflexive _≈_ _#_`.
+    `Irrefl _≈_ _#_`.
   - new definitions: `(Is)TightApartnessRelation` structure/bundle, exploiting
     the above redefinition.
   - the definition of `IsHeytingCommutativeRing` now drops the properties of
@@ -226,6 +226,10 @@ Non-backwards compatible changes
 
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
+
+* [Issue #3163](https://github.com/agda/agda-stdlib/issues/3163)
+  The property `Relation.Binary.Definitions.Irreflexive` has been renamed
+  to `Irrefl`, with `Irreflexive` instead defined as the diagonal notion.
 
 Minor improvements
 ------------------
@@ -514,6 +518,7 @@ Additions to existing modules
 
 * In `Data.Bool.Properties`:
   ```agda
+  <-irreflexive : Irreflexive _<_
   ∨-monoid : Monoid 0ℓ 0ℓ
   ∧-monoid : Monoid 0ℓ 0ℓ
   ```
@@ -529,6 +534,7 @@ Additions to existing modules
 
 * In `Data.Char.Properties`: `_≈?_` reinstated from an earlier v1.5 deprecation
   ```agda
+  <-irreflexive : Irreflexive _<_
   infix 4 _≈?_
   _≈?_ : Decidable _≈_
   ≈ᵢ-setoid : Setoid _ _
@@ -548,12 +554,17 @@ Additions to existing modules
   viaList⁺ : (f : List A → List B) → xs ∼ dxs → f xs ∼ viaList f dxs
   ```
 
+* In `Data.Fin.Properties`:
+  ```agda
+  <-irreflexive : Irreflexive (_<_ {n})
+  ```
+
 * In `Data.Integer.GCD`:
   ```agda
   gcd[i,i]≡∣i∣ : ∀ i → gcd i i ≡ + ∣i∣
   ```
 
-* In `Data.Integer.Properites`:
+* In `Data.Integer.Properties`:
   ```agda
   positive? : Decidable Positive
   positive-irrelevant : Irrelevant Positive
@@ -618,6 +629,11 @@ Additions to existing modules
   gcd[n,n]≡n : ∀ n → gcd n n ≡ n
   ```
 
+* In `Data.Nat.Binary.Properties`:
+  ```agda
+  <-irreflexive : Irreflexive _<_
+  ```
+
 * In `Data.Nat.ListAction`:
   ```agda
   minimum : ℕ → List ℕ → ℕ
@@ -637,6 +653,7 @@ Additions to existing modules
 
 * In `Data.Nat.Properties`:
   ```agda
+  <-irreflexive : Irreflexive _<_
   nonZero-irrelevant : Irrelevant NonZero
   nonTrivial-irrelevant : Irrelevant NonTrivial
   m≢0⇒m+n≢0     : ∀ m n .{{_ : NonZero m}} → NonZero (m + n)
@@ -873,6 +890,12 @@ Additions to existing modules
   from-injective   : Injective _≈₂_ _≈₁_ from
   ```
 
+* In `Relation.Binary.Consequences`:
+  ```agda
+  refl∧irrefl⇒irreflexive : Reflexive _≈_ → Irrefl _≈_ ∼ → Irreflexive ∼
+  trans∧irreflexive⇒asym  : Transitive _<_ → Irreflexive _<_ → Asymmetric _<_
+  ```
+
 * In `Relation.Binary.Construct.Add.Extrema.NonStrict`:
   ```agda
   ≤±-refl : Reflexive _≤_ → Reflexive _≤±_
@@ -890,6 +913,9 @@ Additions to existing modules
 
 * In `Relation.Binary.Definitions`:
   ```agda
+  Irreflexive : Rel A ℓ₁ → Set _
+  Irreflexive _<_ = ∀ {x} → ¬ (x < x)
+
   HalfLeftAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
   HalfLeftAdjoint _≤_ _⊑_ f g = ∀ {x y} → (x ≤ g y → f x ⊑ y)
 
@@ -915,6 +941,17 @@ Additions to existing modules
   ≉-tight : Tight _≈_ _≉_
   ```
   has been redefined to reflect the change in the definition of `Tight`.
+
+
+* In `Relation.Binary.PropositionalEquality.Core`:
+  ```agda
+  irreflexive⇒irrefl-≡ : Irreflexive ∼ → Irrefl {A = A} _≡_ ∼
+  ```
+
+* In `Relation.Binary.Structures.IsStrictPartialOrder`:
+  ```agda
+  irreflexive : Irreflexive _<_
+  ```
 
 * In `Relation.Nullary.Decidable.Core`:
   ```agda

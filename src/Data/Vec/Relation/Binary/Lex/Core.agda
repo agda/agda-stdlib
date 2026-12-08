@@ -19,7 +19,7 @@ open import Function.Bundles using (_⇔_; mk⇔)
 open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (Rel; REL)
 open import Relation.Binary.Definitions
-  using (Transitive; Symmetric; Asymmetric; Antisymmetric; Irreflexive; Trans
+  using (Transitive; Symmetric; Asymmetric; Antisymmetric; Irrefl; Trans
         ; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Decidable; Irrelevant)
 open import Relation.Binary.Structures using (IsPartialEquivalence)
 open import Relation.Binary.PropositionalEquality.Core as ≡
@@ -109,7 +109,7 @@ module _ {P : Set} {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
     transitive : ∀ {m n o} → Trans (_<ₗₑₓ_ {m} {n}) (_<ₗₑₓ_ {n} {o}) _<ₗₑₓ_
     transitive xs<ys ys<zs = map-P proj₁ (transitive′ xs<ys ys<zs)
 
-  module _ (≈-sym : Symmetric _≈_) (≺-irrefl : Irreflexive _≈_ _≺_) (≺-asym : Asymmetric _≺_) where
+  module _ (≈-sym : Symmetric _≈_) (≺-irrefl : Irrefl _≈_ _≺_) (≺-asym : Asymmetric _≺_) where
 
     antisym : ∀ {n} → Antisymmetric (_≋_ {n}) (_<ₗₑₓ_)
     antisym (base _)         (base _)         = []
@@ -144,7 +144,7 @@ module _ {P : Set} {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
   module _ (P-irrel  : Nullary.Irrelevant P)
            (≈-irrel  : Irrelevant _≈_)
            (≺-irrel  : Irrelevant _≺_)
-           (≺-irrefl : Irreflexive _≈_ _≺_)
+           (≺-irrefl : Irrefl _≈_ _≺_)
            where
 
     irrelevant : ∀ {m n} → Irrelevant (_<ₗₑₓ_ {m} {n})

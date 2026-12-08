@@ -9,7 +9,7 @@
 module Relation.Binary.Construct.Closure.Reflexive.Properties.WithK where
 
 open import Relation.Binary.Core using (Rel)
-open import Relation.Binary.Definitions using (Irrelevant; Irreflexive)
+open import Relation.Binary.Definitions using (Irrelevant; Irrefl)
 open import Relation.Binary.Construct.Closure.Reflexive
   using (ReflClosure; [_]; refl)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_; refl; cong)
@@ -19,7 +19,7 @@ open import Relation.Binary.Construct.Closure.Reflexive.Properties public
 
 module _ {a ℓ} {A : Set a} {_∼_ : Rel A ℓ} where
 
-  irrel : Irrelevant _∼_ → Irreflexive _≡_ _∼_ → Irrelevant (ReflClosure _∼_)
+  irrel : Irrelevant _∼_ → Irrefl _≡_ _∼_ → Irrelevant (ReflClosure _∼_)
   irrel irrel irrefl [ x∼y₁ ] [ x∼y₂ ] = cong [_] (irrel x∼y₁ x∼y₂)
   irrel irrel irrefl [ x∼y ]  refl     = contradiction x∼y (irrefl refl)
   irrel irrel irrefl refl     [ x∼y ]  = contradiction x∼y (irrefl refl)

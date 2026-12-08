@@ -388,8 +388,11 @@ m <? n = suc (toℕ m) ℕ.≤? toℕ n
 ------------------------------------------------------------------------
 -- Relational properties
 
-<-irrefl : Irreflexive _≡_ (_<_ {n})
-<-irrefl refl = ℕ.<-irrefl refl
+<-irreflexive : Irreflexive (_<_ {n})
+<-irreflexive = ℕ.<-irreflexive
+
+<-irrefl : Irrefl _≡_ (_<_ {n})
+<-irrefl refl = <-irreflexive
 
 <-asym : Asymmetric (_<_ {n})
 <-asym = ℕ.<-asym

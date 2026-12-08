@@ -22,7 +22,7 @@ open import Relation.Binary.Structures
         ; IsDecStrictPartialOrder; IsTotalOrder; IsStrictTotalOrder
         ; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Trichotomous; Antisymmetric; Symmetric; Total; Decidable; Irreflexive
+  using (Trichotomous; Antisymmetric; Symmetric; Total; Decidable; Irrefl
         ; Transitive; _Respectsʳ_; _Respectsˡ_; _Respects₂_; Trans; Asymmetric
         ; tri≈; tri<; tri>)
 
@@ -72,7 +72,7 @@ x < y = x ≤ y × x ≉ y
 ------------------------------------------------------------------------
 -- Relational properties
 
-<-irrefl : Irreflexive _≈_ _<_
+<-irrefl : Irrefl _≈_ _<_
 <-irrefl x≈y (_ , x≉y) = x≉y x≈y
 
 <-trans : IsPartialOrder _≈_ _≤_ → Transitive _<_

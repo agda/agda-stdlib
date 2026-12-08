@@ -35,7 +35,7 @@ open import Relation.Unary as U using (Pred)
 open import Relation.Binary.Core using (Rel; REL; _⇒_)
 open import Relation.Binary.Bundles using (Preorder; Poset; DecPoset)
 open import Relation.Binary.Definitions
-  using (Reflexive; Trans; Antisym; Decidable; Irrelevant; Irreflexive)
+  using (Reflexive; Trans; Antisym; Decidable; Irrelevant; Irrefl)
 open import Relation.Binary.Structures
   using (IsPreorder; IsPartialOrder; IsDecPartialOrder)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
@@ -544,7 +544,7 @@ module Disjointness {a b r} {A : Set a} {B : Set b} {R : REL A B r} where
   Disjoint-irrefl′ []       = []
   Disjoint-irrefl′ (y ∷ₙ d) = Disjoint-irrefl′ d
 
-  Disjoint-irrefl : ∀{x xs ys} → Irreflexive {A = x ∷ xs ⊆ ys } _≡_ Disjoint
+  Disjoint-irrefl : ∀{x xs ys} → Irrefl {A = x ∷ xs ⊆ ys } _≡_ Disjoint
   Disjoint-irrefl ≡.refl x with Disjoint-irrefl′ x
   ... | () ∷ _
 
