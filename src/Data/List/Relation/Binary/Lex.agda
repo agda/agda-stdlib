@@ -23,7 +23,7 @@ open import Relation.Nullary.Decidable as Dec
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.Structures using (IsEquivalence)
 open import Relation.Binary.Definitions
-  using (Symmetric; Transitive; Irreflexive; Asymmetric; Antisymmetric
+  using (Symmetric; Transitive; Irrefl; Asymmetric; Antisymmetric
         ; Decidable; _Respects₂_; _Respects_)
 
 
@@ -52,7 +52,7 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} {P : Set}
   ¬≤-next x≮y xs≮ys (this x≺y)     = x≮y x≺y
   ¬≤-next x≮y xs≮ys (next _ xs<ys) = xs≮ys xs<ys
 
-  antisymmetric : Symmetric _≈_ → Irreflexive _≈_ _≺_ →
+  antisymmetric : Symmetric _≈_ → Irrefl _≈_ _≺_ →
                   Asymmetric _≺_ → Antisymmetric _≋_ _<_
   antisymmetric sym ir asym = as
     where

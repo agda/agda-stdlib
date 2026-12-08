@@ -57,7 +57,7 @@ open import Relation.Binary.Structures
 open import Relation.Binary.Definitions
   using (Reflexive; Symmetric; Transitive; Cotransitive; Tight; Decidable
         ; Antisymmetric; Asymmetric; Dense; Total; Trans; Trichotomous
-        ; Irreflexive; Irrelevant; _Respectsˡ_; _Respectsʳ_; _Respects₂_
+        ; Irrefl; Irrelevant; _Respectsˡ_; _Respectsʳ_; _Respects₂_
         ; tri≈; tri<; tri>; Monotonic₁; LeftMonotonic; RightMonotonic; Monotonic₂)
 import Relation.Binary.Consequences as Binary
 open import Relation.Binary.PropositionalEquality
@@ -446,10 +446,10 @@ drop-*<* (*<* pq<qp) = pq<qp
 ------------------------------------------------------------------------
 -- Relational properties
 
-<-irrefl-≡ : Irreflexive _≡_ _<_
+<-irrefl-≡ : Irrefl _≡_ _<_
 <-irrefl-≡ refl (*<* x<x) = ℤ.<-irrefl refl x<x
 
-<-irrefl : Irreflexive _≃_ _<_
+<-irrefl : Irrefl _≃_ _<_
 <-irrefl (*≡* x≡y) (*<* x<y) = ℤ.<-irrefl x≡y x<y
 
 <-asym : Asymmetric _<_

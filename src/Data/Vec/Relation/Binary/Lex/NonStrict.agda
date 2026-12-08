@@ -30,7 +30,7 @@ open import Relation.Binary.Structures
         ; IsDecStrictPartialOrder; IsDecTotalOrder; IsStrictTotalOrder
         ; IsPreorder; IsTotalOrder)
 open import Relation.Binary.Definitions
-  using (Irreflexive; _Respects₂_; Antisymmetric; Asymmetric; Symmetric; Trans
+  using (Irrefl; _Respects₂_; Antisymmetric; Asymmetric; Symmetric; Trans
         ; Decidable; Total; Trichotomous)
 import Relation.Binary.Construct.NonStrictToStrict as Conv
 open import Relation.Nullary.Decidable.Core using (yes; no)
@@ -69,7 +69,7 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
     _≋_ = Pointwise _≈_
     _<_ = Lex-< _≈_ _≼_
 
-  <-irrefl : ∀ {m n} → Irreflexive (_≋_ {m} {n}) _<_
+  <-irrefl : ∀ {m n} → Irrefl (_≋_ {m} {n}) _<_
   <-irrefl = Strict.<-irrefl (Conv.<-irrefl _≈_ _≼_)
 
   <-asym : IsEquivalence _≈_ → _≼_ Respects₂ _≈_ → Antisymmetric _≈_ _≼_ →

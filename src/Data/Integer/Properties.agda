@@ -35,7 +35,7 @@ open import Relation.Binary.Consequences using (wlog)
 open import Relation.Binary.Structures
   using (IsPreorder; IsTotalPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder; IsStrictPartialOrder; IsStrictTotalOrder)
 open import Relation.Binary.Definitions
-  using (DecidableEquality; Reflexive; Transitive; Antisymmetric; Total; Decidable; Irrelevant; Irreflexive; Asymmetric; LeftTrans; RightTrans; Trichotomous; tri≈; tri<; tri>)
+  using (DecidableEquality; Reflexive; Transitive; Antisymmetric; Total; Decidable; Irrelevant; Irrefl; Asymmetric; LeftTrans; RightTrans; Trichotomous; tri≈; tri<; tri>)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; cong; cong₂; sym; _≢_; subst; subst₂; resp₂; trans)
 open import Relation.Binary.PropositionalEquality.Properties
@@ -315,7 +315,7 @@ drop‿-<- (-<- n<m) = n<m
 ------------------------------------------------------------------------
 -- Relational properties
 
-<-irrefl : Irreflexive _≡_ _<_
+<-irrefl : Irrefl _≡_ _<_
 <-irrefl { -[1+ n ]} refl = ℕ.<-irrefl refl ∘ drop‿-<-
 <-irrefl { +0}       refl (+<+ ())
 <-irrefl { +[1+ n ]} refl = ℕ.<-irrefl refl ∘ drop‿+<+
@@ -402,7 +402,7 @@ _<?_ : Decidable _<_
 i≮i : i ≮ i
 i≮i = <-irrefl refl
 
->-irrefl : Irreflexive _≡_ _>_
+>-irrefl : Irrefl _≡_ _>_
 >-irrefl = <-irrefl ∘ sym
 
 ------------------------------------------------------------------------

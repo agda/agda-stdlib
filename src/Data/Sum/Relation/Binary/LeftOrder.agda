@@ -27,7 +27,7 @@ open import Relation.Binary.Structures
   using (IsPreorder; IsPartialOrder; IsStrictPartialOrder; IsTotalOrder
         ; IsDecTotalOrder; IsStrictTotalOrder)
 open import Relation.Binary.Definitions
-  using (Reflexive; Transitive; Asymmetric; Total; Decidable; Irreflexive
+  using (Reflexive; Transitive; Asymmetric; Total; Decidable; Irrefl
         ; Antisymmetric; Trichotomous; _Respectsʳ_; _Respectsˡ_; _Respects₂_
         ; tri<; tri>; tri≈)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
@@ -114,8 +114,8 @@ module _ {a₁ a₂} {A₁ : Set a₁} {A₂ : Set a₂}
   ⊎-<-reflexive refl₁ refl₂ (inj₁ x) = ₁∼₁ (refl₁ x)
   ⊎-<-reflexive refl₁ refl₂ (inj₂ x) = ₂∼₂ (refl₂ x)
 
-  ⊎-<-irreflexive : Irreflexive ≈₁ ∼₁ → Irreflexive ≈₂ ∼₂ →
-                    Irreflexive (Pointwise ≈₁ ≈₂) (∼₁ ⊎-< ∼₂)
+  ⊎-<-irreflexive : Irrefl ≈₁ ∼₁ → Irrefl ≈₂ ∼₂ →
+                    Irrefl (Pointwise ≈₁ ≈₂) (∼₁ ⊎-< ∼₂)
   ⊎-<-irreflexive irrefl₁ irrefl₂ (inj₁ x) (₁∼₁ x∼₁y) = irrefl₁ x x∼₁y
   ⊎-<-irreflexive irrefl₁ irrefl₂ (inj₂ x) (₂∼₂ x∼₂y) = irrefl₂ x x∼₂y
 

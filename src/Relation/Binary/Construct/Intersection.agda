@@ -18,7 +18,7 @@ open import Relation.Binary.Structures
         ; IsStrictPartialOrder)
 open import Relation.Binary.Definitions
   using (Reflexive; Symmetric; Transitive; Antisymmetric; Decidable; _Respects_
-        ; _Respectsˡ_; _Respectsʳ_; _Respects₂_; Minimum; Maximum; Irreflexive)
+        ; _Respectsˡ_; _Respectsʳ_; _Respects₂_; Minimum; Maximum; Irrefl)
 open import Relation.Nullary.Decidable using (yes; no; _×?_)
 
 private
@@ -66,7 +66,7 @@ module _ (≈ : REL A B ℓ₁) {L : REL A B ℓ₂} {R : REL A B ℓ₃} where
 
 module _ (≈ : REL A B ℓ₁) (L : REL A B ℓ₂) (R : REL A B ℓ₃) where
 
-  irreflexive : Irreflexive ≈ L ⊎ Irreflexive ≈ R → Irreflexive ≈ (L ∩ R)
+  irreflexive : Irrefl ≈ L ⊎ Irrefl ≈ R → Irrefl ≈ (L ∩ R)
   irreflexive irrefl x≈y (Lxy , Rxy) = [ (λ x → x x≈y Lxy) , (λ x → x x≈y Rxy) ] irrefl
 
 module _ (≈ : Rel A ℓ₁) (L : Rel A ℓ₂) (R : Rel A ℓ₃) where

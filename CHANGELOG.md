@@ -507,6 +507,7 @@ Additions to existing modules
 
 * In `Data.Bool.Properties`:
   ```agda
+  <-irreflexive : Irreflexive _<_
   ∨-monoid : Monoid 0ℓ 0ℓ
   ∧-monoid : Monoid 0ℓ 0ℓ
   ```
@@ -522,6 +523,7 @@ Additions to existing modules
 
 * In `Data.Char.Properties`: `_≈?_` reinstated from an earlier v1.5 deprecation
   ```agda
+  <-irreflexive : Irreflexive _<_
   infix 4 _≈?_
   _≈?_ : Decidable _≈_
   ≈ᵢ-setoid : Setoid _ _
@@ -541,12 +543,17 @@ Additions to existing modules
   viaList⁺ : (f : List A → List B) → xs ∼ dxs → f xs ∼ viaList f dxs
   ```
 
+* In `Data.Fin.Properties`:
+  ```agda
+  <-irreflexive : Irreflexive (_<_ {n})
+  ```
+
 * In `Data.Integer.GCD`:
   ```agda
   gcd[i,i]≡∣i∣ : ∀ i → gcd i i ≡ + ∣i∣
   ```
 
-* In `Data.Integer.Properites`:
+* In `Data.Integer.Properties`:
   ```agda
   positive? : Decidable Positive
   positive-irrelevant : Irrelevant Positive
@@ -611,6 +618,11 @@ Additions to existing modules
   gcd[n,n]≡n : ∀ n → gcd n n ≡ n
   ```
 
+* In `Data.Nat.Binary.Properties`:
+  ```agda
+  <-irreflexive : Irreflexive _<_
+  ```
+
 * In `Data.Nat.ListAction`:
   ```agda
   minimum : ℕ → List ℕ → ℕ
@@ -630,6 +642,7 @@ Additions to existing modules
 
 * In `Data.Nat.Properties`:
   ```agda
+  <-irreflexive : Irreflexive _<_
   nonZero-irrelevant : Irrelevant NonZero
   nonTrivial-irrelevant : Irrelevant NonTrivial
   m≢0⇒m+n≢0     : ∀ m n .{{_ : NonZero m}} → NonZero (m + n)

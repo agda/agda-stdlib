@@ -43,12 +43,12 @@ Pointwise R S (a , c) (b , d) = (R a b) × (S c d)
 ×-refl : Reflexive R → Reflexive S → Reflexive (Pointwise R S)
 ×-refl refl₁ refl₂ = refl₁ , refl₂
 
-×-irreflexive₁ : Irreflexive ≈₁ R →
-                 Irreflexive (Pointwise ≈₁ ≈₂) (Pointwise R S)
+×-irreflexive₁ : Irrefl ≈₁ R →
+                 Irrefl (Pointwise ≈₁ ≈₂) (Pointwise R S)
 ×-irreflexive₁ ir x≈y x<y = ir (proj₁ x≈y) (proj₁ x<y)
 
-×-irreflexive₂ : Irreflexive ≈₂ S →
-                 Irreflexive (Pointwise ≈₁ ≈₂) (Pointwise R S)
+×-irreflexive₂ : Irrefl ≈₂ S →
+                 Irrefl (Pointwise ≈₁ ≈₂) (Pointwise R S)
 ×-irreflexive₂ ir x≈y x<y = ir (proj₂ x≈y) (proj₂ x<y)
 
 ×-symmetric : Symmetric R → Symmetric S → Symmetric (Pointwise R S)

@@ -14,7 +14,7 @@ open import Function.Base using (_∘_)
 open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (REL; Rel; _⇒_)
 open import Relation.Binary.Definitions
-  using (Reflexive; Total; Minimum; Maximum; Symmetric; Irreflexive; Decidable; _Respects_; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
+  using (Reflexive; Total; Minimum; Maximum; Symmetric; Irrefl; Decidable; _Respects_; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Decidable using (yes; no; _⊎?_)
 
 private
@@ -77,7 +77,7 @@ module _ (≈ : REL A B ℓ₁) (L : REL A B ℓ₂) (R : REL A B ℓ₃) where
   implies : (≈ ⇒ L) ⊎ (≈ ⇒ R) → ≈ ⇒ (L ∪ R)
   implies = [ inj₁ ∘_ , inj₂ ∘_ ]
 
-  irreflexive : Irreflexive ≈ L → Irreflexive ≈ R → Irreflexive ≈ (L ∪ R)
+  irreflexive : Irrefl ≈ L → Irrefl ≈ R → Irrefl ≈ (L ∪ R)
   irreflexive L-irrefl R-irrefl x≈y = [ L-irrefl x≈y , R-irrefl x≈y ]
 
 module _ {L : REL A B ℓ₁} {R : REL A B ℓ₂} where

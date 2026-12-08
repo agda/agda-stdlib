@@ -122,7 +122,7 @@ U-Universal = λ _ → _
 ⊂-resp-≐ : _Respects₂_ {A = Pred A ℓ} _⊂_ _≐_
 ⊂-resp-≐ = ⊂-respˡ-≐ , ⊂-respʳ-≐
 
-⊂-irrefl : Irreflexive {A = Pred A ℓ₁} {B = Pred A ℓ₂} _≐_ _⊂_
+⊂-irrefl : Irrefl {A = Pred A ℓ₁} {B = Pred A ℓ₂} _≐_ _⊂_
 ⊂-irrefl (_ , Q⊆P) (_ , Q⊈P) = Q⊈P Q⊆P
 
 ⊂-antisym : Antisymmetric {A = Pred A ℓ} _≐_ _⊂_
@@ -176,7 +176,7 @@ U-Universal = λ _ → _
 ⊂′-resp-≐′ : _Respects₂_ {A = Pred A ℓ₁} _⊂′_ _≐′_
 ⊂′-resp-≐′ = ⊂′-respˡ-≐′ , ⊂′-respʳ-≐′
 
-⊂′-irrefl : Irreflexive {A = Pred A ℓ₁} {B = Pred A ℓ₂} _≐′_ _⊂′_
+⊂′-irrefl : Irrefl {A = Pred A ℓ₁} {B = Pred A ℓ₂} _≐′_ _⊂′_
 ⊂′-irrefl (_ , Q⊆P) (_ , Q⊈P) = Q⊈P Q⊆P
 
 ⊂′-antisym : Antisymmetric {A = Pred A ℓ} _≐′_ _⊂′_

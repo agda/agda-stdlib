@@ -23,7 +23,7 @@ module Relation.Binary.Morphism.OrderMonomorphism
 open import Function.Base using (flip; _∘_)
 open import Data.Product.Base using (_,_; map)
 open import Relation.Binary.Definitions
-  using (Irreflexive; Antisymmetric; Trichotomous; tri<; tri≈; tri>
+  using (Irrefl; Antisymmetric; Trichotomous; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 import Relation.Binary.Morphism.RelMonomorphism as RawRelation
   using (isEquivalence; trans; total; dec)
@@ -46,7 +46,7 @@ open RawRelation isRelMonomorphism public
 reflexive : _≈₂_ ⇒ _≲₂_ → _≈₁_ ⇒ _≲₁_
 reflexive refl x≈y = cancel (refl (cong x≈y))
 
-irrefl : Irreflexive _≈₂_ _≲₂_ → Irreflexive _≈₁_ _≲₁_
+irrefl : Irrefl _≈₂_ _≲₂_ → Irrefl _≈₁_ _≲₁_
 irrefl irrefl x≈y x∼y = irrefl (cong x≈y) (mono x∼y)
 
 antisym : Antisymmetric _≈₂_ _≲₂_ → Antisymmetric _≈₁_ _≲₁_
