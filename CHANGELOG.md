@@ -217,10 +217,11 @@ Non-backwards compatible changes
   simplified to remove the `Congruent` hypothesis.
 
 * The definition of `Relation.Binary.Construct.StrictToNonStrict` has been
-  refactored to `wrap` the `Union` of the two relations, and now re-exports
-  the `wrap`ped constructors of that union. Moreover, all of the proofs of the
-  properties of the wrapped relation have been extensively refactored, with
-  slight, but breaking, changes to their statements regarding argument order.
+  refactored to wrap the `Union` of the two relations as a `record` (with
+  constructor `lesseq`), and now re-exports the wrapped constructors of
+  that union. Moreover, all of the proofs of the properties of the wrapped
+  relation have been extensively refactored, with slight, but breaking, changes
+  to argument order.
 
 Minor improvements
 ------------------

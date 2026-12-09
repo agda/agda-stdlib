@@ -48,14 +48,14 @@ private
 infix 4  _≤_
 
 record _≤_ (x y : A) : Set (ℓ₁ ⊔ ℓ₂) where
-  constructor wrap
+  constructor lesseq
   pattern; no-eta-equality
   field
-    wrap⁻¹ : x ≤′ y
+    lesseq⁻¹ : x ≤′ y
 
 -- introducing these avoids having `public` re-export `inj₁`, `inj₂` from `Sum`
-pattern ≤-strict p = wrap (inj₁ p)
-pattern ≤-reflexive q = wrap (inj₂ q)
+pattern ≤-strict p = lesseq (inj₁ p)
+pattern ≤-reflexive q = lesseq (inj₂ q)
 
 ------------------------------------------------------------------------
 -- The converted relations have certain properties
@@ -73,12 +73,12 @@ refl rfl = reflexive rfl
 module _ (≈-trans : Transitive _≈_) where
 
   ≤-respʳ-≈ : _<_ Respectsʳ _≈_ → _≤_ Respectsʳ _≈_
-  ≤-respʳ-≈ respʳ y′≈y (wrap x≤y) =
-    wrap $ Sum.map (respʳ y′≈y) (flip ≈-trans y′≈y) x≤y
+  ≤-respʳ-≈ respʳ y′≈y (lesseq x≤y) =
+    lesseq $ Sum.map (respʳ y′≈y) (flip ≈-trans y′≈y) x≤y
 
   ≤-respˡ-≈ : Symmetric _≈_ → _<_ Respectsˡ _≈_ → _≤_ Respectsˡ _≈_
-  ≤-respˡ-≈ sym respˡ x′≈x (wrap x≤y) =
-    wrap $ Sum.map (respˡ x′≈x) (≈-trans (sym x′≈x)) x≤y
+  ≤-respˡ-≈ sym respˡ x′≈x (lesseq x≤y) =
+    lesseq $ Sum.map (respˡ x′≈x) (≈-trans (sym x′≈x)) x≤y
 
 ≤-resp-≈ : IsEquivalence _≈_ → _<_ Respects₂ _≈_ → _≤_ Respects₂ _≈_
 ≤-resp-≈ eq (respˡ , respʳ) = ≤-respˡ-≈ Eq.trans Eq.sym respˡ , ≤-respʳ-≈ Eq.trans respʳ
@@ -91,16 +91,16 @@ module _ (<-trans : Transitive _<_) where
     <-≤′-trans respʳ x<y = [ <-trans x<y , flip respʳ x<y ]
 
   <-≤-trans : _<_ Respectsʳ _≈_ → Trans _<_ _≤_ _<_
-  <-≤-trans respʳ x<y (wrap x≤y) = <-≤′-trans respʳ x<y x≤y
+  <-≤-trans respʳ x<y (lesseq x≤y) = <-≤′-trans respʳ x<y x≤y
 
   ≤-<-trans : _<_ Respectsˡ _≈_ → Symmetric _≈_ → Trans _≤_ _<_ _<_
-  ≤-<-trans respˡ sym (wrap x≤y) = [ <-trans , respˡ ∘ sym ] x≤y
+  ≤-<-trans respˡ sym (lesseq x≤y) = [ <-trans , respˡ ∘ sym ] x≤y
 
   module _  (eq : IsEquivalence _≈_) where
     private module Eq = IsEquivalence eq
 
     antisym : Irreflexive _≈_ _<_ → Antisymmetric _≈_ _≤_
-    antisym irrefl (wrap x≤y) (wrap y≤x) = as x≤y y≤x
+    antisym irrefl (lesseq x≤y) (lesseq y≤x) = as x≤y y≤x
       where
       as : Antisymmetric _≈_ _≤′_
       as (inj₂ x≈y) _          = x≈y
@@ -109,7 +109,7 @@ module _ (<-trans : Transitive _<_) where
         contradiction y<x (irrefl Eq.refl ∘ <-trans x<y)
 
     trans : _<_ Respects₂ _≈_ → Transitive _≤_
-    trans (respˡ , respʳ) (wrap x≤y) (wrap y≤x) = wrap $ tr x≤y y≤x
+    trans (respˡ , respʳ) (lesseq x≤y) (lesseq y≤x) = lesseq $ tr x≤y y≤x
       where
       <-≤-≤-trans : Trans _<_ _≤′_ _≤′_
       <-≤-≤-trans x<y = inj₁ ∘ <-≤′-trans respʳ x<y
@@ -130,12 +130,12 @@ module _ (compare : Trichotomous _≈_ _<_) where
   decidable′ x y with compare x y
   ... | tri< x<y _   _ = yes (<⇒≤ x<y)
   ... | tri≈ _   x≈y _ = yes (reflexive x≈y)
-  ... | tri> x≮y x≉y _ = no λ where (wrap x≤y) → [ x≮y , x≉y ] x≤y
+  ... | tri> x≮y x≉y _ = no λ where (lesseq x≤y) → [ x≮y , x≉y ] x≤y
 
 decidable : Decidable _≈_ → Decidable _<_ → Decidable _≤_
 decidable ≈-dec <-dec x y with <-dec x y ⊎? ≈-dec x y
-... | yes x≤y = yes (wrap x≤y)
-... | no x≰y = no λ where (wrap x≤y) → x≰y x≤y
+... | yes x≤y = yes (lesseq x≤y)
+... | no x≰y = no λ where (lesseq x≤y) → x≰y x≤y
 
 
 ------------------------------------------------------------------------
