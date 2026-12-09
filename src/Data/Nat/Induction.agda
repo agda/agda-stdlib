@@ -9,6 +9,7 @@
 module Data.Nat.Induction where
 
 open import Data.Nat.Base
+  using (ℕ; zero; suc; _<_; _<′_; <′-base;  <′-step)
 open import Data.Nat.Properties using (<⇒<′)
 open import Data.Product.Base using (_×_; _,_)
 open import Data.Unit.Polymorphic.Base using (⊤)

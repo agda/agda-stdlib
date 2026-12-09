@@ -17,6 +17,7 @@ open import Data.Bool.Base using (Bool; true; false; T; not)
 open import Data.Parity.Base using (Parity; 0ℙ; 1ℙ)
 open import Level using (0ℓ)
 open import Relation.Binary.Construct.Closure.Reflexive as Refl
+  using (ReflClosure; [_])
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; _≢_; refl; cong; ¬[x≢x])
@@ -34,7 +35,7 @@ pattern 2+ n = suc (suc n)
 
 private
   variable
-    m n : ℕ
+    m n o : ℕ
 
 ------------------------------------------------------------------------
 -- Boolean equality relation
@@ -340,6 +341,7 @@ suc n ! = suc n * n !
 -- _≤′_: this definition is more suitable for well-founded induction
 -- (see Data.Nat.Induction)
 
+
 infix 4 _≤′_ _<′_ _≥′_ _>′_
 
 data _<′_ (k : ℕ) : ℕ → Set
@@ -352,11 +354,11 @@ data _<′_ k where
 
 -- Smart constructors of _<′_/_≤′_
 
-pattern <′-base {m}     = <′-intro {n = m} refl
-pattern <′-step {n} m<n = <′-intro {n = n} [ m<n ]
-pattern ≤′-base {m}     = [ <′-base {m} ]
 pattern ≤′-refl         = Refl.refl
 pattern ≤′-step m≤n     = [ <′-intro m≤n ]
+pattern <′-base {m}     = <′-intro {n = m} ≤′-refl
+pattern <′-step {n} m<n = <′-intro {n = n} [ m<n ]
+pattern ≤′-base {m}     = [ <′-base {m} ]
 
 _≥′_ : Rel ℕ 0ℓ
 m ≥′ n = n ≤′ m

@@ -2126,20 +2126,25 @@ m !* n !≢0 = m*n≢0 _ _ {{m !≢0}} {{n !≢0}}
 ------------------------------------------------------------------------
 -- Properties of _≤′_/_<′_ wrt _≤_/_<_
 
-≤′-intro : m ≤′ n → m ≤′ suc n
-≤′-intro ≤′-refl = ≤′-base
-≤′-intro [ m<n ]   = [ <′-step m<n ]
+-- 'smart' constructors
+
+z≤′n : zero ≤′ n
+z<′s : zero <′ suc n
+
+z<′s = <′-intro z≤′n
+
+z≤′n {zero}  = ≤′-refl
+z≤′n {suc n} = [ z<′s ]
 
 s<′s : m <′ n → suc m <′ suc n
-s≤′s : m ≤′ n → suc m ≤′ suc n -- inline map s<s
+s≤′s : m ≤′ n → suc m ≤′ suc n -- inline map s<′s
 
 s≤′s ≤′-refl = ≤′-refl
 s≤′s [ m<n ]   = [ s<′s m<n ]
 
 s<′s (<′-intro m≤n) = <′-intro (s≤′s m≤n)
 
-m<n⇒sm≤n : m <′ n → suc m ≤′ n
-m<n⇒sm≤n (<′-intro m≤n) = Refl.map s<′s m≤n
+-- 'smart' inversions
 
 s<′s⁻¹ : suc m <′ suc n → m <′ n
 s≤′s⁻¹ : suc m ≤′ suc n → m ≤′ n
@@ -2150,55 +2155,61 @@ s≤′s⁻¹ [ sm<sn ] = [ s<′s⁻¹ sm<sn ]
 s<′s⁻¹ {n = zero}  (<′-step ())
 s<′s⁻¹ {n = suc n} (<′-intro sm≤sn) = <′-intro (s≤′s⁻¹ sm≤sn)
 
+-- equivalence with the 'old' characterisation
+-- m <′ n =def suc m ≤′ n
+
+m<′n⇒sm≤′n : m <′ n → suc m ≤′ n
+m<′n⇒sm≤′n (<′-intro m≤n) = Refl.map s<′s m≤n
+
 sm≤′n⇒m<′n : suc m ≤′ n → m <′ n
 sm≤′n⇒m<′n {n = zero} [ () ]
 sm≤′n⇒m<′n {n = suc n} sm≤sn = <′-intro (s≤′s⁻¹ sm≤sn)
 
-z≤′n : zero ≤′ n
-z<′s : zero <′ suc n
+-- transitivities
 
-z<′s = <′-intro z≤′n
-
-z≤′n {zero}  = ≤′-refl
-z≤′n {suc n} = [ z<′s ]
-{-
-<′-trans : Transitive _<′_
-≤′-trans : Transitive _≤′_
+<′-trans    : Transitive _<′_
+≤′-trans    : Transitive _≤′_
 
 ≤′-trans m≤n     ≤′-refl = m≤n
 ≤′-trans ≤′-refl n≤o     = n≤o
 ≤′-trans [ m<n ] [ n<o ] = [ <′-trans m<n n<o ]
 
-<′-trans (<′-intro m≤n) (<′-intro sn≤o) = <′-intro {!!}
--}
+<′-trans (<′-intro m≤n) (<′-intro n≤o) = <′-intro (≤′-trans m≤n [ sm≤′n⇒m<′n n≤o ])
+
+≤′-<′-trans : LeftTrans _≤′_ _<′_
+≤′-<′-trans m≤n (<′-intro n≤o) = <′-intro (≤′-trans m≤n n≤o)
+
+<′-≤′-trans : RightTrans _<′_ _≤′_
+<′-≤′-trans (<′-intro m≤n) n≤o = ≤′-<′-trans m≤n (sm≤′n⇒m<′n n≤o)
+
+-- equivalence with _<_/_≤_
+
 ≤′⇒≤ : _≤′_ ⇒ _≤_
 <′⇒< : _<′_ ⇒ _<_
 
 <′⇒< (<′-intro m≤n) = s≤s (≤′⇒≤ m≤n)
 
 ≤′⇒≤ ≤′-refl = ≤-refl
-≤′⇒≤ [ m<n ]   = <⇒≤ (<′⇒< m<n)
+≤′⇒≤ [ m<n ] = <⇒≤ (<′⇒< m<n)
 
 ≤⇒≤′ : _≤_ ⇒ _≤′_
 ≤⇒≤′ z≤n       = z≤′n
 ≤⇒≤′ (s≤s m≤n) = s≤′s (≤⇒≤′ m≤n)
 
-≤′-step-injective : {p q : m ≤′ n} → (m ≤′ suc n ∋ ≤′-step p) ≡ ≤′-step q → p ≡ q
-≤′-step-injective refl = refl
-
 <⇒<′ : m < n → m <′ n
 <⇒<′ z<s               = z<′s
 <⇒<′ (s<s m<n@(s≤s _)) = s<′s (<⇒<′ m<n)
+
+-- other properties
+
+≤′-step-injective : {p q : m ≤′ n} → (m ≤′ suc n ∋ ≤′-step p) ≡ ≤′-step q → p ≡ q
+≤′-step-injective refl = refl
 
 m<1+n⇒m<n∨m≡n′ : m < suc n → m < n ⊎ m ≡ n
 m<1+n⇒m<n∨m≡n′ m<n with <′-intro m≤n ← <⇒<′ m<n | m≤n
 ... | ≤′-refl = inj₂ refl
 ... | [ m<n ] = inj₁ (<′⇒< m<n)
-{-
-≤′-trans : Transitive _≤′_
-≤′-trans m≤n ≤′-refl       = m≤n
-≤′-trans m≤n (≤′-step n≤o) = ≤′-step (≤′-trans m≤n n≤o)
--}
+
 ------------------------------------------------------------------------
 -- Other properties of _≤′_ and _<′_
 ------------------------------------------------------------------------
