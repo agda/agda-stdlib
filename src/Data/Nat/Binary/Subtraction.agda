@@ -13,26 +13,25 @@ open import Algebra.Bundles using (Magma)
 open import Algebra.Consequences.Propositional using (comm∧distrˡ⇒distrʳ)
 open import Algebra.Morphism.Consequences using (homomorphic₂-inv)
 open import Data.Bool.Base using (true; false; if_then_else_)
-open import Data.Nat as ℕ using (ℕ)
-open import Data.Nat.Binary.Base using (ℕᵇ; 0ᵇ; 2[1+_]; 1+[2_]; double;
-  pred; toℕ; fromℕ; even<odd; odd<even; _≥_; _>_; _≤_; _<_; _+_; zero; suc; 1ᵇ;
-  _*_)
+open import Data.Nat.Base as ℕ using (ℕ)
+open import Data.Nat.Binary.Base
+  using (ℕᵇ; zero; 0ᵇ; 1ᵇ; 2[1+_]; 1+[2_]; suc; pred; double
+        ; toℕ; fromℕ; even<odd; odd≤even; _≥_; _>_; _≤_; _<_; _+_; _*_)
 open import Data.Nat.Binary.Properties
 import Data.Nat.Properties as ℕ
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂; ∃)
-open import Data.Sum.Base using (inj₁; inj₂)
 open import Data.Vec.Base using ([]; _∷_)
 open import Function.Base using (_∘_; _$_)
 open import Level using (0ℓ)
-open import Relation.Binary
-  using (Tri; tri<; tri≈; tri>; _Preserves_⟶_; _Preserves₂_⟶_⟶_)
+open import Relation.Binary.Definitions
+  using (Tri; tri<; tri≈; tri>; Monotonic₁; Monotonic₂)
 open import Relation.Binary.PropositionalEquality.Algebra using (magma)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; cong; cong₂; sym; trans; subst; _≢_)
 open import Relation.Binary.PropositionalEquality.Properties
   using (module ≡-Reasoning)
-open import Relation.Nullary using (Dec; yes; no; does)
-open import Relation.Nullary.Negation using (contradiction)
+open import Relation.Nullary.Decidable.Core using (Dec; yes; no; does)
+open import Relation.Nullary.Negation.Core using (contradiction)
 
 open import Algebra.Definitions {A = ℕᵇ} _≡_
 open import Algebra.Properties.CommutativeSemigroup +-commutativeSemigroup
@@ -84,7 +83,7 @@ toℕ-homo-∸ 2[1+ x ] 2[1+ y ] = begin
   toℕ 2[1+ x ] ℕ.∸ toℕ 2[1+ y ] ∎
   where open ≡-Reasoning
 toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
-... | yes x<y  = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (inj₁ (even<odd x<y))))
+... | yes x<y  = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (<⇒≤ (even<odd x<y))))
 ... | no  x≮y  = begin
   ℕ.suc (2 ℕ.* toℕ (x ∸ y))                     ≡⟨ cong (ℕ.suc ∘ (2 ℕ.*_)) (toℕ-homo-∸ x y) ⟩
   ℕ.suc (2 ℕ.* (toℕ x ℕ.∸ toℕ y))               ≡⟨ cong ℕ.suc (ℕ.*-distribˡ-∸ 2 (toℕ x) (toℕ y)) ⟩
@@ -94,7 +93,7 @@ toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
   where open ≡-Reasoning
 toℕ-homo-∸ 1+[2 x ] zero     = refl
 toℕ-homo-∸ 1+[2 x ] 2[1+ y ] with x ≤? y
-... | yes x≤y = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (inj₁ (odd<even x≤y))))
+... | yes x≤y = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (<⇒≤ (odd≤even x≤y ))))
 ... | no  _   = begin
   toℕ (pred (double (x ∸ y)))                   ≡⟨ toℕ-pred (double (x ∸ y)) ⟩
   ℕ.pred (toℕ (double (x ∸ y)))                 ≡⟨ cong ℕ.pred (toℕ-double (x ∸ y)) ⟩
@@ -195,7 +194,7 @@ suc[x]∸suc[y] x y = begin-equality
   x ∸ y                 ∎
   where open ≤-Reasoning
 
-∸-mono-≤ : _∸_ Preserves₂ _≤_ ⟶ _≥_ ⟶ _≤_
+∸-mono-≤ : Monotonic₂ _≤_ _≥_ _≤_ _∸_
 ∸-mono-≤ {x} {y} {u} {v} x≤y v≤u = toℕ-cancel-≤ (begin
   toℕ (x ∸ u)      ≡⟨ toℕ-homo-∸ x u ⟩
   toℕ x ℕ.∸ toℕ u  ≤⟨ ℕ.∸-mono (toℕ-mono-≤ x≤y) (toℕ-mono-≤ v≤u) ⟩
@@ -203,10 +202,10 @@ suc[x]∸suc[y] x y = begin-equality
   toℕ (y ∸ v)      ∎)
   where open ℕ.≤-Reasoning
 
-∸-monoˡ-≤ : (x : ℕᵇ) → (_∸ x) Preserves _≤_ ⟶ _≤_
+∸-monoˡ-≤ : (x : ℕᵇ) → Monotonic₁ _≤_ _≤_ (_∸ x)
 ∸-monoˡ-≤ x y≤z = ∸-mono-≤ y≤z (≤-refl {x})
 
-∸-monoʳ-≤ : (x : ℕᵇ) → (x ∸_) Preserves _≥_ ⟶ _≤_
+∸-monoʳ-≤ : (x : ℕᵇ) → Monotonic₁ _≥_ _≤_ (x ∸_)
 ∸-monoʳ-≤ x y≥z = ∸-mono-≤ (≤-refl {x}) y≥z
 
 x∸y≤x : ∀ x y → x ∸ y ≤ x
@@ -216,7 +215,7 @@ x∸y≤x x y = begin
   x        ∎
   where open ≤-Reasoning
 
-x∸y<x : {x y : ℕᵇ} → x ≢ 0ᵇ → y ≢ 0ᵇ → x ∸ y < x
+x∸y<x : x ≢ 0ᵇ → y ≢ 0ᵇ → x ∸ y < x
 x∸y<x {x} {y} x≢0 y≢0 = begin-strict
   x ∸ y              ≡⟨ cong₂ _∸_ (sym (suc-pred x≢0)) (sym (suc-pred y≢0)) ⟩
   suc px ∸ suc py    ≡⟨ suc[x]∸suc[y] px py ⟩
