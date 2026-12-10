@@ -72,8 +72,8 @@ x∸x≡0 2[1+ x ] = x≡0⇒double[x]≡0 (x∸x≡0 x)
 x∸x≡0 1+[2 x ] = x≡0⇒double[x]≡0 (x∸x≡0 x)
 
 private
-  x<y⇒xN∸yN≡0 : x < y → ℕ.zero ≡ toℕ x ℕ.∸ toℕ y
-  x<y⇒xN∸yN≡0 = sym ∘ ℕ.m≤n⇒m∸n≡0 ∘ ℕ.<⇒≤ ∘ toℕ-mono-<
+  x<y⇒0≡xN∸yN : x < y → ℕ.zero ≡ toℕ x ℕ.∸ toℕ y
+  x<y⇒0≡xN∸yN = sym ∘ ℕ.m≤n⇒m∸n≡0 ∘ ℕ.<⇒≤ ∘ toℕ-mono-<
 
 toℕ-homo-∸ : ∀ x y → toℕ (x ∸ y) ≡ (toℕ x) ℕ.∸ (toℕ y)
 toℕ-homo-∸ zero     zero     = refl
@@ -87,7 +87,7 @@ toℕ-homo-∸ 2[1+ x ] 2[1+ y ] = begin
   toℕ 2[1+ x ] ℕ.∸ toℕ 2[1+ y ] ∎
   where open ≡-Reasoning
 toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
-... | yes x<y  = x<y⇒xN∸yN≡0 (even<odd x<y)
+... | yes x<y  = x<y⇒0≡xN∸yN (even<odd x<y)
 ... | no  x≮y  = begin
   ℕ.suc (2 ℕ.* toℕ (x ∸ y))                     ≡⟨ cong (ℕ.suc ∘ (2 ℕ.*_)) (toℕ-homo-∸ x y) ⟩
   ℕ.suc (2 ℕ.* (toℕ x ℕ.∸ toℕ y))               ≡⟨ cong ℕ.suc (ℕ.*-distribˡ-∸ 2 (toℕ x) (toℕ y)) ⟩
@@ -97,7 +97,7 @@ toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
   where open ≡-Reasoning
 toℕ-homo-∸ 1+[2 x ] zero     = refl
 toℕ-homo-∸ 1+[2 x ] 2[1+ y ] with x ≤? y
-... | yes x≤y = x<y⇒xN∸yN≡0 (odd<even x≤y)
+... | yes x≤y = x<y⇒0≡xN∸yN (odd<even x≤y)
 ... | no  _   = begin
   toℕ (pred (double (x ∸ y)))                   ≡⟨ toℕ-pred (double (x ∸ y)) ⟩
   ℕ.pred (toℕ (double (x ∸ y)))                 ≡⟨ cong ℕ.pred (toℕ-double (x ∸ y)) ⟩
