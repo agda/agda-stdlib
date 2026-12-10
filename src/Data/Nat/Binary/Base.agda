@@ -47,9 +47,14 @@ data _<_ where
   0<odd     : ∀ {x} → zero < 1+[2 x ]
   even<even : ∀ {x y} → x < y → 2[1+ x ] < 2[1+ y ]
   even<odd  : ∀ {x y} → x < y → 2[1+ x ] < 1+[2 y ]
-  odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]
+  odd≤even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]
   odd<odd   : ∀ {x y} → x < y → 1+[2 x ] < 1+[2 y ]
   -- In these constructors "even" stands for nonzero even.
+  -- Moreover, the relation symbol refers to that of the
+  -- inductive premise relating x and y.
+
+pattern odd<even x<y = odd≤even [ x<y ]
+pattern odd≡even = odd≤even refl
 
 _>_ : Rel ℕᵇ 0ℓ
 x > y = y < x

@@ -15,8 +15,8 @@ open import Algebra.Morphism.Consequences using (homomorphic₂-inv)
 open import Data.Bool.Base using (true; false; if_then_else_)
 open import Data.Nat.Base as ℕ using (ℕ)
 open import Data.Nat.Binary.Base
-  using (ℕᵇ; zero; 0ᵇ; 1ᵇ; 2[1+_]; 1+[2_]; suc;pred; double
-        ; toℕ; fromℕ; even<odd; odd<even; _≥_; _>_; _≤_; _<_; _+_; _*_)
+  using (ℕᵇ; zero; 0ᵇ; 1ᵇ; 2[1+_]; 1+[2_]; suc; pred; double
+        ; toℕ; fromℕ; even<odd; odd≤even; _≥_; _>_; _≤_; _<_; _+_; _*_)
 open import Data.Nat.Binary.Properties
 import Data.Nat.Properties as ℕ
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂; ∃)
@@ -93,7 +93,7 @@ toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
   where open ≡-Reasoning
 toℕ-homo-∸ 1+[2 x ] zero     = refl
 toℕ-homo-∸ 1+[2 x ] 2[1+ y ] with x ≤? y
-... | yes x≤y = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (<⇒≤ (odd<even x≤y ))))
+... | yes x≤y = sym (ℕ.m≤n⇒m∸n≡0 (toℕ-mono-≤ (<⇒≤ (odd≤even x≤y ))))
 ... | no  _   = begin
   toℕ (pred (double (x ∸ y)))                   ≡⟨ toℕ-pred (double (x ∸ y)) ⟩
   ℕ.pred (toℕ (double (x ∸ y)))                 ≡⟨ cong ℕ.pred (toℕ-double (x ∸ y)) ⟩

@@ -222,7 +222,8 @@ Non-backwards compatible changes
 
 * The definitions of `_<_` and `_≤_` in `Data.Nat.Binary.Base` have been
   refactored so as to define `_≤_ = ReflClosure _<_`, mutually with `_<_`,
-  via the constructor `odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]`.
+  via the constructor `odd≤even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]`,
+  with additional pattern synonyms for the `_≡_` and `_<_` special cases.
 
 Minor improvements
 ------------------
@@ -603,6 +604,12 @@ Additions to existing modules
   ¬Null-∷         : ¬ Null (x ∷ xs)
   Null?           : Decidable Null
   Null-irrelevant : Irrelevant Null
+  ```
+
+* In `Data.Nat.Binary.Base`:
+  ```agda
+  pattern odd<even x<y = odd≤even [ x<y ]
+  pattern odd≡even = odd≤even refl
   ```
 
 * In `Data.Nat.DivMod`:
