@@ -1126,32 +1126,32 @@ private
 ------------------------------------------------------------------------
 -- Bundles
 
-*-magma : Magma _ _
+*-magma : Magma 0ℓ 0ℓ
 *-magma = record
   { isMagma = *-isMagma
   }
 
-*-semigroup : Semigroup _ _
+*-semigroup : Semigroup 0ℓ 0ℓ
 *-semigroup = record
   { isSemigroup = *-isSemigroup
   }
 
-*-1-monoid : Monoid _ _
+*-1-monoid : Monoid 0ℓ 0ℓ
 *-1-monoid = record
   { isMonoid = *-1-isMonoid
   }
 
-*-1-commutativeMonoid : CommutativeMonoid _ _
+*-1-commutativeMonoid : CommutativeMonoid 0ℓ 0ℓ
 *-1-commutativeMonoid = record
   { isCommutativeMonoid = *-1-isCommutativeMonoid
   }
 
-+-*-semiring : Semiring _ _
++-*-semiring : Semiring 0ℓ 0ℓ
 +-*-semiring = record
   { isSemiring = +-*-isSemiring
   }
 
-+-*-commutativeSemiring : CommutativeSemiring _ _
++-*-commutativeSemiring : CommutativeSemiring 0ℓ 0ℓ
 +-*-commutativeSemiring = record
   { isCommutativeSemiring = +-*-isCommutativeSemiring
   }
