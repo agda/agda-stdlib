@@ -794,26 +794,26 @@ private
 ------------------------------------------------------------------------
 -- Bundles for _+_
 
-+-magma : Magma _ _
++-magma : Magma 0ℓ 0ℓ
 +-magma = magma _+_
 
-+-semigroup : Semigroup _ _
++-semigroup : Semigroup 0ℓ 0ℓ
 +-semigroup = record
   { isSemigroup = +-isSemigroup
   }
 
-+-commutativeSemigroup : CommutativeSemigroup _ _
++-commutativeSemigroup : CommutativeSemigroup 0ℓ 0ℓ
 +-commutativeSemigroup = record
   { isCommutativeSemigroup = +-isCommutativeSemigroup
   }
 
-+-0-monoid : Monoid _ _
++-0-monoid : Monoid 0ℓ 0ℓ
 +-0-monoid = record
   { ε        = zero
   ; isMonoid = +-0-isMonoid
   }
 
-+-0-commutativeMonoid : CommutativeMonoid _ _
++-0-commutativeMonoid : CommutativeMonoid 0ℓ 0ℓ
 +-0-commutativeMonoid = record
   { isCommutativeMonoid = +-0-isCommutativeMonoid
   }
