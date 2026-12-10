@@ -584,22 +584,22 @@ _≤?_ = Refl.decidable <-cmp
 ------------------------------------------------------------------------
 -- Bundles
 
-≤-preorder : Preorder _ _ _
+≤-preorder : Preorder 0ℓ 0ℓ 0ℓ
 ≤-preorder = record
   { isPreorder = ≤-isPreorder
   }
 
-≤-partialOrder : Poset _ _ _
+≤-partialOrder : Poset 0ℓ 0ℓ 0ℓ
 ≤-partialOrder = record
   { isPartialOrder = ≤-isPartialOrder
   }
 
-≤-totalOrder : TotalOrder _ _ _
+≤-totalOrder : TotalOrder 0ℓ 0ℓ 0ℓ
 ≤-totalOrder = record
   { isTotalOrder = ≤-isTotalOrder
   }
 
-≤-decTotalOrder : DecTotalOrder _ _ _
+≤-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
 ≤-decTotalOrder = record
   { isDecTotalOrder = ≤-isDecTotalOrder
   }
