@@ -22,6 +22,7 @@ import Data.Nat.Properties as ℕ
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂; ∃)
 open import Data.Vec.Base using ([]; _∷_)
 open import Function.Base using (_∘_; _$_)
+open import Level using (0ℓ)
 open import Relation.Binary.Definitions
   using (Tri; tri<; tri≈; tri>; Monotonic₁; Monotonic₂)
 open import Relation.Binary.PropositionalEquality.Algebra using (magma)
@@ -57,7 +58,7 @@ x        ∸ zero     = x
 ------------------------------------------------------------------------
 -- Properties of _∸_ and _≡_
 
-∸-magma : Magma _ _
+∸-magma : Magma 0ℓ 0ℓ
 ∸-magma = magma _∸_
 
 x∸0≡x : ∀ x → x ∸ 0ᵇ ≡ x

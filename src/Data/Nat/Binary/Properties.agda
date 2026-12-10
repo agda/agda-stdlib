@@ -30,6 +30,7 @@ open import Function.Definitions using (Injective; Surjective;
 open import Function.Consequences.Propositional
  using (strictlySurjective⇒surjective; strictlyInverseˡ⇒inverseˡ
         ; strictlyInverseʳ⇒inverseʳ)
+open import Level using (0ℓ)
 open import Relation.Binary.Bundles
 open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Definitions
@@ -96,10 +97,10 @@ zero     ≡? 1+[2 _ ] =  no λ()
 ≡-isDecEquivalence : IsDecEquivalence {A = ℕᵇ} _≡_
 ≡-isDecEquivalence = isDecEquivalence _≡?_
 
-≡-setoid : Setoid _ _
+≡-setoid : Setoid 0ℓ 0ℓ
 ≡-setoid = setoid ℕᵇ
 
-≡-decSetoid : DecSetoid _ _
+≡-decSetoid : DecSetoid 0ℓ 0ℓ
 ≡-decSetoid = decSetoid _≡?_
 
 ------------------------------------------------------------------------
