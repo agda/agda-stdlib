@@ -14,6 +14,7 @@ open import Data.Product.Relation.Binary.Pointwise.NonDependent using (≡×≡�
 open import Data.Product.Nary.NonDependent
 open import Function.Bundles using (Inverse; _↔_; mk↔ₛ′)
 open import Function.Definitions
+import Function.Definitions.Strictly as Strictly
 open import Function.Nary.NonDependent.Base
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; cong; cong₂; trans)
@@ -25,12 +26,12 @@ open ≡-Reasoning
 Product⊤↔Product : ∀ n {ls} {as : Sets n ls} → Product⊤ n as ↔ Product n as
 Product⊤↔Product n = mk↔ₛ′ (toProduct n) (toProduct⊤ n) (invˡ n) (invʳ n)
   where
-    invˡ : ∀ n {ls} {as : Sets n ls} → StrictlyInverseˡ _≡_ (toProduct n {as = as}) (toProduct⊤ n)
+    invˡ : ∀ n {ls} {as : Sets n ls} → Strictly.Inverseˡ _≡_ (toProduct n {as = as}) (toProduct⊤ n)
     invˡ 0 _ = refl
     invˡ 1 _ = refl
     invˡ (2+ n) (a , as) = ≡×≡⇒≡ (refl , invˡ (suc n) as)
 
-    invʳ : ∀ n {ls} {as : Sets n ls} → StrictlyInverseʳ _≡_ (toProduct n {as = as}) (toProduct⊤ n)
+    invʳ : ∀ n {ls} {as : Sets n ls} → Strictly.Inverseʳ _≡_ (toProduct n {as = as}) (toProduct⊤ n)
     invʳ 0 _ = refl
     invʳ 1 _ = refl
     invʳ (2+ n) (a , as) = ≡×≡⇒≡ (refl , invʳ (suc n) as)
