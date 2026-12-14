@@ -2368,782 +2368,787 @@
 <a id="71466" class="Comment">-- Some functional properties are symmetric</a>
 <a id="71510" class="Keyword">import</a> <a id="71517" href="Function.Construct.Symmetry.html" class="Module">Function.Construct.Symmetry</a>
 
-<a id="71546" class="Comment">-- Definitions for types of functions.</a>
-<a id="71585" class="Keyword">import</a> <a id="71592" href="Function.Definitions.html" class="Module">Function.Definitions</a>
+<a id="71546" class="Comment">-- Definitions for types of functions,</a>
+<a id="71585" class="Comment">-- wrt to `_≈₁_` equality over the domain</a>
+<a id="71627" class="Comment">-- and `_≈₂_` equality over the codomain.</a>
+<a id="71669" class="Keyword">import</a> <a id="71676" href="Function.Definitions.html" class="Module">Function.Definitions</a>
 
-<a id="71614" class="Comment">-- Bundles for types of functions</a>
-<a id="71648" class="Keyword">import</a> <a id="71655" href="Function.Dependent.Bundles.html" class="Module">Function.Dependent.Bundles</a>
+<a id="71698" class="Comment">-- Definitions for types of functions.</a>
+<a id="71737" class="Keyword">import</a> <a id="71744" href="Function.Definitions.Strictly.html" class="Module">Function.Definitions.Strictly</a>
 
-<a id="71683" class="Comment">-- Endomorphisms on a Set</a>
-<a id="71709" class="Keyword">import</a> <a id="71716" href="Function.Endo.Propositional.html" class="Module">Function.Endo.Propositional</a>
+<a id="71775" class="Comment">-- Bundles for types of functions</a>
+<a id="71809" class="Keyword">import</a> <a id="71816" href="Function.Dependent.Bundles.html" class="Module">Function.Dependent.Bundles</a>
 
-<a id="71745" class="Comment">-- Endomorphisms on a Setoid</a>
-<a id="71774" class="Keyword">import</a> <a id="71781" href="Function.Endo.Setoid.html" class="Module">Function.Endo.Setoid</a>
+<a id="71844" class="Comment">-- Endomorphisms on a Set</a>
+<a id="71870" class="Keyword">import</a> <a id="71877" href="Function.Endo.Propositional.html" class="Module">Function.Endo.Propositional</a>
 
-<a id="71803" class="Comment">-- An effectful view of the identity function</a>
-<a id="71849" class="Keyword">import</a> <a id="71856" href="Function.Identity.Effectful.html" class="Module">Function.Identity.Effectful</a>
+<a id="71906" class="Comment">-- Endomorphisms on a Setoid</a>
+<a id="71935" class="Keyword">import</a> <a id="71942" href="Function.Endo.Setoid.html" class="Module">Function.Endo.Setoid</a>
 
-<a id="71885" class="Comment">-- Operations on Relations for Indexed sets</a>
-<a id="71929" class="Keyword">import</a> <a id="71936" href="Function.Indexed.Bundles.html" class="Module">Function.Indexed.Bundles</a>
+<a id="71964" class="Comment">-- An effectful view of the identity function</a>
+<a id="72010" class="Keyword">import</a> <a id="72017" href="Function.Identity.Effectful.html" class="Module">Function.Identity.Effectful</a>
 
-<a id="71962" class="Comment">-- Function setoids and related constructions</a>
-<a id="72008" class="Keyword">import</a> <a id="72015" href="Function.Indexed.Relation.Binary.Equality.html" class="Module">Function.Indexed.Relation.Binary.Equality</a>
+<a id="72046" class="Comment">-- Operations on Relations for Indexed sets</a>
+<a id="72090" class="Keyword">import</a> <a id="72097" href="Function.Indexed.Bundles.html" class="Module">Function.Indexed.Bundles</a>
 
-<a id="72058" class="Comment">-- Metrics with arbitrary domains and codomains</a>
-<a id="72106" class="Keyword">import</a> <a id="72113" href="Function.Metric.html" class="Module">Function.Metric</a>
+<a id="72123" class="Comment">-- Function setoids and related constructions</a>
+<a id="72169" class="Keyword">import</a> <a id="72176" href="Function.Indexed.Relation.Binary.Equality.html" class="Module">Function.Indexed.Relation.Binary.Equality</a>
 
-<a id="72130" class="Comment">-- Bundles for metrics</a>
-<a id="72153" class="Keyword">import</a> <a id="72160" href="Function.Metric.Bundles.html" class="Module">Function.Metric.Bundles</a>
+<a id="72219" class="Comment">-- Metrics with arbitrary domains and codomains</a>
+<a id="72267" class="Keyword">import</a> <a id="72274" href="Function.Metric.html" class="Module">Function.Metric</a>
 
-<a id="72185" class="Comment">-- Definitions of properties over distance functions</a>
-<a id="72238" class="Keyword">import</a> <a id="72245" href="Function.Metric.Definitions.html" class="Module">Function.Metric.Definitions</a>
+<a id="72291" class="Comment">-- Bundles for metrics</a>
+<a id="72314" class="Keyword">import</a> <a id="72321" href="Function.Metric.Bundles.html" class="Module">Function.Metric.Bundles</a>
 
-<a id="72274" class="Comment">-- Metrics with ℕ as the codomain of the metric function</a>
-<a id="72331" class="Keyword">import</a> <a id="72338" href="Function.Metric.Nat.html" class="Module">Function.Metric.Nat</a>
+<a id="72346" class="Comment">-- Definitions of properties over distance functions</a>
+<a id="72399" class="Keyword">import</a> <a id="72406" href="Function.Metric.Definitions.html" class="Module">Function.Metric.Definitions</a>
 
-<a id="72359" class="Comment">-- Bundles for metrics over ℕ</a>
-<a id="72389" class="Keyword">import</a> <a id="72396" href="Function.Metric.Nat.Bundles.html" class="Module">Function.Metric.Nat.Bundles</a>
+<a id="72435" class="Comment">-- Metrics with ℕ as the codomain of the metric function</a>
+<a id="72492" class="Keyword">import</a> <a id="72499" href="Function.Metric.Nat.html" class="Module">Function.Metric.Nat</a>
 
-<a id="72425" class="Comment">-- Core definitions for metrics over ℕ</a>
-<a id="72464" class="Keyword">import</a> <a id="72471" href="Function.Metric.Nat.Definitions.html" class="Module">Function.Metric.Nat.Definitions</a>
+<a id="72520" class="Comment">-- Bundles for metrics over ℕ</a>
+<a id="72550" class="Keyword">import</a> <a id="72557" href="Function.Metric.Nat.Bundles.html" class="Module">Function.Metric.Nat.Bundles</a>
 
-<a id="72504" class="Comment">-- Core definitions for metrics over ℕ</a>
-<a id="72543" class="Keyword">import</a> <a id="72550" href="Function.Metric.Nat.Structures.html" class="Module">Function.Metric.Nat.Structures</a>
+<a id="72586" class="Comment">-- Core definitions for metrics over ℕ</a>
+<a id="72625" class="Keyword">import</a> <a id="72632" href="Function.Metric.Nat.Definitions.html" class="Module">Function.Metric.Nat.Definitions</a>
 
-<a id="72582" class="Comment">-- Metrics with ℚ as the codomain of the metric function</a>
-<a id="72639" class="Keyword">import</a> <a id="72646" href="Function.Metric.Rational.html" class="Module">Function.Metric.Rational</a>
+<a id="72665" class="Comment">-- Core definitions for metrics over ℕ</a>
+<a id="72704" class="Keyword">import</a> <a id="72711" href="Function.Metric.Nat.Structures.html" class="Module">Function.Metric.Nat.Structures</a>
 
-<a id="72672" class="Comment">-- Bundles for metrics over ℚ</a>
-<a id="72702" class="Keyword">import</a> <a id="72709" href="Function.Metric.Rational.Bundles.html" class="Module">Function.Metric.Rational.Bundles</a>
+<a id="72743" class="Comment">-- Metrics with ℚ as the codomain of the metric function</a>
+<a id="72800" class="Keyword">import</a> <a id="72807" href="Function.Metric.Rational.html" class="Module">Function.Metric.Rational</a>
 
-<a id="72743" class="Comment">-- Core definitions for metrics over ℚ</a>
-<a id="72782" class="Keyword">import</a> <a id="72789" href="Function.Metric.Rational.Definitions.html" class="Module">Function.Metric.Rational.Definitions</a>
+<a id="72833" class="Comment">-- Bundles for metrics over ℚ</a>
+<a id="72863" class="Keyword">import</a> <a id="72870" href="Function.Metric.Rational.Bundles.html" class="Module">Function.Metric.Rational.Bundles</a>
 
-<a id="72827" class="Comment">-- Core definitions for metrics over ℚ</a>
-<a id="72866" class="Keyword">import</a> <a id="72873" href="Function.Metric.Rational.Structures.html" class="Module">Function.Metric.Rational.Structures</a>
+<a id="72904" class="Comment">-- Core definitions for metrics over ℚ</a>
+<a id="72943" class="Keyword">import</a> <a id="72950" href="Function.Metric.Rational.Definitions.html" class="Module">Function.Metric.Rational.Definitions</a>
 
-<a id="72910" class="Comment">-- Some metric structures (not packed up with sets, operations, etc.)</a>
-<a id="72980" class="Keyword">import</a> <a id="72987" href="Function.Metric.Structures.html" class="Module">Function.Metric.Structures</a>
+<a id="72988" class="Comment">-- Core definitions for metrics over ℚ</a>
+<a id="73027" class="Keyword">import</a> <a id="73034" href="Function.Metric.Rational.Structures.html" class="Module">Function.Metric.Rational.Structures</a>
 
-<a id="73015" class="Comment">-- Heterogeneous N-ary Functions</a>
-<a id="73048" class="Keyword">import</a> <a id="73055" href="Function.Nary.NonDependent.html" class="Module">Function.Nary.NonDependent</a>
+<a id="73071" class="Comment">-- Some metric structures (not packed up with sets, operations, etc.)</a>
+<a id="73141" class="Keyword">import</a> <a id="73148" href="Function.Metric.Structures.html" class="Module">Function.Metric.Structures</a>
 
-<a id="73083" class="Comment">-- Heterogeneous N-ary Functions: basic types and operations</a>
-<a id="73144" class="Keyword">import</a> <a id="73151" href="Function.Nary.NonDependent.Base.html" class="Module">Function.Nary.NonDependent.Base</a>
+<a id="73176" class="Comment">-- Heterogeneous N-ary Functions</a>
+<a id="73209" class="Keyword">import</a> <a id="73216" href="Function.Nary.NonDependent.html" class="Module">Function.Nary.NonDependent</a>
 
-<a id="73184" class="Comment">-- Basic properties of the function type</a>
-<a id="73225" class="Keyword">import</a> <a id="73232" href="Function.Properties.html" class="Module">Function.Properties</a>
+<a id="73244" class="Comment">-- Heterogeneous N-ary Functions: basic types and operations</a>
+<a id="73305" class="Keyword">import</a> <a id="73312" href="Function.Nary.NonDependent.Base.html" class="Module">Function.Nary.NonDependent.Base</a>
 
-<a id="73253" class="Comment">-- Some basic properties of bijections.</a>
-<a id="73293" class="Keyword">import</a> <a id="73300" href="Function.Properties.Bijection.html" class="Module">Function.Properties.Bijection</a>
+<a id="73345" class="Comment">-- Basic properties of the function type</a>
+<a id="73386" class="Keyword">import</a> <a id="73393" href="Function.Properties.html" class="Module">Function.Properties</a>
 
-<a id="73331" class="Comment">-- Some basic properties of equivalences. This file is designed to be</a>
-<a id="73401" class="Comment">-- imported qualified.</a>
-<a id="73424" class="Keyword">import</a> <a id="73431" href="Function.Properties.Equivalence.html" class="Module">Function.Properties.Equivalence</a>
+<a id="73414" class="Comment">-- Some basic properties of bijections.</a>
+<a id="73454" class="Keyword">import</a> <a id="73461" href="Function.Properties.Bijection.html" class="Module">Function.Properties.Bijection</a>
 
-<a id="73464" class="Comment">-- Properties for injections</a>
-<a id="73493" class="Keyword">import</a> <a id="73500" href="Function.Properties.Injection.html" class="Module">Function.Properties.Injection</a>
+<a id="73492" class="Comment">-- Some basic properties of equivalences. This file is designed to be</a>
+<a id="73562" class="Comment">-- imported qualified.</a>
+<a id="73585" class="Keyword">import</a> <a id="73592" href="Function.Properties.Equivalence.html" class="Module">Function.Properties.Equivalence</a>
 
-<a id="73531" class="Comment">-- Properties of inverses.</a>
-<a id="73558" class="Keyword">import</a> <a id="73565" href="Function.Properties.Inverse.html" class="Module">Function.Properties.Inverse</a>
+<a id="73625" class="Comment">-- Properties for injections</a>
+<a id="73654" class="Keyword">import</a> <a id="73661" href="Function.Properties.Injection.html" class="Module">Function.Properties.Injection</a>
 
-<a id="73594" class="Comment">-- Half adjoint equivalences</a>
-<a id="73623" class="Keyword">import</a> <a id="73630" href="Function.Properties.Inverse.HalfAdjointEquivalence.html" class="Module">Function.Properties.Inverse.HalfAdjointEquivalence</a>
+<a id="73692" class="Comment">-- Properties of inverses.</a>
+<a id="73719" class="Keyword">import</a> <a id="73726" href="Function.Properties.Inverse.html" class="Module">Function.Properties.Inverse</a>
 
-<a id="73682" class="Comment">-- Properties of right inverses</a>
-<a id="73714" class="Keyword">import</a> <a id="73721" href="Function.Properties.RightInverse.html" class="Module">Function.Properties.RightInverse</a>
+<a id="73755" class="Comment">-- Half adjoint equivalences</a>
+<a id="73784" class="Keyword">import</a> <a id="73791" href="Function.Properties.Inverse.HalfAdjointEquivalence.html" class="Module">Function.Properties.Inverse.HalfAdjointEquivalence</a>
 
-<a id="73755" class="Comment">-- Properties of surjections</a>
-<a id="73784" class="Keyword">import</a> <a id="73791" href="Function.Properties.Surjection.html" class="Module">Function.Properties.Surjection</a>
+<a id="73843" class="Comment">-- Properties of right inverses</a>
+<a id="73875" class="Keyword">import</a> <a id="73882" href="Function.Properties.RightInverse.html" class="Module">Function.Properties.RightInverse</a>
 
-<a id="73823" class="Comment">-- A module used for creating function pipelines, see</a>
-<a id="73877" class="Comment">-- README.Function.Reasoning for examples</a>
-<a id="73919" class="Keyword">import</a> <a id="73926" href="Function.Reasoning.html" class="Module">Function.Reasoning</a>
+<a id="73916" class="Comment">-- Properties of surjections</a>
+<a id="73945" class="Keyword">import</a> <a id="73952" href="Function.Properties.Surjection.html" class="Module">Function.Properties.Surjection</a>
 
-<a id="73946" class="Comment">-- Relatedness for the function hierarchy</a>
-<a id="73988" class="Keyword">import</a> <a id="73995" href="Function.Related.Propositional.html" class="Module">Function.Related.Propositional</a>
+<a id="73984" class="Comment">-- A module used for creating function pipelines, see</a>
+<a id="74038" class="Comment">-- README.Function.Reasoning for examples</a>
+<a id="74080" class="Keyword">import</a> <a id="74087" href="Function.Reasoning.html" class="Module">Function.Reasoning</a>
 
-<a id="74027" class="Comment">-- Basic lemmas showing that various types are related (isomorphic or</a>
-<a id="74097" class="Comment">-- equivalent or…)</a>
-<a id="74116" class="Keyword">import</a> <a id="74123" href="Function.Related.TypeIsomorphisms.html" class="Module">Function.Related.TypeIsomorphisms</a>
+<a id="74107" class="Comment">-- Relatedness for the function hierarchy</a>
+<a id="74149" class="Keyword">import</a> <a id="74156" href="Function.Related.Propositional.html" class="Module">Function.Related.Propositional</a>
 
-<a id="74158" class="Comment">-- Automatic solver for equations over product and sum types</a>
-<a id="74219" class="Keyword">import</a> <a id="74226" href="Function.Related.TypeIsomorphisms.Solver.html" class="Module">Function.Related.TypeIsomorphisms.Solver</a>
+<a id="74188" class="Comment">-- Basic lemmas showing that various types are related (isomorphic or</a>
+<a id="74258" class="Comment">-- equivalent or…)</a>
+<a id="74277" class="Keyword">import</a> <a id="74284" href="Function.Related.TypeIsomorphisms.html" class="Module">Function.Related.TypeIsomorphisms</a>
 
-<a id="74268" class="Comment">-- Function Equality setoid</a>
-<a id="74296" class="Keyword">import</a> <a id="74303" href="Function.Relation.Binary.Setoid.Equality.html" class="Module">Function.Relation.Binary.Setoid.Equality</a>
+<a id="74319" class="Comment">-- Automatic solver for equations over product and sum types</a>
+<a id="74380" class="Keyword">import</a> <a id="74387" href="Function.Related.TypeIsomorphisms.Solver.html" class="Module">Function.Related.TypeIsomorphisms.Solver</a>
 
-<a id="74345" class="Comment">-- Strict combinators (i.e. that use call-by-value)</a>
-<a id="74397" class="Keyword">import</a> <a id="74404" href="Function.Strict.html" class="Module">Function.Strict</a>
+<a id="74429" class="Comment">-- Function Equality setoid</a>
+<a id="74457" class="Keyword">import</a> <a id="74464" href="Function.Relation.Binary.Setoid.Equality.html" class="Module">Function.Relation.Binary.Setoid.Equality</a>
 
-<a id="74421" class="Comment">-- Structures for types of functions</a>
-<a id="74458" class="Keyword">import</a> <a id="74465" href="Function.Structures.html" class="Module">Function.Structures</a>
+<a id="74506" class="Comment">-- Strict combinators (i.e. that use call-by-value)</a>
+<a id="74558" class="Keyword">import</a> <a id="74565" href="Function.Strict.html" class="Module">Function.Strict</a>
 
-<a id="74486" class="Comment">-- Ways to give instances of certain structures where some fields can</a>
-<a id="74556" class="Comment">-- be given in terms of others.</a>
-<a id="74588" class="Comment">-- The contents of this file should usually be accessed from `Function`.</a>
-<a id="74661" class="Keyword">import</a> <a id="74668" href="Function.Structures.Biased.html" class="Module">Function.Structures.Biased</a>
+<a id="74582" class="Comment">-- Structures for types of functions</a>
+<a id="74619" class="Keyword">import</a> <a id="74626" href="Function.Structures.html" class="Module">Function.Structures</a>
 
-<a id="74696" class="Comment">-- An abstraction of various forms of recursion/induction</a>
-<a id="74754" class="Keyword">import</a> <a id="74761" href="Induction.html" class="Module">Induction</a>
+<a id="74647" class="Comment">-- Ways to give instances of certain structures where some fields can</a>
+<a id="74717" class="Comment">-- be given in terms of others.</a>
+<a id="74749" class="Comment">-- The contents of this file should usually be accessed from `Function`.</a>
+<a id="74822" class="Keyword">import</a> <a id="74829" href="Function.Structures.Biased.html" class="Module">Function.Structures.Biased</a>
 
-<a id="74772" class="Comment">-- A standard consequence of accessibility/well-foundedness:</a>
-<a id="74833" class="Comment">-- the impossibility of &#39;infinite descent&#39; from any (accessible)</a>
-<a id="74898" class="Comment">-- element x satisfying P to &#39;smaller&#39; y also satisfying P</a>
-<a id="74957" class="Keyword">import</a> <a id="74964" href="Induction.InfiniteDescent.html" class="Module">Induction.InfiniteDescent</a>
+<a id="74857" class="Comment">-- An abstraction of various forms of recursion/induction</a>
+<a id="74915" class="Keyword">import</a> <a id="74922" href="Induction.html" class="Module">Induction</a>
 
-<a id="74991" class="Comment">-- Lexicographic induction</a>
-<a id="75018" class="Keyword">import</a> <a id="75025" href="Induction.Lexicographic.html" class="Module">Induction.Lexicographic</a>
+<a id="74933" class="Comment">-- A standard consequence of accessibility/well-foundedness:</a>
+<a id="74994" class="Comment">-- the impossibility of &#39;infinite descent&#39; from any (accessible)</a>
+<a id="75059" class="Comment">-- element x satisfying P to &#39;smaller&#39; y also satisfying P</a>
+<a id="75118" class="Keyword">import</a> <a id="75125" href="Induction.InfiniteDescent.html" class="Module">Induction.InfiniteDescent</a>
 
-<a id="75050" class="Comment">-- Well-founded induction</a>
-<a id="75076" class="Keyword">import</a> <a id="75083" href="Induction.WellFounded.html" class="Module">Induction.WellFounded</a>
+<a id="75152" class="Comment">-- Lexicographic induction</a>
+<a id="75179" class="Keyword">import</a> <a id="75186" href="Induction.Lexicographic.html" class="Module">Induction.Lexicographic</a>
 
-<a id="75106" class="Comment">-- Universe levels</a>
-<a id="75125" class="Keyword">import</a> <a id="75132" href="Level.html" class="Module">Level</a>
+<a id="75211" class="Comment">-- Well-founded induction</a>
+<a id="75237" class="Keyword">import</a> <a id="75244" href="Induction.WellFounded.html" class="Module">Induction.WellFounded</a>
 
-<a id="75139" class="Comment">-- Conversion from naturals to universe levels</a>
-<a id="75186" class="Keyword">import</a> <a id="75193" href="Level.Literals.html" class="Module">Level.Literals</a>
+<a id="75267" class="Comment">-- Universe levels</a>
+<a id="75286" class="Keyword">import</a> <a id="75293" href="Level.html" class="Module">Level</a>
 
-<a id="75209" class="Comment">-- Support for reflection</a>
-<a id="75235" class="Keyword">import</a> <a id="75242" href="Reflection.html" class="Module">Reflection</a>
+<a id="75300" class="Comment">-- Conversion from naturals to universe levels</a>
+<a id="75347" class="Keyword">import</a> <a id="75354" href="Level.Literals.html" class="Module">Level.Literals</a>
 
-<a id="75254" class="Comment">-- The reflected abstract syntax tree</a>
-<a id="75292" class="Keyword">import</a> <a id="75299" href="Reflection.AST.html" class="Module">Reflection.AST</a>
+<a id="75370" class="Comment">-- Support for reflection</a>
+<a id="75396" class="Keyword">import</a> <a id="75403" href="Reflection.html" class="Module">Reflection</a>
 
-<a id="75315" class="Comment">-- Abstractions used in the reflection machinery</a>
-<a id="75364" class="Keyword">import</a> <a id="75371" href="Reflection.AST.Abstraction.html" class="Module">Reflection.AST.Abstraction</a>
+<a id="75415" class="Comment">-- The reflected abstract syntax tree</a>
+<a id="75453" class="Keyword">import</a> <a id="75460" href="Reflection.AST.html" class="Module">Reflection.AST</a>
 
-<a id="75399" class="Comment">-- Alpha equality over terms</a>
-<a id="75428" class="Keyword">import</a> <a id="75435" href="Reflection.AST.AlphaEquality.html" class="Module">Reflection.AST.AlphaEquality</a>
+<a id="75476" class="Comment">-- Abstractions used in the reflection machinery</a>
+<a id="75525" class="Keyword">import</a> <a id="75532" href="Reflection.AST.Abstraction.html" class="Module">Reflection.AST.Abstraction</a>
 
-<a id="75465" class="Comment">-- Arguments used in the reflection machinery</a>
-<a id="75511" class="Keyword">import</a> <a id="75518" href="Reflection.AST.Argument.html" class="Module">Reflection.AST.Argument</a>
+<a id="75560" class="Comment">-- Alpha equality over terms</a>
+<a id="75589" class="Keyword">import</a> <a id="75596" href="Reflection.AST.AlphaEquality.html" class="Module">Reflection.AST.AlphaEquality</a>
 
-<a id="75543" class="Comment">-- Argument information used in the reflection machinery</a>
-<a id="75600" class="Keyword">import</a> <a id="75607" href="Reflection.AST.Argument.Information.html" class="Module">Reflection.AST.Argument.Information</a>
+<a id="75626" class="Comment">-- Arguments used in the reflection machinery</a>
+<a id="75672" class="Keyword">import</a> <a id="75679" href="Reflection.AST.Argument.html" class="Module">Reflection.AST.Argument</a>
 
-<a id="75644" class="Comment">-- Modalities used in the reflection machinery</a>
-<a id="75691" class="Keyword">import</a> <a id="75698" href="Reflection.AST.Argument.Modality.html" class="Module">Reflection.AST.Argument.Modality</a>
+<a id="75704" class="Comment">-- Argument information used in the reflection machinery</a>
+<a id="75761" class="Keyword">import</a> <a id="75768" href="Reflection.AST.Argument.Information.html" class="Module">Reflection.AST.Argument.Information</a>
 
-<a id="75732" class="Comment">-- Argument quantities used in the reflection machinery</a>
-<a id="75788" class="Keyword">import</a> <a id="75795" href="Reflection.AST.Argument.Quantity.html" class="Module">Reflection.AST.Argument.Quantity</a>
+<a id="75805" class="Comment">-- Modalities used in the reflection machinery</a>
+<a id="75852" class="Keyword">import</a> <a id="75859" href="Reflection.AST.Argument.Modality.html" class="Module">Reflection.AST.Argument.Modality</a>
 
-<a id="75829" class="Comment">-- Argument relevance used in the reflection machinery</a>
-<a id="75884" class="Keyword">import</a> <a id="75891" href="Reflection.AST.Argument.Relevance.html" class="Module">Reflection.AST.Argument.Relevance</a>
+<a id="75893" class="Comment">-- Argument quantities used in the reflection machinery</a>
+<a id="75949" class="Keyword">import</a> <a id="75956" href="Reflection.AST.Argument.Quantity.html" class="Module">Reflection.AST.Argument.Quantity</a>
 
-<a id="75926" class="Comment">-- Argument visibility used in the reflection machinery</a>
-<a id="75982" class="Keyword">import</a> <a id="75989" href="Reflection.AST.Argument.Visibility.html" class="Module">Reflection.AST.Argument.Visibility</a>
+<a id="75990" class="Comment">-- Argument relevance used in the reflection machinery</a>
+<a id="76045" class="Keyword">import</a> <a id="76052" href="Reflection.AST.Argument.Relevance.html" class="Module">Reflection.AST.Argument.Relevance</a>
 
-<a id="76025" class="Comment">-- Weakening, strengthening and free variable check for reflected terms.</a>
-<a id="76098" class="Keyword">import</a> <a id="76105" href="Reflection.AST.DeBruijn.html" class="Module">Reflection.AST.DeBruijn</a>
+<a id="76087" class="Comment">-- Argument visibility used in the reflection machinery</a>
+<a id="76143" class="Keyword">import</a> <a id="76150" href="Reflection.AST.Argument.Visibility.html" class="Module">Reflection.AST.Argument.Visibility</a>
 
-<a id="76130" class="Comment">-- Definitions used in the reflection machinery</a>
-<a id="76178" class="Keyword">import</a> <a id="76185" href="Reflection.AST.Definition.html" class="Module">Reflection.AST.Definition</a>
+<a id="76186" class="Comment">-- Weakening, strengthening and free variable check for reflected terms.</a>
+<a id="76259" class="Keyword">import</a> <a id="76266" href="Reflection.AST.DeBruijn.html" class="Module">Reflection.AST.DeBruijn</a>
 
-<a id="76212" class="Comment">-- Instances for reflected syntax</a>
-<a id="76246" class="Keyword">import</a> <a id="76253" href="Reflection.AST.Instances.html" class="Module">Reflection.AST.Instances</a>
+<a id="76291" class="Comment">-- Definitions used in the reflection machinery</a>
+<a id="76339" class="Keyword">import</a> <a id="76346" href="Reflection.AST.Definition.html" class="Module">Reflection.AST.Definition</a>
 
-<a id="76279" class="Comment">-- Literals used in the reflection machinery</a>
-<a id="76324" class="Keyword">import</a> <a id="76331" href="Reflection.AST.Literal.html" class="Module">Reflection.AST.Literal</a>
+<a id="76373" class="Comment">-- Instances for reflected syntax</a>
+<a id="76407" class="Keyword">import</a> <a id="76414" href="Reflection.AST.Instances.html" class="Module">Reflection.AST.Instances</a>
 
-<a id="76355" class="Comment">-- Metavariables used in the reflection machinery</a>
-<a id="76405" class="Keyword">import</a> <a id="76412" href="Reflection.AST.Meta.html" class="Module">Reflection.AST.Meta</a>
+<a id="76440" class="Comment">-- Literals used in the reflection machinery</a>
+<a id="76485" class="Keyword">import</a> <a id="76492" href="Reflection.AST.Literal.html" class="Module">Reflection.AST.Literal</a>
 
-<a id="76433" class="Comment">-- Names used in the reflection machinery</a>
-<a id="76475" class="Keyword">import</a> <a id="76482" href="Reflection.AST.Name.html" class="Module">Reflection.AST.Name</a>
+<a id="76516" class="Comment">-- Metavariables used in the reflection machinery</a>
+<a id="76566" class="Keyword">import</a> <a id="76573" href="Reflection.AST.Meta.html" class="Module">Reflection.AST.Meta</a>
 
-<a id="76503" class="Comment">-- Patterns used in the reflection machinery</a>
-<a id="76548" class="Keyword">import</a> <a id="76555" href="Reflection.AST.Pattern.html" class="Module">Reflection.AST.Pattern</a>
+<a id="76594" class="Comment">-- Names used in the reflection machinery</a>
+<a id="76636" class="Keyword">import</a> <a id="76643" href="Reflection.AST.Name.html" class="Module">Reflection.AST.Name</a>
 
-<a id="76579" class="Comment">-- Converting reflection machinery to strings</a>
-<a id="76625" class="Keyword">import</a> <a id="76632" href="Reflection.AST.Show.html" class="Module">Reflection.AST.Show</a>
+<a id="76664" class="Comment">-- Patterns used in the reflection machinery</a>
+<a id="76709" class="Keyword">import</a> <a id="76716" href="Reflection.AST.Pattern.html" class="Module">Reflection.AST.Pattern</a>
 
-<a id="76653" class="Comment">-- Terms used in the reflection machinery</a>
-<a id="76695" class="Keyword">import</a> <a id="76702" href="Reflection.AST.Term.html" class="Module">Reflection.AST.Term</a>
+<a id="76740" class="Comment">-- Converting reflection machinery to strings</a>
+<a id="76786" class="Keyword">import</a> <a id="76793" href="Reflection.AST.Show.html" class="Module">Reflection.AST.Show</a>
 
-<a id="76723" class="Comment">-- de Bruijn-aware generic traversal of reflected terms.</a>
-<a id="76780" class="Keyword">import</a> <a id="76787" href="Reflection.AST.Traversal.html" class="Module">Reflection.AST.Traversal</a>
+<a id="76814" class="Comment">-- Terms used in the reflection machinery</a>
+<a id="76856" class="Keyword">import</a> <a id="76863" href="Reflection.AST.Term.html" class="Module">Reflection.AST.Term</a>
 
-<a id="76813" class="Comment">-- A universe for the types involved in the reflected syntax.</a>
-<a id="76875" class="Keyword">import</a> <a id="76882" href="Reflection.AST.Universe.html" class="Module">Reflection.AST.Universe</a>
+<a id="76884" class="Comment">-- de Bruijn-aware generic traversal of reflected terms.</a>
+<a id="76941" class="Keyword">import</a> <a id="76948" href="Reflection.AST.Traversal.html" class="Module">Reflection.AST.Traversal</a>
 
-<a id="76907" class="Comment">-- Annotated reflected syntax.</a>
-<a id="76938" class="Keyword">import</a> <a id="76945" href="Reflection.AnnotatedAST.html" class="Module">Reflection.AnnotatedAST</a>
+<a id="76974" class="Comment">-- A universe for the types involved in the reflected syntax.</a>
+<a id="77036" class="Keyword">import</a> <a id="77043" href="Reflection.AST.Universe.html" class="Module">Reflection.AST.Universe</a>
 
-<a id="76970" class="Comment">-- Computing free variable annotations on reflected syntax.</a>
-<a id="77030" class="Keyword">import</a> <a id="77037" href="Reflection.AnnotatedAST.Free.html" class="Module">Reflection.AnnotatedAST.Free</a>
+<a id="77068" class="Comment">-- Annotated reflected syntax.</a>
+<a id="77099" class="Keyword">import</a> <a id="77106" href="Reflection.AnnotatedAST.html" class="Module">Reflection.AnnotatedAST</a>
 
-<a id="77067" class="Comment">-- Support for system calls as part of reflection</a>
-<a id="77117" class="Keyword">import</a> <a id="77124" href="Reflection.External.html" class="Module">Reflection.External</a>
+<a id="77131" class="Comment">-- Computing free variable annotations on reflected syntax.</a>
+<a id="77191" class="Keyword">import</a> <a id="77198" href="Reflection.AnnotatedAST.Free.html" class="Module">Reflection.AnnotatedAST.Free</a>
 
-<a id="77145" class="Comment">-- The TC (Type Checking) monad</a>
-<a id="77177" class="Keyword">import</a> <a id="77184" href="Reflection.TCM.html" class="Module">Reflection.TCM</a>
+<a id="77228" class="Comment">-- Support for system calls as part of reflection</a>
+<a id="77278" class="Keyword">import</a> <a id="77285" href="Reflection.External.html" class="Module">Reflection.External</a>
 
-<a id="77200" class="Comment">-- Typeclass instances for TC</a>
-<a id="77230" class="Keyword">import</a> <a id="77237" href="Reflection.TCM.Effectful.html" class="Module">Reflection.TCM.Effectful</a>
+<a id="77306" class="Comment">-- The TC (Type Checking) monad</a>
+<a id="77338" class="Keyword">import</a> <a id="77345" href="Reflection.TCM.html" class="Module">Reflection.TCM</a>
 
-<a id="77263" class="Comment">-- Printf-style versions of typeError and debugPrint</a>
-<a id="77316" class="Keyword">import</a> <a id="77323" href="Reflection.TCM.Format.html" class="Module">Reflection.TCM.Format</a>
+<a id="77361" class="Comment">-- Typeclass instances for TC</a>
+<a id="77391" class="Keyword">import</a> <a id="77398" href="Reflection.TCM.Effectful.html" class="Module">Reflection.TCM.Effectful</a>
 
-<a id="77346" class="Comment">-- Typeclass instances for TC</a>
-<a id="77376" class="Keyword">import</a> <a id="77383" href="Reflection.TCM.Instances.html" class="Module">Reflection.TCM.Instances</a>
+<a id="77424" class="Comment">-- Printf-style versions of typeError and debugPrint</a>
+<a id="77477" class="Keyword">import</a> <a id="77484" href="Reflection.TCM.Format.html" class="Module">Reflection.TCM.Format</a>
 
-<a id="77409" class="Comment">-- Monad syntax for the TC monad</a>
-<a id="77442" class="Keyword">import</a> <a id="77449" href="Reflection.TCM.Syntax.html" class="Module">Reflection.TCM.Syntax</a>
+<a id="77507" class="Comment">-- Typeclass instances for TC</a>
+<a id="77537" class="Keyword">import</a> <a id="77544" href="Reflection.TCM.Instances.html" class="Module">Reflection.TCM.Instances</a>
 
-<a id="77472" class="Comment">-- Reflection utilities</a>
-<a id="77496" class="Keyword">import</a> <a id="77503" href="Reflection.TCM.Utilities.html" class="Module">Reflection.TCM.Utilities</a>
+<a id="77570" class="Comment">-- Monad syntax for the TC monad</a>
+<a id="77603" class="Keyword">import</a> <a id="77610" href="Reflection.TCM.Syntax.html" class="Module">Reflection.TCM.Syntax</a>
 
-<a id="77529" class="Comment">-- Properties of homogeneous binary relations</a>
-<a id="77575" class="Keyword">import</a> <a id="77582" href="Relation.Binary.html" class="Module">Relation.Binary</a>
+<a id="77633" class="Comment">-- Reflection utilities</a>
+<a id="77657" class="Keyword">import</a> <a id="77664" href="Reflection.TCM.Utilities.html" class="Module">Reflection.TCM.Utilities</a>
 
-<a id="77599" class="Comment">-- Bundles for homogeneous binary relations</a>
-<a id="77643" class="Keyword">import</a> <a id="77650" href="Relation.Binary.Bundles.html" class="Module">Relation.Binary.Bundles</a>
+<a id="77690" class="Comment">-- Properties of homogeneous binary relations</a>
+<a id="77736" class="Keyword">import</a> <a id="77743" href="Relation.Binary.html" class="Module">Relation.Binary</a>
 
-<a id="77675" class="Comment">-- Raw bundles for homogeneous binary relations</a>
-<a id="77723" class="Keyword">import</a> <a id="77730" href="Relation.Binary.Bundles.Raw.html" class="Module">Relation.Binary.Bundles.Raw</a>
+<a id="77760" class="Comment">-- Bundles for homogeneous binary relations</a>
+<a id="77804" class="Keyword">import</a> <a id="77811" href="Relation.Binary.Bundles.html" class="Module">Relation.Binary.Bundles</a>
 
-<a id="77759" class="Comment">-- Some properties imply others</a>
-<a id="77791" class="Keyword">import</a> <a id="77798" href="Relation.Binary.Consequences.html" class="Module">Relation.Binary.Consequences</a>
+<a id="77836" class="Comment">-- Raw bundles for homogeneous binary relations</a>
+<a id="77884" class="Keyword">import</a> <a id="77891" href="Relation.Binary.Bundles.Raw.html" class="Module">Relation.Binary.Bundles.Raw</a>
 
-<a id="77828" class="Comment">-- A pointwise lifting of a relation to incorporate new extrema.</a>
-<a id="77893" class="Keyword">import</a> <a id="77900" href="Relation.Binary.Construct.Add.Extrema.Equality.html" class="Module">Relation.Binary.Construct.Add.Extrema.Equality</a>
+<a id="77920" class="Comment">-- Some properties imply others</a>
+<a id="77952" class="Keyword">import</a> <a id="77959" href="Relation.Binary.Consequences.html" class="Module">Relation.Binary.Consequences</a>
 
-<a id="77948" class="Comment">-- The lifting of a non-strict order to incorporate new extrema</a>
-<a id="78012" class="Keyword">import</a> <a id="78019" href="Relation.Binary.Construct.Add.Extrema.NonStrict.html" class="Module">Relation.Binary.Construct.Add.Extrema.NonStrict</a>
+<a id="77989" class="Comment">-- A pointwise lifting of a relation to incorporate new extrema.</a>
+<a id="78054" class="Keyword">import</a> <a id="78061" href="Relation.Binary.Construct.Add.Extrema.Equality.html" class="Module">Relation.Binary.Construct.Add.Extrema.Equality</a>
 
-<a id="78068" class="Comment">-- The lifting of a strict order to incorporate new extrema</a>
-<a id="78128" class="Keyword">import</a> <a id="78135" href="Relation.Binary.Construct.Add.Extrema.Strict.html" class="Module">Relation.Binary.Construct.Add.Extrema.Strict</a>
+<a id="78109" class="Comment">-- The lifting of a non-strict order to incorporate new extrema</a>
+<a id="78173" class="Keyword">import</a> <a id="78180" href="Relation.Binary.Construct.Add.Extrema.NonStrict.html" class="Module">Relation.Binary.Construct.Add.Extrema.NonStrict</a>
 
-<a id="78181" class="Comment">-- A pointwise lifting of a relation to incorporate a new infimum.</a>
-<a id="78248" class="Keyword">import</a> <a id="78255" href="Relation.Binary.Construct.Add.Infimum.Equality.html" class="Module">Relation.Binary.Construct.Add.Infimum.Equality</a>
+<a id="78229" class="Comment">-- The lifting of a strict order to incorporate new extrema</a>
+<a id="78289" class="Keyword">import</a> <a id="78296" href="Relation.Binary.Construct.Add.Extrema.Strict.html" class="Module">Relation.Binary.Construct.Add.Extrema.Strict</a>
 
-<a id="78303" class="Comment">-- The lifting of a non-strict order to incorporate a new infimum</a>
-<a id="78369" class="Keyword">import</a> <a id="78376" href="Relation.Binary.Construct.Add.Infimum.NonStrict.html" class="Module">Relation.Binary.Construct.Add.Infimum.NonStrict</a>
+<a id="78342" class="Comment">-- A pointwise lifting of a relation to incorporate a new infimum.</a>
+<a id="78409" class="Keyword">import</a> <a id="78416" href="Relation.Binary.Construct.Add.Infimum.Equality.html" class="Module">Relation.Binary.Construct.Add.Infimum.Equality</a>
 
-<a id="78425" class="Comment">-- The lifting of a strict order to incorporate a new infimum</a>
-<a id="78487" class="Keyword">import</a> <a id="78494" href="Relation.Binary.Construct.Add.Infimum.Strict.html" class="Module">Relation.Binary.Construct.Add.Infimum.Strict</a>
+<a id="78464" class="Comment">-- The lifting of a non-strict order to incorporate a new infimum</a>
+<a id="78530" class="Keyword">import</a> <a id="78537" href="Relation.Binary.Construct.Add.Infimum.NonStrict.html" class="Module">Relation.Binary.Construct.Add.Infimum.NonStrict</a>
 
-<a id="78540" class="Comment">-- A pointwise lifting of a relation to incorporate an additional point.</a>
-<a id="78613" class="Keyword">import</a> <a id="78620" href="Relation.Binary.Construct.Add.Point.Equality.html" class="Module">Relation.Binary.Construct.Add.Point.Equality</a>
+<a id="78586" class="Comment">-- The lifting of a strict order to incorporate a new infimum</a>
+<a id="78648" class="Keyword">import</a> <a id="78655" href="Relation.Binary.Construct.Add.Infimum.Strict.html" class="Module">Relation.Binary.Construct.Add.Infimum.Strict</a>
 
-<a id="78666" class="Comment">-- A pointwise lifting of a relation to incorporate a new supremum.</a>
-<a id="78734" class="Keyword">import</a> <a id="78741" href="Relation.Binary.Construct.Add.Supremum.Equality.html" class="Module">Relation.Binary.Construct.Add.Supremum.Equality</a>
+<a id="78701" class="Comment">-- A pointwise lifting of a relation to incorporate an additional point.</a>
+<a id="78774" class="Keyword">import</a> <a id="78781" href="Relation.Binary.Construct.Add.Point.Equality.html" class="Module">Relation.Binary.Construct.Add.Point.Equality</a>
 
-<a id="78790" class="Comment">-- The lifting of a non-strict order to incorporate a new supremum</a>
-<a id="78857" class="Keyword">import</a> <a id="78864" href="Relation.Binary.Construct.Add.Supremum.NonStrict.html" class="Module">Relation.Binary.Construct.Add.Supremum.NonStrict</a>
+<a id="78827" class="Comment">-- A pointwise lifting of a relation to incorporate a new supremum.</a>
+<a id="78895" class="Keyword">import</a> <a id="78902" href="Relation.Binary.Construct.Add.Supremum.Equality.html" class="Module">Relation.Binary.Construct.Add.Supremum.Equality</a>
 
-<a id="78914" class="Comment">-- The lifting of a strict order to incorporate a new supremum</a>
-<a id="78977" class="Keyword">import</a> <a id="78984" href="Relation.Binary.Construct.Add.Supremum.Strict.html" class="Module">Relation.Binary.Construct.Add.Supremum.Strict</a>
+<a id="78951" class="Comment">-- The lifting of a non-strict order to incorporate a new supremum</a>
+<a id="79018" class="Keyword">import</a> <a id="79025" href="Relation.Binary.Construct.Add.Supremum.NonStrict.html" class="Module">Relation.Binary.Construct.Add.Supremum.NonStrict</a>
 
-<a id="79031" class="Comment">-- The universal binary relation</a>
-<a id="79064" class="Keyword">import</a> <a id="79071" href="Relation.Binary.Construct.Always.html" class="Module">Relation.Binary.Construct.Always</a>
+<a id="79075" class="Comment">-- The lifting of a strict order to incorporate a new supremum</a>
+<a id="79138" class="Keyword">import</a> <a id="79145" href="Relation.Binary.Construct.Add.Supremum.Strict.html" class="Module">Relation.Binary.Construct.Add.Supremum.Strict</a>
 
-<a id="79105" class="Comment">-- The reflexive, symmetric and transitive closure of a binary</a>
-<a id="79168" class="Comment">-- relation (aka the equivalence closure).</a>
-<a id="79211" class="Keyword">import</a> <a id="79218" href="Relation.Binary.Construct.Closure.Equivalence.html" class="Module">Relation.Binary.Construct.Closure.Equivalence</a>
+<a id="79192" class="Comment">-- The universal binary relation</a>
+<a id="79225" class="Keyword">import</a> <a id="79232" href="Relation.Binary.Construct.Always.html" class="Module">Relation.Binary.Construct.Always</a>
 
-<a id="79265" class="Comment">-- Some properties of equivalence closures.</a>
-<a id="79309" class="Keyword">import</a> <a id="79316" href="Relation.Binary.Construct.Closure.Equivalence.Properties.html" class="Module">Relation.Binary.Construct.Closure.Equivalence.Properties</a>
+<a id="79266" class="Comment">-- The reflexive, symmetric and transitive closure of a binary</a>
+<a id="79329" class="Comment">-- relation (aka the equivalence closure).</a>
+<a id="79372" class="Keyword">import</a> <a id="79379" href="Relation.Binary.Construct.Closure.Equivalence.html" class="Module">Relation.Binary.Construct.Closure.Equivalence</a>
 
-<a id="79374" class="Comment">-- Reflexive closures</a>
-<a id="79396" class="Keyword">import</a> <a id="79403" href="Relation.Binary.Construct.Closure.Reflexive.html" class="Module">Relation.Binary.Construct.Closure.Reflexive</a>
+<a id="79426" class="Comment">-- Some properties of equivalence closures.</a>
+<a id="79470" class="Keyword">import</a> <a id="79477" href="Relation.Binary.Construct.Closure.Equivalence.Properties.html" class="Module">Relation.Binary.Construct.Closure.Equivalence.Properties</a>
 
-<a id="79448" class="Comment">-- Some properties of reflexive closures</a>
-<a id="79489" class="Keyword">import</a> <a id="79496" href="Relation.Binary.Construct.Closure.Reflexive.Properties.html" class="Module">Relation.Binary.Construct.Closure.Reflexive.Properties</a>
+<a id="79535" class="Comment">-- Reflexive closures</a>
+<a id="79557" class="Keyword">import</a> <a id="79564" href="Relation.Binary.Construct.Closure.Reflexive.html" class="Module">Relation.Binary.Construct.Closure.Reflexive</a>
 
-<a id="79552" class="Comment">-- Some properties of reflexive closures which rely on the K rule</a>
-<a id="79618" class="Keyword">import</a> <a id="79625" href="Relation.Binary.Construct.Closure.Reflexive.Properties.WithK.html" class="Module">Relation.Binary.Construct.Closure.Reflexive.Properties.WithK</a>
+<a id="79609" class="Comment">-- Some properties of reflexive closures</a>
+<a id="79650" class="Keyword">import</a> <a id="79657" href="Relation.Binary.Construct.Closure.Reflexive.Properties.html" class="Module">Relation.Binary.Construct.Closure.Reflexive.Properties</a>
 
-<a id="79687" class="Comment">-- The reflexive transitive closures of McBride, Norell and Jansson</a>
-<a id="79755" class="Keyword">import</a> <a id="79762" href="Relation.Binary.Construct.Closure.ReflexiveTransitive.html" class="Module">Relation.Binary.Construct.Closure.ReflexiveTransitive</a>
+<a id="79713" class="Comment">-- Some properties of reflexive closures which rely on the K rule</a>
+<a id="79779" class="Keyword">import</a> <a id="79786" href="Relation.Binary.Construct.Closure.Reflexive.Properties.WithK.html" class="Module">Relation.Binary.Construct.Closure.Reflexive.Properties.WithK</a>
 
-<a id="79817" class="Comment">-- Some properties of reflexive transitive closures.</a>
-<a id="79870" class="Keyword">import</a> <a id="79877" href="Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties.html" class="Module">Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties</a>
+<a id="79848" class="Comment">-- The reflexive transitive closures of McBride, Norell and Jansson</a>
+<a id="79916" class="Keyword">import</a> <a id="79923" href="Relation.Binary.Construct.Closure.ReflexiveTransitive.html" class="Module">Relation.Binary.Construct.Closure.ReflexiveTransitive</a>
 
-<a id="79943" class="Comment">-- Properties, related to reflexive transitive closures, that rely on</a>
-<a id="80013" class="Comment">-- the K rule</a>
-<a id="80027" class="Keyword">import</a> <a id="80034" href="Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties.WithK.html" class="Module">Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties.WithK</a>
+<a id="79978" class="Comment">-- Some properties of reflexive transitive closures.</a>
+<a id="80031" class="Keyword">import</a> <a id="80038" href="Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties.html" class="Module">Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties</a>
 
-<a id="80106" class="Comment">-- Symmetric closures of binary relations</a>
-<a id="80148" class="Keyword">import</a> <a id="80155" href="Relation.Binary.Construct.Closure.Symmetric.html" class="Module">Relation.Binary.Construct.Closure.Symmetric</a>
+<a id="80104" class="Comment">-- Properties, related to reflexive transitive closures, that rely on</a>
+<a id="80174" class="Comment">-- the K rule</a>
+<a id="80188" class="Keyword">import</a> <a id="80195" href="Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties.WithK.html" class="Module">Relation.Binary.Construct.Closure.ReflexiveTransitive.Properties.WithK</a>
 
-<a id="80200" class="Comment">-- Symmetric transitive closures of binary relations</a>
-<a id="80253" class="Keyword">import</a> <a id="80260" href="Relation.Binary.Construct.Closure.SymmetricTransitive.html" class="Module">Relation.Binary.Construct.Closure.SymmetricTransitive</a>
+<a id="80267" class="Comment">-- Symmetric closures of binary relations</a>
+<a id="80309" class="Keyword">import</a> <a id="80316" href="Relation.Binary.Construct.Closure.Symmetric.html" class="Module">Relation.Binary.Construct.Closure.Symmetric</a>
 
-<a id="80315" class="Comment">-- Transitive closures</a>
-<a id="80338" class="Keyword">import</a> <a id="80345" href="Relation.Binary.Construct.Closure.Transitive.html" class="Module">Relation.Binary.Construct.Closure.Transitive</a>
+<a id="80361" class="Comment">-- Symmetric transitive closures of binary relations</a>
+<a id="80414" class="Keyword">import</a> <a id="80421" href="Relation.Binary.Construct.Closure.SymmetricTransitive.html" class="Module">Relation.Binary.Construct.Closure.SymmetricTransitive</a>
 
-<a id="80391" class="Comment">-- Some code related to transitive closures that relies on the K rule</a>
-<a id="80461" class="Keyword">import</a> <a id="80468" href="Relation.Binary.Construct.Closure.Transitive.WithK.html" class="Module">Relation.Binary.Construct.Closure.Transitive.WithK</a>
+<a id="80476" class="Comment">-- Transitive closures</a>
+<a id="80499" class="Keyword">import</a> <a id="80506" href="Relation.Binary.Construct.Closure.Transitive.html" class="Module">Relation.Binary.Construct.Closure.Transitive</a>
 
-<a id="80520" class="Comment">-- Composition of two binary relations</a>
-<a id="80559" class="Keyword">import</a> <a id="80566" href="Relation.Binary.Construct.Composition.html" class="Module">Relation.Binary.Construct.Composition</a>
+<a id="80552" class="Comment">-- Some code related to transitive closures that relies on the K rule</a>
+<a id="80622" class="Keyword">import</a> <a id="80629" href="Relation.Binary.Construct.Closure.Transitive.WithK.html" class="Module">Relation.Binary.Construct.Closure.Transitive.WithK</a>
 
-<a id="80605" class="Comment">-- The binary relation defined by a constant</a>
-<a id="80650" class="Keyword">import</a> <a id="80657" href="Relation.Binary.Construct.Constant.html" class="Module">Relation.Binary.Construct.Constant</a>
+<a id="80681" class="Comment">-- Composition of two binary relations</a>
+<a id="80720" class="Keyword">import</a> <a id="80727" href="Relation.Binary.Construct.Composition.html" class="Module">Relation.Binary.Construct.Composition</a>
 
-<a id="80693" class="Comment">-- Many properties which hold for `∼` also hold for `flip ∼`. Unlike</a>
-<a id="80762" class="Comment">-- the module `Relation.Binary.Construct.Flip.Ord` this module does not</a>
-<a id="80834" class="Comment">-- flip the underlying equality.</a>
-<a id="80867" class="Keyword">import</a> <a id="80874" href="Relation.Binary.Construct.Flip.EqAndOrd.html" class="Module">Relation.Binary.Construct.Flip.EqAndOrd</a>
+<a id="80766" class="Comment">-- The binary relation defined by a constant</a>
+<a id="80811" class="Keyword">import</a> <a id="80818" href="Relation.Binary.Construct.Constant.html" class="Module">Relation.Binary.Construct.Constant</a>
 
-<a id="80915" class="Comment">-- Many properties which hold for `∼` also hold for `flip ∼`. Unlike</a>
-<a id="80984" class="Comment">-- the module `Relation.Binary.Construct.Flip.EqAndOrd` this module</a>
-<a id="81052" class="Comment">-- flips both the relation and the underlying equality.</a>
-<a id="81108" class="Keyword">import</a> <a id="81115" href="Relation.Binary.Construct.Flip.Ord.html" class="Module">Relation.Binary.Construct.Flip.Ord</a>
+<a id="80854" class="Comment">-- Many properties which hold for `∼` also hold for `flip ∼`. Unlike</a>
+<a id="80923" class="Comment">-- the module `Relation.Binary.Construct.Flip.Ord` this module does not</a>
+<a id="80995" class="Comment">-- flip the underlying equality.</a>
+<a id="81028" class="Keyword">import</a> <a id="81035" href="Relation.Binary.Construct.Flip.EqAndOrd.html" class="Module">Relation.Binary.Construct.Flip.EqAndOrd</a>
 
-<a id="81151" class="Comment">-- Every respectful unary relation induces a preorder. No claim is</a>
-<a id="81218" class="Comment">-- made that this preorder is unique.</a>
-<a id="81256" class="Keyword">import</a> <a id="81263" href="Relation.Binary.Construct.FromPred.html" class="Module">Relation.Binary.Construct.FromPred</a>
+<a id="81076" class="Comment">-- Many properties which hold for `∼` also hold for `flip ∼`. Unlike</a>
+<a id="81145" class="Comment">-- the module `Relation.Binary.Construct.Flip.EqAndOrd` this module</a>
+<a id="81213" class="Comment">-- flips both the relation and the underlying equality.</a>
+<a id="81269" class="Keyword">import</a> <a id="81276" href="Relation.Binary.Construct.Flip.Ord.html" class="Module">Relation.Binary.Construct.Flip.Ord</a>
 
-<a id="81299" class="Comment">-- Every respectful binary relation induces a preorder. No claim is</a>
-<a id="81367" class="Comment">-- made that this preorder is unique.</a>
-<a id="81405" class="Keyword">import</a> <a id="81412" href="Relation.Binary.Construct.FromRel.html" class="Module">Relation.Binary.Construct.FromRel</a>
+<a id="81312" class="Comment">-- Every respectful unary relation induces a preorder. No claim is</a>
+<a id="81379" class="Comment">-- made that this preorder is unique.</a>
+<a id="81417" class="Keyword">import</a> <a id="81424" href="Relation.Binary.Construct.FromPred.html" class="Module">Relation.Binary.Construct.FromPred</a>
 
-<a id="81447" class="Comment">-- Symmetric interior of a binary relation</a>
-<a id="81490" class="Keyword">import</a> <a id="81497" href="Relation.Binary.Construct.Interior.Symmetric.html" class="Module">Relation.Binary.Construct.Interior.Symmetric</a>
+<a id="81460" class="Comment">-- Every respectful binary relation induces a preorder. No claim is</a>
+<a id="81528" class="Comment">-- made that this preorder is unique.</a>
+<a id="81566" class="Keyword">import</a> <a id="81573" href="Relation.Binary.Construct.FromRel.html" class="Module">Relation.Binary.Construct.FromRel</a>
 
-<a id="81543" class="Comment">-- Intersection of two binary relations</a>
-<a id="81583" class="Keyword">import</a> <a id="81590" href="Relation.Binary.Construct.Intersection.html" class="Module">Relation.Binary.Construct.Intersection</a>
+<a id="81608" class="Comment">-- Symmetric interior of a binary relation</a>
+<a id="81651" class="Keyword">import</a> <a id="81658" href="Relation.Binary.Construct.Interior.Symmetric.html" class="Module">Relation.Binary.Construct.Interior.Symmetric</a>
 
-<a id="81630" class="Comment">-- Conversion of binary operators to binary relations via the left</a>
-<a id="81697" class="Comment">-- natural order.</a>
-<a id="81715" class="Keyword">import</a> <a id="81722" href="Relation.Binary.Construct.NaturalOrder.Left.html" class="Module">Relation.Binary.Construct.NaturalOrder.Left</a>
+<a id="81704" class="Comment">-- Intersection of two binary relations</a>
+<a id="81744" class="Keyword">import</a> <a id="81751" href="Relation.Binary.Construct.Intersection.html" class="Module">Relation.Binary.Construct.Intersection</a>
 
-<a id="81767" class="Comment">-- Conversion of binary operators to binary relations via the right</a>
-<a id="81835" class="Comment">-- natural order.</a>
-<a id="81853" class="Keyword">import</a> <a id="81860" href="Relation.Binary.Construct.NaturalOrder.Right.html" class="Module">Relation.Binary.Construct.NaturalOrder.Right</a>
+<a id="81791" class="Comment">-- Conversion of binary operators to binary relations via the left</a>
+<a id="81858" class="Comment">-- natural order.</a>
+<a id="81876" class="Keyword">import</a> <a id="81883" href="Relation.Binary.Construct.NaturalOrder.Left.html" class="Module">Relation.Binary.Construct.NaturalOrder.Left</a>
 
-<a id="81906" class="Comment">-- The empty binary relation</a>
-<a id="81935" class="Keyword">import</a> <a id="81942" href="Relation.Binary.Construct.Never.html" class="Module">Relation.Binary.Construct.Never</a>
+<a id="81928" class="Comment">-- Conversion of binary operators to binary relations via the right</a>
+<a id="81996" class="Comment">-- natural order.</a>
+<a id="82014" class="Keyword">import</a> <a id="82021" href="Relation.Binary.Construct.NaturalOrder.Right.html" class="Module">Relation.Binary.Construct.NaturalOrder.Right</a>
 
-<a id="81975" class="Comment">-- Conversion of _≤_ to _&lt;_</a>
-<a id="82003" class="Keyword">import</a> <a id="82010" href="Relation.Binary.Construct.NonStrictToStrict.html" class="Module">Relation.Binary.Construct.NonStrictToStrict</a>
+<a id="82067" class="Comment">-- The empty binary relation</a>
+<a id="82096" class="Keyword">import</a> <a id="82103" href="Relation.Binary.Construct.Never.html" class="Module">Relation.Binary.Construct.Never</a>
 
-<a id="82055" class="Comment">-- Many properties which hold for `_∼_` also hold for `_∼_ on f`</a>
-<a id="82120" class="Keyword">import</a> <a id="82127" href="Relation.Binary.Construct.On.html" class="Module">Relation.Binary.Construct.On</a>
+<a id="82136" class="Comment">-- Conversion of _≤_ to _&lt;_</a>
+<a id="82164" class="Keyword">import</a> <a id="82171" href="Relation.Binary.Construct.NonStrictToStrict.html" class="Module">Relation.Binary.Construct.NonStrictToStrict</a>
 
-<a id="82157" class="Comment">-- Conversion of &lt; to ≤, along with a number of properties</a>
-<a id="82216" class="Keyword">import</a> <a id="82223" href="Relation.Binary.Construct.StrictToNonStrict.html" class="Module">Relation.Binary.Construct.StrictToNonStrict</a>
+<a id="82216" class="Comment">-- Many properties which hold for `_∼_` also hold for `_∼_ on f`</a>
+<a id="82281" class="Keyword">import</a> <a id="82288" href="Relation.Binary.Construct.On.html" class="Module">Relation.Binary.Construct.On</a>
 
-<a id="82268" class="Comment">-- Substituting equalities for binary relations</a>
-<a id="82316" class="Keyword">import</a> <a id="82323" href="Relation.Binary.Construct.Subst.Equality.html" class="Module">Relation.Binary.Construct.Subst.Equality</a>
+<a id="82318" class="Comment">-- Conversion of &lt; to ≤, along with a number of properties</a>
+<a id="82377" class="Keyword">import</a> <a id="82384" href="Relation.Binary.Construct.StrictToNonStrict.html" class="Module">Relation.Binary.Construct.StrictToNonStrict</a>
 
-<a id="82365" class="Comment">-- Union of two binary relations</a>
-<a id="82398" class="Keyword">import</a> <a id="82405" href="Relation.Binary.Construct.Union.html" class="Module">Relation.Binary.Construct.Union</a>
+<a id="82429" class="Comment">-- Substituting equalities for binary relations</a>
+<a id="82477" class="Keyword">import</a> <a id="82484" href="Relation.Binary.Construct.Subst.Equality.html" class="Module">Relation.Binary.Construct.Subst.Equality</a>
 
-<a id="82438" class="Comment">-- Properties of binary relations</a>
-<a id="82472" class="Keyword">import</a> <a id="82479" href="Relation.Binary.Definitions.html" class="Module">Relation.Binary.Definitions</a>
+<a id="82526" class="Comment">-- Union of two binary relations</a>
+<a id="82559" class="Keyword">import</a> <a id="82566" href="Relation.Binary.Construct.Union.html" class="Module">Relation.Binary.Construct.Union</a>
 
-<a id="82508" class="Comment">-- Heterogeneous equality</a>
-<a id="82534" class="Keyword">import</a> <a id="82541" href="Relation.Binary.HeterogeneousEquality.html" class="Module">Relation.Binary.HeterogeneousEquality</a>
+<a id="82599" class="Comment">-- Properties of binary relations</a>
+<a id="82633" class="Keyword">import</a> <a id="82640" href="Relation.Binary.Definitions.html" class="Module">Relation.Binary.Definitions</a>
 
-<a id="82580" class="Comment">-- Quotients for Heterogeneous equality</a>
-<a id="82620" class="Keyword">import</a> <a id="82627" href="Relation.Binary.HeterogeneousEquality.Quotients.html" class="Module">Relation.Binary.HeterogeneousEquality.Quotients</a>
+<a id="82669" class="Comment">-- Heterogeneous equality</a>
+<a id="82695" class="Keyword">import</a> <a id="82702" href="Relation.Binary.HeterogeneousEquality.html" class="Module">Relation.Binary.HeterogeneousEquality</a>
 
-<a id="82676" class="Comment">-- Example of a Quotient: ℤ as (ℕ × ℕ / ∼)</a>
-<a id="82719" class="Keyword">import</a> <a id="82726" href="Relation.Binary.HeterogeneousEquality.Quotients.Examples.html" class="Module">Relation.Binary.HeterogeneousEquality.Quotients.Examples</a>
+<a id="82741" class="Comment">-- Quotients for Heterogeneous equality</a>
+<a id="82781" class="Keyword">import</a> <a id="82788" href="Relation.Binary.HeterogeneousEquality.Quotients.html" class="Module">Relation.Binary.HeterogeneousEquality.Quotients</a>
 
-<a id="82784" class="Comment">-- Heterogeneously-indexed binary relations</a>
-<a id="82828" class="Keyword">import</a> <a id="82835" href="Relation.Binary.Indexed.Heterogeneous.html" class="Module">Relation.Binary.Indexed.Heterogeneous</a>
+<a id="82837" class="Comment">-- Example of a Quotient: ℤ as (ℕ × ℕ / ∼)</a>
+<a id="82880" class="Keyword">import</a> <a id="82887" href="Relation.Binary.HeterogeneousEquality.Quotients.Examples.html" class="Module">Relation.Binary.HeterogeneousEquality.Quotients.Examples</a>
 
-<a id="82874" class="Comment">-- Indexed binary relations</a>
-<a id="82902" class="Keyword">import</a> <a id="82909" href="Relation.Binary.Indexed.Heterogeneous.Bundles.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Bundles</a>
+<a id="82945" class="Comment">-- Heterogeneously-indexed binary relations</a>
+<a id="82989" class="Keyword">import</a> <a id="82996" href="Relation.Binary.Indexed.Heterogeneous.html" class="Module">Relation.Binary.Indexed.Heterogeneous</a>
 
-<a id="82956" class="Comment">-- Instantiates indexed binary structures at an index to the equivalent</a>
-<a id="83028" class="Comment">-- non-indexed structures.</a>
-<a id="83055" class="Keyword">import</a> <a id="83062" href="Relation.Binary.Indexed.Heterogeneous.Construct.At.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Construct.At</a>
+<a id="83035" class="Comment">-- Indexed binary relations</a>
+<a id="83063" class="Keyword">import</a> <a id="83070" href="Relation.Binary.Indexed.Heterogeneous.Bundles.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Bundles</a>
 
-<a id="83114" class="Comment">-- Creates trivially indexed records from their non-indexed counterpart.</a>
-<a id="83187" class="Keyword">import</a> <a id="83194" href="Relation.Binary.Indexed.Heterogeneous.Construct.Trivial.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Construct.Trivial</a>
+<a id="83117" class="Comment">-- Instantiates indexed binary structures at an index to the equivalent</a>
+<a id="83189" class="Comment">-- non-indexed structures.</a>
+<a id="83216" class="Keyword">import</a> <a id="83223" href="Relation.Binary.Indexed.Heterogeneous.Construct.At.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Construct.At</a>
 
-<a id="83251" class="Comment">-- Indexed binary relations</a>
-<a id="83279" class="Keyword">import</a> <a id="83286" href="Relation.Binary.Indexed.Heterogeneous.Definitions.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Definitions</a>
+<a id="83275" class="Comment">-- Creates trivially indexed records from their non-indexed counterpart.</a>
+<a id="83348" class="Keyword">import</a> <a id="83355" href="Relation.Binary.Indexed.Heterogeneous.Construct.Trivial.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Construct.Trivial</a>
 
-<a id="83337" class="Comment">-- Indexed binary relations</a>
-<a id="83365" class="Keyword">import</a> <a id="83372" href="Relation.Binary.Indexed.Heterogeneous.Structures.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Structures</a>
+<a id="83412" class="Comment">-- Indexed binary relations</a>
+<a id="83440" class="Keyword">import</a> <a id="83447" href="Relation.Binary.Indexed.Heterogeneous.Definitions.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Definitions</a>
 
-<a id="83422" class="Comment">-- Homogeneously-indexed binary relations</a>
-<a id="83464" class="Keyword">import</a> <a id="83471" href="Relation.Binary.Indexed.Homogeneous.html" class="Module">Relation.Binary.Indexed.Homogeneous</a>
+<a id="83498" class="Comment">-- Indexed binary relations</a>
+<a id="83526" class="Keyword">import</a> <a id="83533" href="Relation.Binary.Indexed.Heterogeneous.Structures.html" class="Module">Relation.Binary.Indexed.Heterogeneous.Structures</a>
 
-<a id="83508" class="Comment">-- Homogeneously-indexed binary relations</a>
-<a id="83550" class="Keyword">import</a> <a id="83557" href="Relation.Binary.Indexed.Homogeneous.Bundles.html" class="Module">Relation.Binary.Indexed.Homogeneous.Bundles</a>
+<a id="83583" class="Comment">-- Homogeneously-indexed binary relations</a>
+<a id="83625" class="Keyword">import</a> <a id="83632" href="Relation.Binary.Indexed.Homogeneous.html" class="Module">Relation.Binary.Indexed.Homogeneous</a>
 
-<a id="83602" class="Comment">-- Instantiating homogeneously indexed bundles at a particular index</a>
-<a id="83671" class="Keyword">import</a> <a id="83678" href="Relation.Binary.Indexed.Homogeneous.Construct.At.html" class="Module">Relation.Binary.Indexed.Homogeneous.Construct.At</a>
+<a id="83669" class="Comment">-- Homogeneously-indexed binary relations</a>
+<a id="83711" class="Keyword">import</a> <a id="83718" href="Relation.Binary.Indexed.Homogeneous.Bundles.html" class="Module">Relation.Binary.Indexed.Homogeneous.Bundles</a>
 
-<a id="83728" class="Comment">-- Homogeneously-indexed binary relations</a>
-<a id="83770" class="Keyword">import</a> <a id="83777" href="Relation.Binary.Indexed.Homogeneous.Definitions.html" class="Module">Relation.Binary.Indexed.Homogeneous.Definitions</a>
+<a id="83763" class="Comment">-- Instantiating homogeneously indexed bundles at a particular index</a>
+<a id="83832" class="Keyword">import</a> <a id="83839" href="Relation.Binary.Indexed.Homogeneous.Construct.At.html" class="Module">Relation.Binary.Indexed.Homogeneous.Construct.At</a>
 
-<a id="83826" class="Comment">-- Homogeneously-indexed binary relations</a>
-<a id="83868" class="Keyword">import</a> <a id="83875" href="Relation.Binary.Indexed.Homogeneous.Structures.html" class="Module">Relation.Binary.Indexed.Homogeneous.Structures</a>
+<a id="83889" class="Comment">-- Homogeneously-indexed binary relations</a>
+<a id="83931" class="Keyword">import</a> <a id="83938" href="Relation.Binary.Indexed.Homogeneous.Definitions.html" class="Module">Relation.Binary.Indexed.Homogeneous.Definitions</a>
 
-<a id="83923" class="Comment">-- Order-theoretic lattices</a>
-<a id="83951" class="Keyword">import</a> <a id="83958" href="Relation.Binary.Lattice.html" class="Module">Relation.Binary.Lattice</a>
+<a id="83987" class="Comment">-- Homogeneously-indexed binary relations</a>
+<a id="84029" class="Keyword">import</a> <a id="84036" href="Relation.Binary.Indexed.Homogeneous.Structures.html" class="Module">Relation.Binary.Indexed.Homogeneous.Structures</a>
 
-<a id="83983" class="Comment">-- Bundles for order-theoretic lattices</a>
-<a id="84023" class="Keyword">import</a> <a id="84030" href="Relation.Binary.Lattice.Bundles.html" class="Module">Relation.Binary.Lattice.Bundles</a>
+<a id="84084" class="Comment">-- Order-theoretic lattices</a>
+<a id="84112" class="Keyword">import</a> <a id="84119" href="Relation.Binary.Lattice.html" class="Module">Relation.Binary.Lattice</a>
 
-<a id="84063" class="Comment">-- Definitions for order-theoretic lattices</a>
-<a id="84107" class="Keyword">import</a> <a id="84114" href="Relation.Binary.Lattice.Definitions.html" class="Module">Relation.Binary.Lattice.Definitions</a>
+<a id="84144" class="Comment">-- Bundles for order-theoretic lattices</a>
+<a id="84184" class="Keyword">import</a> <a id="84191" href="Relation.Binary.Lattice.Bundles.html" class="Module">Relation.Binary.Lattice.Bundles</a>
 
-<a id="84151" class="Comment">-- Properties satisfied by bounded join semilattices</a>
-<a id="84204" class="Keyword">import</a> <a id="84211" href="Relation.Binary.Lattice.Properties.BoundedJoinSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.BoundedJoinSemilattice</a>
+<a id="84224" class="Comment">-- Definitions for order-theoretic lattices</a>
+<a id="84268" class="Keyword">import</a> <a id="84275" href="Relation.Binary.Lattice.Definitions.html" class="Module">Relation.Binary.Lattice.Definitions</a>
 
-<a id="84270" class="Comment">-- Properties satisfied by bounded lattice</a>
-<a id="84313" class="Keyword">import</a> <a id="84320" href="Relation.Binary.Lattice.Properties.BoundedLattice.html" class="Module">Relation.Binary.Lattice.Properties.BoundedLattice</a>
+<a id="84312" class="Comment">-- Properties satisfied by bounded join semilattices</a>
+<a id="84365" class="Keyword">import</a> <a id="84372" href="Relation.Binary.Lattice.Properties.BoundedJoinSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.BoundedJoinSemilattice</a>
 
-<a id="84371" class="Comment">-- Properties satisfied by bounded meet semilattices</a>
-<a id="84424" class="Keyword">import</a> <a id="84431" href="Relation.Binary.Lattice.Properties.BoundedMeetSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.BoundedMeetSemilattice</a>
+<a id="84431" class="Comment">-- Properties satisfied by bounded lattice</a>
+<a id="84474" class="Keyword">import</a> <a id="84481" href="Relation.Binary.Lattice.Properties.BoundedLattice.html" class="Module">Relation.Binary.Lattice.Properties.BoundedLattice</a>
 
-<a id="84490" class="Comment">-- Properties for distributive lattice</a>
-<a id="84529" class="Keyword">import</a> <a id="84536" href="Relation.Binary.Lattice.Properties.DistributiveLattice.html" class="Module">Relation.Binary.Lattice.Properties.DistributiveLattice</a>
+<a id="84532" class="Comment">-- Properties satisfied by bounded meet semilattices</a>
+<a id="84585" class="Keyword">import</a> <a id="84592" href="Relation.Binary.Lattice.Properties.BoundedMeetSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.BoundedMeetSemilattice</a>
 
-<a id="84592" class="Comment">-- Properties satisfied by Heyting Algebra</a>
-<a id="84635" class="Keyword">import</a> <a id="84642" href="Relation.Binary.Lattice.Properties.HeytingAlgebra.html" class="Module">Relation.Binary.Lattice.Properties.HeytingAlgebra</a>
+<a id="84651" class="Comment">-- Properties for distributive lattice</a>
+<a id="84690" class="Keyword">import</a> <a id="84697" href="Relation.Binary.Lattice.Properties.DistributiveLattice.html" class="Module">Relation.Binary.Lattice.Properties.DistributiveLattice</a>
 
-<a id="84693" class="Comment">-- Properties satisfied by join semilattices</a>
-<a id="84738" class="Keyword">import</a> <a id="84745" href="Relation.Binary.Lattice.Properties.JoinSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.JoinSemilattice</a>
+<a id="84753" class="Comment">-- Properties satisfied by Heyting Algebra</a>
+<a id="84796" class="Keyword">import</a> <a id="84803" href="Relation.Binary.Lattice.Properties.HeytingAlgebra.html" class="Module">Relation.Binary.Lattice.Properties.HeytingAlgebra</a>
 
-<a id="84797" class="Comment">-- Properties satisfied by lattices</a>
-<a id="84833" class="Keyword">import</a> <a id="84840" href="Relation.Binary.Lattice.Properties.Lattice.html" class="Module">Relation.Binary.Lattice.Properties.Lattice</a>
+<a id="84854" class="Comment">-- Properties satisfied by join semilattices</a>
+<a id="84899" class="Keyword">import</a> <a id="84906" href="Relation.Binary.Lattice.Properties.JoinSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.JoinSemilattice</a>
 
-<a id="84884" class="Comment">-- Properties satisfied by meet semilattices</a>
-<a id="84929" class="Keyword">import</a> <a id="84936" href="Relation.Binary.Lattice.Properties.MeetSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.MeetSemilattice</a>
+<a id="84958" class="Comment">-- Properties satisfied by lattices</a>
+<a id="84994" class="Keyword">import</a> <a id="85001" href="Relation.Binary.Lattice.Properties.Lattice.html" class="Module">Relation.Binary.Lattice.Properties.Lattice</a>
 
-<a id="84988" class="Comment">-- Structures for order-theoretic lattices</a>
-<a id="85031" class="Keyword">import</a> <a id="85038" href="Relation.Binary.Lattice.Structures.html" class="Module">Relation.Binary.Lattice.Structures</a>
+<a id="85045" class="Comment">-- Properties satisfied by meet semilattices</a>
+<a id="85090" class="Keyword">import</a> <a id="85097" href="Relation.Binary.Lattice.Properties.MeetSemilattice.html" class="Module">Relation.Binary.Lattice.Properties.MeetSemilattice</a>
 
-<a id="85074" class="Comment">-- Order morphisms</a>
-<a id="85093" class="Keyword">import</a> <a id="85100" href="Relation.Binary.Morphism.html" class="Module">Relation.Binary.Morphism</a>
+<a id="85149" class="Comment">-- Structures for order-theoretic lattices</a>
+<a id="85192" class="Keyword">import</a> <a id="85199" href="Relation.Binary.Lattice.Structures.html" class="Module">Relation.Binary.Lattice.Structures</a>
 
-<a id="85126" class="Comment">-- Bundles for morphisms between binary relations</a>
-<a id="85176" class="Keyword">import</a> <a id="85183" href="Relation.Binary.Morphism.Bundles.html" class="Module">Relation.Binary.Morphism.Bundles</a>
+<a id="85235" class="Comment">-- Order morphisms</a>
+<a id="85254" class="Keyword">import</a> <a id="85261" href="Relation.Binary.Morphism.html" class="Module">Relation.Binary.Morphism</a>
 
-<a id="85217" class="Comment">-- The composition of morphisms between binary relations</a>
-<a id="85274" class="Keyword">import</a> <a id="85281" href="Relation.Binary.Morphism.Construct.Composition.html" class="Module">Relation.Binary.Morphism.Construct.Composition</a>
+<a id="85287" class="Comment">-- Bundles for morphisms between binary relations</a>
+<a id="85337" class="Keyword">import</a> <a id="85344" href="Relation.Binary.Morphism.Bundles.html" class="Module">Relation.Binary.Morphism.Bundles</a>
 
-<a id="85329" class="Comment">-- Constant morphisms between binary relations</a>
-<a id="85376" class="Keyword">import</a> <a id="85383" href="Relation.Binary.Morphism.Construct.Constant.html" class="Module">Relation.Binary.Morphism.Construct.Constant</a>
+<a id="85378" class="Comment">-- The composition of morphisms between binary relations</a>
+<a id="85435" class="Keyword">import</a> <a id="85442" href="Relation.Binary.Morphism.Construct.Composition.html" class="Module">Relation.Binary.Morphism.Construct.Composition</a>
 
-<a id="85428" class="Comment">-- The identity morphism for binary relations</a>
-<a id="85474" class="Keyword">import</a> <a id="85481" href="Relation.Binary.Morphism.Construct.Identity.html" class="Module">Relation.Binary.Morphism.Construct.Identity</a>
+<a id="85490" class="Comment">-- Constant morphisms between binary relations</a>
+<a id="85537" class="Keyword">import</a> <a id="85544" href="Relation.Binary.Morphism.Construct.Constant.html" class="Module">Relation.Binary.Morphism.Construct.Constant</a>
 
-<a id="85526" class="Comment">-- Construct monomorphism from a relation and a function via `_on_`</a>
-<a id="85594" class="Keyword">import</a> <a id="85601" href="Relation.Binary.Morphism.Construct.On.html" class="Module">Relation.Binary.Morphism.Construct.On</a>
+<a id="85589" class="Comment">-- The identity morphism for binary relations</a>
+<a id="85635" class="Keyword">import</a> <a id="85642" href="Relation.Binary.Morphism.Construct.Identity.html" class="Module">Relation.Binary.Morphism.Construct.Identity</a>
 
-<a id="85640" class="Comment">-- The projection morphisms for relational structures arising from the</a>
-<a id="85711" class="Comment">-- non-dependent product construction</a>
-<a id="85749" class="Keyword">import</a> <a id="85756" href="Relation.Binary.Morphism.Construct.Product.html" class="Module">Relation.Binary.Morphism.Construct.Product</a>
+<a id="85687" class="Comment">-- Construct monomorphism from a relation and a function via `_on_`</a>
+<a id="85755" class="Keyword">import</a> <a id="85762" href="Relation.Binary.Morphism.Construct.On.html" class="Module">Relation.Binary.Morphism.Construct.On</a>
 
-<a id="85800" class="Comment">-- Basic definitions for morphisms between algebraic structures</a>
-<a id="85864" class="Keyword">import</a> <a id="85871" href="Relation.Binary.Morphism.Definitions.html" class="Module">Relation.Binary.Morphism.Definitions</a>
+<a id="85801" class="Comment">-- The projection morphisms for relational structures arising from the</a>
+<a id="85872" class="Comment">-- non-dependent product construction</a>
+<a id="85910" class="Keyword">import</a> <a id="85917" href="Relation.Binary.Morphism.Construct.Product.html" class="Module">Relation.Binary.Morphism.Construct.Product</a>
 
-<a id="85909" class="Comment">-- Consequences of a monomorphism between orders</a>
-<a id="85958" class="Keyword">import</a> <a id="85965" href="Relation.Binary.Morphism.OrderMonomorphism.html" class="Module">Relation.Binary.Morphism.OrderMonomorphism</a>
+<a id="85961" class="Comment">-- Basic definitions for morphisms between algebraic structures</a>
+<a id="86025" class="Keyword">import</a> <a id="86032" href="Relation.Binary.Morphism.Definitions.html" class="Module">Relation.Binary.Morphism.Definitions</a>
 
-<a id="86009" class="Comment">-- Consequences of a monomorphism between binary relations</a>
-<a id="86068" class="Keyword">import</a> <a id="86075" href="Relation.Binary.Morphism.RelMonomorphism.html" class="Module">Relation.Binary.Morphism.RelMonomorphism</a>
+<a id="86070" class="Comment">-- Consequences of a monomorphism between orders</a>
+<a id="86119" class="Keyword">import</a> <a id="86126" href="Relation.Binary.Morphism.OrderMonomorphism.html" class="Module">Relation.Binary.Morphism.OrderMonomorphism</a>
 
-<a id="86117" class="Comment">-- Relational morphisms, incl. in particular, order morphisms</a>
-<a id="86179" class="Keyword">import</a> <a id="86186" href="Relation.Binary.Morphism.Structures.html" class="Module">Relation.Binary.Morphism.Structures</a>
+<a id="86170" class="Comment">-- Consequences of a monomorphism between binary relations</a>
+<a id="86229" class="Keyword">import</a> <a id="86236" href="Relation.Binary.Morphism.RelMonomorphism.html" class="Module">Relation.Binary.Morphism.RelMonomorphism</a>
 
-<a id="86223" class="Comment">-- Apartness properties</a>
-<a id="86247" class="Keyword">import</a> <a id="86254" href="Relation.Binary.Properties.ApartnessRelation.html" class="Module">Relation.Binary.Properties.ApartnessRelation</a>
+<a id="86278" class="Comment">-- Relational morphisms, incl. in particular, order morphisms</a>
+<a id="86340" class="Keyword">import</a> <a id="86347" href="Relation.Binary.Morphism.Structures.html" class="Module">Relation.Binary.Morphism.Structures</a>
 
-<a id="86300" class="Comment">-- Every decidable setoid induces tight apartness relation.</a>
-<a id="86360" class="Keyword">import</a> <a id="86367" href="Relation.Binary.Properties.DecSetoid.html" class="Module">Relation.Binary.Properties.DecSetoid</a>
+<a id="86384" class="Comment">-- Apartness properties</a>
+<a id="86408" class="Keyword">import</a> <a id="86415" href="Relation.Binary.Properties.ApartnessRelation.html" class="Module">Relation.Binary.Properties.ApartnessRelation</a>
 
-<a id="86405" class="Comment">-- Properties satisfied by decidable total orders</a>
-<a id="86455" class="Keyword">import</a> <a id="86462" href="Relation.Binary.Properties.DecTotalOrder.html" class="Module">Relation.Binary.Properties.DecTotalOrder</a>
+<a id="86461" class="Comment">-- Every decidable setoid induces tight apartness relation.</a>
+<a id="86521" class="Keyword">import</a> <a id="86528" href="Relation.Binary.Properties.DecSetoid.html" class="Module">Relation.Binary.Properties.DecSetoid</a>
 
-<a id="86504" class="Comment">-- Additional properties for setoids</a>
-<a id="86541" class="Keyword">import</a> <a id="86548" href="Relation.Binary.Properties.PartialSetoid.html" class="Module">Relation.Binary.Properties.PartialSetoid</a>
+<a id="86566" class="Comment">-- Properties satisfied by decidable total orders</a>
+<a id="86616" class="Keyword">import</a> <a id="86623" href="Relation.Binary.Properties.DecTotalOrder.html" class="Module">Relation.Binary.Properties.DecTotalOrder</a>
 
-<a id="86590" class="Comment">-- Properties satisfied by posets</a>
-<a id="86624" class="Keyword">import</a> <a id="86631" href="Relation.Binary.Properties.Poset.html" class="Module">Relation.Binary.Properties.Poset</a>
+<a id="86665" class="Comment">-- Additional properties for setoids</a>
+<a id="86702" class="Keyword">import</a> <a id="86709" href="Relation.Binary.Properties.PartialSetoid.html" class="Module">Relation.Binary.Properties.PartialSetoid</a>
 
-<a id="86665" class="Comment">-- Properties satisfied by preorders</a>
-<a id="86702" class="Keyword">import</a> <a id="86709" href="Relation.Binary.Properties.Preorder.html" class="Module">Relation.Binary.Properties.Preorder</a>
+<a id="86751" class="Comment">-- Properties satisfied by posets</a>
+<a id="86785" class="Keyword">import</a> <a id="86792" href="Relation.Binary.Properties.Poset.html" class="Module">Relation.Binary.Properties.Poset</a>
 
-<a id="86746" class="Comment">-- Additional properties for setoids</a>
-<a id="86783" class="Keyword">import</a> <a id="86790" href="Relation.Binary.Properties.Setoid.html" class="Module">Relation.Binary.Properties.Setoid</a>
+<a id="86826" class="Comment">-- Properties satisfied by preorders</a>
+<a id="86863" class="Keyword">import</a> <a id="86870" href="Relation.Binary.Properties.Preorder.html" class="Module">Relation.Binary.Properties.Preorder</a>
 
-<a id="86825" class="Comment">-- Properties satisfied by strict partial orders</a>
-<a id="86874" class="Keyword">import</a> <a id="86881" href="Relation.Binary.Properties.StrictPartialOrder.html" class="Module">Relation.Binary.Properties.StrictPartialOrder</a>
+<a id="86907" class="Comment">-- Additional properties for setoids</a>
+<a id="86944" class="Keyword">import</a> <a id="86951" href="Relation.Binary.Properties.Setoid.html" class="Module">Relation.Binary.Properties.Setoid</a>
 
-<a id="86928" class="Comment">-- Properties satisfied by strict partial orders</a>
-<a id="86977" class="Keyword">import</a> <a id="86984" href="Relation.Binary.Properties.StrictTotalOrder.html" class="Module">Relation.Binary.Properties.StrictTotalOrder</a>
+<a id="86986" class="Comment">-- Properties satisfied by strict partial orders</a>
+<a id="87035" class="Keyword">import</a> <a id="87042" href="Relation.Binary.Properties.StrictPartialOrder.html" class="Module">Relation.Binary.Properties.StrictPartialOrder</a>
 
-<a id="87029" class="Comment">-- Properties satisfied by total orders</a>
-<a id="87069" class="Keyword">import</a> <a id="87076" href="Relation.Binary.Properties.TotalOrder.html" class="Module">Relation.Binary.Properties.TotalOrder</a>
+<a id="87089" class="Comment">-- Properties satisfied by strict partial orders</a>
+<a id="87138" class="Keyword">import</a> <a id="87145" href="Relation.Binary.Properties.StrictTotalOrder.html" class="Module">Relation.Binary.Properties.StrictTotalOrder</a>
 
-<a id="87115" class="Comment">-- Propositional (intensional) equality</a>
-<a id="87155" class="Keyword">import</a> <a id="87162" href="Relation.Binary.PropositionalEquality.html" class="Module">Relation.Binary.PropositionalEquality</a>
+<a id="87190" class="Comment">-- Properties satisfied by total orders</a>
+<a id="87230" class="Keyword">import</a> <a id="87237" href="Relation.Binary.Properties.TotalOrder.html" class="Module">Relation.Binary.Properties.TotalOrder</a>
 
-<a id="87201" class="Comment">-- Propositional (intensional) equality - Algebraic structures</a>
-<a id="87264" class="Keyword">import</a> <a id="87271" href="Relation.Binary.PropositionalEquality.Algebra.html" class="Module">Relation.Binary.PropositionalEquality.Algebra</a>
+<a id="87276" class="Comment">-- Propositional (intensional) equality</a>
+<a id="87316" class="Keyword">import</a> <a id="87323" href="Relation.Binary.PropositionalEquality.html" class="Module">Relation.Binary.PropositionalEquality</a>
 
-<a id="87318" class="Comment">-- Propositional equality</a>
-<a id="87344" class="Keyword">import</a> <a id="87351" href="Relation.Binary.PropositionalEquality.Properties.html" class="Module">Relation.Binary.PropositionalEquality.Properties</a>
+<a id="87362" class="Comment">-- Propositional (intensional) equality - Algebraic structures</a>
+<a id="87425" class="Keyword">import</a> <a id="87432" href="Relation.Binary.PropositionalEquality.Algebra.html" class="Module">Relation.Binary.PropositionalEquality.Algebra</a>
 
-<a id="87401" class="Comment">-- Some code related to propositional equality that relies on the K</a>
-<a id="87469" class="Comment">-- rule</a>
-<a id="87477" class="Keyword">import</a> <a id="87484" href="Relation.Binary.PropositionalEquality.WithK.html" class="Module">Relation.Binary.PropositionalEquality.WithK</a>
+<a id="87479" class="Comment">-- Propositional equality</a>
+<a id="87505" class="Keyword">import</a> <a id="87512" href="Relation.Binary.PropositionalEquality.Properties.html" class="Module">Relation.Binary.PropositionalEquality.Properties</a>
 
-<a id="87529" class="Comment">-- The basic code for equational reasoning with three relations:</a>
-<a id="87594" class="Comment">-- equality and apartness</a>
-<a id="87620" class="Keyword">import</a> <a id="87627" href="Relation.Binary.Reasoning.Base.Apartness.html" class="Module">Relation.Binary.Reasoning.Base.Apartness</a>
+<a id="87562" class="Comment">-- Some code related to propositional equality that relies on the K</a>
+<a id="87630" class="Comment">-- rule</a>
+<a id="87638" class="Keyword">import</a> <a id="87645" href="Relation.Binary.PropositionalEquality.WithK.html" class="Module">Relation.Binary.PropositionalEquality.WithK</a>
 
-<a id="87669" class="Comment">-- The basic code for equational reasoning with two relations:</a>
-<a id="87732" class="Comment">-- equality and some other ordering.</a>
-<a id="87769" class="Keyword">import</a> <a id="87776" href="Relation.Binary.Reasoning.Base.Double.html" class="Module">Relation.Binary.Reasoning.Base.Double</a>
+<a id="87690" class="Comment">-- The basic code for equational reasoning with three relations:</a>
+<a id="87755" class="Comment">-- equality and apartness</a>
+<a id="87781" class="Keyword">import</a> <a id="87788" href="Relation.Binary.Reasoning.Base.Apartness.html" class="Module">Relation.Binary.Reasoning.Base.Apartness</a>
 
-<a id="87815" class="Comment">-- The basic code for equational reasoning with a non-reflexive relation</a>
-<a id="87888" class="Keyword">import</a> <a id="87895" href="Relation.Binary.Reasoning.Base.Partial.html" class="Module">Relation.Binary.Reasoning.Base.Partial</a>
+<a id="87830" class="Comment">-- The basic code for equational reasoning with two relations:</a>
+<a id="87893" class="Comment">-- equality and some other ordering.</a>
+<a id="87930" class="Keyword">import</a> <a id="87937" href="Relation.Binary.Reasoning.Base.Double.html" class="Module">Relation.Binary.Reasoning.Base.Double</a>
 
-<a id="87935" class="Comment">-- The basic code for equational reasoning with a single relation</a>
-<a id="88001" class="Keyword">import</a> <a id="88008" href="Relation.Binary.Reasoning.Base.Single.html" class="Module">Relation.Binary.Reasoning.Base.Single</a>
+<a id="87976" class="Comment">-- The basic code for equational reasoning with a non-reflexive relation</a>
+<a id="88049" class="Keyword">import</a> <a id="88056" href="Relation.Binary.Reasoning.Base.Partial.html" class="Module">Relation.Binary.Reasoning.Base.Partial</a>
 
-<a id="88047" class="Comment">-- The basic code for equational reasoning with three relations:</a>
-<a id="88112" class="Comment">-- equality, strict ordering and non-strict ordering.</a>
-<a id="88166" class="Keyword">import</a> <a id="88173" href="Relation.Binary.Reasoning.Base.Triple.html" class="Module">Relation.Binary.Reasoning.Base.Triple</a>
+<a id="88096" class="Comment">-- The basic code for equational reasoning with a single relation</a>
+<a id="88162" class="Keyword">import</a> <a id="88169" href="Relation.Binary.Reasoning.Base.Single.html" class="Module">Relation.Binary.Reasoning.Base.Single</a>
 
-<a id="88212" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; in multiple Setoids.</a>
-<a id="88281" class="Keyword">import</a> <a id="88288" href="Relation.Binary.Reasoning.MultiSetoid.html" class="Module">Relation.Binary.Reasoning.MultiSetoid</a>
+<a id="88208" class="Comment">-- The basic code for equational reasoning with three relations:</a>
+<a id="88273" class="Comment">-- equality, strict ordering and non-strict ordering.</a>
+<a id="88327" class="Keyword">import</a> <a id="88334" href="Relation.Binary.Reasoning.Base.Triple.html" class="Module">Relation.Binary.Reasoning.Base.Triple</a>
 
-<a id="88327" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; using a partial order</a>
-<a id="88397" class="Keyword">import</a> <a id="88404" href="Relation.Binary.Reasoning.PartialOrder.html" class="Module">Relation.Binary.Reasoning.PartialOrder</a>
+<a id="88373" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; in multiple Setoids.</a>
+<a id="88442" class="Keyword">import</a> <a id="88449" href="Relation.Binary.Reasoning.MultiSetoid.html" class="Module">Relation.Binary.Reasoning.MultiSetoid</a>
 
-<a id="88444" class="Comment">-- Convenient syntax for reasoning with a partial setoid</a>
-<a id="88501" class="Keyword">import</a> <a id="88508" href="Relation.Binary.Reasoning.PartialSetoid.html" class="Module">Relation.Binary.Reasoning.PartialSetoid</a>
+<a id="88488" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; using a partial order</a>
+<a id="88558" class="Keyword">import</a> <a id="88565" href="Relation.Binary.Reasoning.PartialOrder.html" class="Module">Relation.Binary.Reasoning.PartialOrder</a>
 
-<a id="88549" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; using a preorder</a>
-<a id="88614" class="Keyword">import</a> <a id="88621" href="Relation.Binary.Reasoning.Preorder.html" class="Module">Relation.Binary.Reasoning.Preorder</a>
+<a id="88605" class="Comment">-- Convenient syntax for reasoning with a partial setoid</a>
+<a id="88662" class="Keyword">import</a> <a id="88669" href="Relation.Binary.Reasoning.PartialSetoid.html" class="Module">Relation.Binary.Reasoning.PartialSetoid</a>
 
-<a id="88657" class="Comment">-- Convenient syntax for reasoning with a setoid</a>
-<a id="88706" class="Keyword">import</a> <a id="88713" href="Relation.Binary.Reasoning.Setoid.html" class="Module">Relation.Binary.Reasoning.Setoid</a>
+<a id="88710" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; using a preorder</a>
+<a id="88775" class="Keyword">import</a> <a id="88782" href="Relation.Binary.Reasoning.Preorder.html" class="Module">Relation.Binary.Reasoning.Preorder</a>
 
-<a id="88747" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; using a strict partial</a>
-<a id="88818" class="Comment">-- order.</a>
-<a id="88828" class="Keyword">import</a> <a id="88835" href="Relation.Binary.Reasoning.StrictPartialOrder.html" class="Module">Relation.Binary.Reasoning.StrictPartialOrder</a>
+<a id="88818" class="Comment">-- Convenient syntax for reasoning with a setoid</a>
+<a id="88867" class="Keyword">import</a> <a id="88874" href="Relation.Binary.Reasoning.Setoid.html" class="Module">Relation.Binary.Reasoning.Setoid</a>
 
-<a id="88881" class="Comment">-- Syntax for the building blocks of equational reasoning modules</a>
-<a id="88947" class="Keyword">import</a> <a id="88954" href="Relation.Binary.Reasoning.Syntax.html" class="Module">Relation.Binary.Reasoning.Syntax</a>
+<a id="88908" class="Comment">-- Convenient syntax for &quot;equational reasoning&quot; using a strict partial</a>
+<a id="88979" class="Comment">-- order.</a>
+<a id="88989" class="Keyword">import</a> <a id="88996" href="Relation.Binary.Reasoning.StrictPartialOrder.html" class="Module">Relation.Binary.Reasoning.StrictPartialOrder</a>
 
-<a id="88988" class="Comment">-- Helpers intended to ease the development of &quot;tactics&quot; which use</a>
-<a id="89055" class="Comment">-- proof by reflection</a>
-<a id="89078" class="Keyword">import</a> <a id="89085" href="Relation.Binary.Reflection.html" class="Module">Relation.Binary.Reflection</a>
+<a id="89042" class="Comment">-- Syntax for the building blocks of equational reasoning modules</a>
+<a id="89108" class="Keyword">import</a> <a id="89115" href="Relation.Binary.Reasoning.Syntax.html" class="Module">Relation.Binary.Reasoning.Syntax</a>
 
-<a id="89113" class="Comment">-- Concepts from rewriting theory</a>
-<a id="89147" class="Comment">-- Definitions are based on &quot;Term Rewriting Systems&quot; by J.W. Klop</a>
-<a id="89213" class="Keyword">import</a> <a id="89220" href="Relation.Binary.Rewriting.html" class="Module">Relation.Binary.Rewriting</a>
+<a id="89149" class="Comment">-- Helpers intended to ease the development of &quot;tactics&quot; which use</a>
+<a id="89216" class="Comment">-- proof by reflection</a>
+<a id="89239" class="Keyword">import</a> <a id="89246" href="Relation.Binary.Reflection.html" class="Module">Relation.Binary.Reflection</a>
 
-<a id="89247" class="Comment">-- Structures for homogeneous binary relations</a>
-<a id="89294" class="Keyword">import</a> <a id="89301" href="Relation.Binary.Structures.html" class="Module">Relation.Binary.Structures</a>
+<a id="89274" class="Comment">-- Concepts from rewriting theory</a>
+<a id="89308" class="Comment">-- Definitions are based on &quot;Term Rewriting Systems&quot; by J.W. Klop</a>
+<a id="89374" class="Keyword">import</a> <a id="89381" href="Relation.Binary.Rewriting.html" class="Module">Relation.Binary.Rewriting</a>
 
-<a id="89329" class="Comment">-- Ways to give instances of certain structures where some fields can</a>
-<a id="89399" class="Comment">-- be given in terms of others</a>
-<a id="89430" class="Keyword">import</a> <a id="89437" href="Relation.Binary.Structures.Biased.html" class="Module">Relation.Binary.Structures.Biased</a>
+<a id="89408" class="Comment">-- Structures for homogeneous binary relations</a>
+<a id="89455" class="Keyword">import</a> <a id="89462" href="Relation.Binary.Structures.html" class="Module">Relation.Binary.Structures</a>
 
-<a id="89472" class="Comment">-- Typeclasses for use with instance arguments</a>
-<a id="89519" class="Keyword">import</a> <a id="89526" href="Relation.Binary.TypeClasses.html" class="Module">Relation.Binary.TypeClasses</a>
+<a id="89490" class="Comment">-- Ways to give instances of certain structures where some fields can</a>
+<a id="89560" class="Comment">-- be given in terms of others</a>
+<a id="89591" class="Keyword">import</a> <a id="89598" href="Relation.Binary.Structures.Biased.html" class="Module">Relation.Binary.Structures.Biased</a>
 
-<a id="89555" class="Comment">-- Heterogeneous N-ary Relations</a>
-<a id="89588" class="Keyword">import</a> <a id="89595" href="Relation.Nary.html" class="Module">Relation.Nary</a>
+<a id="89633" class="Comment">-- Typeclasses for use with instance arguments</a>
+<a id="89680" class="Keyword">import</a> <a id="89687" href="Relation.Binary.TypeClasses.html" class="Module">Relation.Binary.TypeClasses</a>
 
-<a id="89610" class="Comment">-- Operations on nullary relations (like negation and decidability)</a>
-<a id="89678" class="Keyword">import</a> <a id="89685" href="Relation.Nullary.html" class="Module">Relation.Nullary</a>
+<a id="89716" class="Comment">-- Heterogeneous N-ary Relations</a>
+<a id="89749" class="Keyword">import</a> <a id="89756" href="Relation.Nary.html" class="Module">Relation.Nary</a>
 
-<a id="89703" class="Comment">-- Notation for freely adding extrema to any set</a>
-<a id="89752" class="Keyword">import</a> <a id="89759" href="Relation.Nullary.Construct.Add.Extrema.html" class="Module">Relation.Nullary.Construct.Add.Extrema</a>
+<a id="89771" class="Comment">-- Operations on nullary relations (like negation and decidability)</a>
+<a id="89839" class="Keyword">import</a> <a id="89846" href="Relation.Nullary.html" class="Module">Relation.Nullary</a>
 
-<a id="89799" class="Comment">-- Notation for freely adding an infimum to any set</a>
-<a id="89851" class="Keyword">import</a> <a id="89858" href="Relation.Nullary.Construct.Add.Infimum.html" class="Module">Relation.Nullary.Construct.Add.Infimum</a>
+<a id="89864" class="Comment">-- Notation for freely adding extrema to any set</a>
+<a id="89913" class="Keyword">import</a> <a id="89920" href="Relation.Nullary.Construct.Add.Extrema.html" class="Module">Relation.Nullary.Construct.Add.Extrema</a>
 
-<a id="89898" class="Comment">-- Notation for adding an additional point to any set</a>
-<a id="89952" class="Keyword">import</a> <a id="89959" href="Relation.Nullary.Construct.Add.Point.html" class="Module">Relation.Nullary.Construct.Add.Point</a>
+<a id="89960" class="Comment">-- Notation for freely adding an infimum to any set</a>
+<a id="90012" class="Keyword">import</a> <a id="90019" href="Relation.Nullary.Construct.Add.Infimum.html" class="Module">Relation.Nullary.Construct.Add.Infimum</a>
 
-<a id="89997" class="Comment">-- Notation for freely adding a supremum to any set</a>
-<a id="90049" class="Keyword">import</a> <a id="90056" href="Relation.Nullary.Construct.Add.Supremum.html" class="Module">Relation.Nullary.Construct.Add.Supremum</a>
+<a id="90059" class="Comment">-- Notation for adding an additional point to any set</a>
+<a id="90113" class="Keyword">import</a> <a id="90120" href="Relation.Nullary.Construct.Add.Point.html" class="Module">Relation.Nullary.Construct.Add.Point</a>
 
-<a id="90097" class="Comment">-- Operations on and properties of decidable relations</a>
-<a id="90152" class="Keyword">import</a> <a id="90159" href="Relation.Nullary.Decidable.html" class="Module">Relation.Nullary.Decidable</a>
+<a id="90158" class="Comment">-- Notation for freely adding a supremum to any set</a>
+<a id="90210" class="Keyword">import</a> <a id="90217" href="Relation.Nullary.Construct.Add.Supremum.html" class="Module">Relation.Nullary.Construct.Add.Supremum</a>
 
-<a id="90187" class="Comment">-- Negation indexed by a Level</a>
-<a id="90218" class="Keyword">import</a> <a id="90225" href="Relation.Nullary.Indexed.html" class="Module">Relation.Nullary.Indexed</a>
+<a id="90258" class="Comment">-- Operations on and properties of decidable relations</a>
+<a id="90313" class="Keyword">import</a> <a id="90320" href="Relation.Nullary.Decidable.html" class="Module">Relation.Nullary.Decidable</a>
 
-<a id="90251" class="Comment">-- Properties of indexed negation</a>
-<a id="90285" class="Keyword">import</a> <a id="90292" href="Relation.Nullary.Indexed.Negation.html" class="Module">Relation.Nullary.Indexed.Negation</a>
+<a id="90348" class="Comment">-- Negation indexed by a Level</a>
+<a id="90379" class="Keyword">import</a> <a id="90386" href="Relation.Nullary.Indexed.html" class="Module">Relation.Nullary.Indexed</a>
 
-<a id="90327" class="Comment">-- A type `A` is irrelevant if all of its elements are equal.</a>
-<a id="90389" class="Comment">-- This is also refered to as &quot;A is an h-proposition&quot;.</a>
-<a id="90444" class="Keyword">import</a> <a id="90451" href="Relation.Nullary.Irrelevant.html" class="Module">Relation.Nullary.Irrelevant</a>
+<a id="90412" class="Comment">-- Properties of indexed negation</a>
+<a id="90446" class="Keyword">import</a> <a id="90453" href="Relation.Nullary.Indexed.Negation.html" class="Module">Relation.Nullary.Indexed.Negation</a>
 
-<a id="90480" class="Comment">-- Properties related to negation</a>
-<a id="90514" class="Keyword">import</a> <a id="90521" href="Relation.Nullary.Negation.html" class="Module">Relation.Nullary.Negation</a>
+<a id="90488" class="Comment">-- A type `A` is irrelevant if all of its elements are equal.</a>
+<a id="90550" class="Comment">-- This is also refered to as &quot;A is an h-proposition&quot;.</a>
+<a id="90605" class="Keyword">import</a> <a id="90612" href="Relation.Nullary.Irrelevant.html" class="Module">Relation.Nullary.Irrelevant</a>
 
-<a id="90548" class="Comment">-- Recomputable types and their algebra as Harrop formulas</a>
-<a id="90607" class="Keyword">import</a> <a id="90614" href="Relation.Nullary.Recomputable.html" class="Module">Relation.Nullary.Recomputable</a>
+<a id="90641" class="Comment">-- Properties related to negation</a>
+<a id="90675" class="Keyword">import</a> <a id="90682" href="Relation.Nullary.Negation.html" class="Module">Relation.Nullary.Negation</a>
 
-<a id="90645" class="Comment">-- Properties of the `Reflects` construct</a>
-<a id="90687" class="Keyword">import</a> <a id="90694" href="Relation.Nullary.Reflects.html" class="Module">Relation.Nullary.Reflects</a>
+<a id="90709" class="Comment">-- Recomputable types and their algebra as Harrop formulas</a>
+<a id="90768" class="Keyword">import</a> <a id="90775" href="Relation.Nullary.Recomputable.html" class="Module">Relation.Nullary.Recomputable</a>
 
-<a id="90721" class="Comment">-- A universe of proposition functors, along with some properties</a>
-<a id="90787" class="Keyword">import</a> <a id="90794" href="Relation.Nullary.Universe.html" class="Module">Relation.Nullary.Universe</a>
+<a id="90806" class="Comment">-- Properties of the `Reflects` construct</a>
+<a id="90848" class="Keyword">import</a> <a id="90855" href="Relation.Nullary.Reflects.html" class="Module">Relation.Nullary.Reflects</a>
 
-<a id="90821" class="Comment">-- Unary relations</a>
-<a id="90840" class="Keyword">import</a> <a id="90847" href="Relation.Unary.html" class="Module">Relation.Unary</a>
+<a id="90882" class="Comment">-- A universe of proposition functors, along with some properties</a>
+<a id="90948" class="Keyword">import</a> <a id="90955" href="Relation.Nullary.Universe.html" class="Module">Relation.Nullary.Universe</a>
 
-<a id="90863" class="Comment">-- Algebraic properties of constructions over unary relations</a>
-<a id="90925" class="Keyword">import</a> <a id="90932" href="Relation.Unary.Algebra.html" class="Module">Relation.Unary.Algebra</a>
+<a id="90982" class="Comment">-- Unary relations</a>
+<a id="91001" class="Keyword">import</a> <a id="91008" href="Relation.Unary.html" class="Module">Relation.Unary</a>
 
-<a id="90956" class="Comment">-- Closures of a unary relation with respect to a binary one.</a>
-<a id="91018" class="Keyword">import</a> <a id="91025" href="Relation.Unary.Closure.Base.html" class="Module">Relation.Unary.Closure.Base</a>
+<a id="91024" class="Comment">-- Algebraic properties of constructions over unary relations</a>
+<a id="91086" class="Keyword">import</a> <a id="91093" href="Relation.Unary.Algebra.html" class="Module">Relation.Unary.Algebra</a>
 
-<a id="91054" class="Comment">-- Closure of a unary relation with respect to a preorder</a>
-<a id="91112" class="Keyword">import</a> <a id="91119" href="Relation.Unary.Closure.Preorder.html" class="Module">Relation.Unary.Closure.Preorder</a>
+<a id="91117" class="Comment">-- Closures of a unary relation with respect to a binary one.</a>
+<a id="91179" class="Keyword">import</a> <a id="91186" href="Relation.Unary.Closure.Base.html" class="Module">Relation.Unary.Closure.Base</a>
 
-<a id="91152" class="Comment">-- Closures of a unary relation with respect to a strict partial order</a>
-<a id="91223" class="Keyword">import</a> <a id="91230" href="Relation.Unary.Closure.StrictPartialOrder.html" class="Module">Relation.Unary.Closure.StrictPartialOrder</a>
+<a id="91215" class="Comment">-- Closure of a unary relation with respect to a preorder</a>
+<a id="91273" class="Keyword">import</a> <a id="91280" href="Relation.Unary.Closure.Preorder.html" class="Module">Relation.Unary.Closure.Preorder</a>
 
-<a id="91273" class="Comment">-- Some properties imply others</a>
-<a id="91305" class="Keyword">import</a> <a id="91312" href="Relation.Unary.Consequences.html" class="Module">Relation.Unary.Consequences</a>
+<a id="91313" class="Comment">-- Closures of a unary relation with respect to a strict partial order</a>
+<a id="91384" class="Keyword">import</a> <a id="91391" href="Relation.Unary.Closure.StrictPartialOrder.html" class="Module">Relation.Unary.Closure.StrictPartialOrder</a>
 
-<a id="91341" class="Comment">-- Indexed unary relations</a>
-<a id="91368" class="Keyword">import</a> <a id="91375" href="Relation.Unary.Indexed.html" class="Module">Relation.Unary.Indexed</a>
+<a id="91434" class="Comment">-- Some properties imply others</a>
+<a id="91466" class="Keyword">import</a> <a id="91473" href="Relation.Unary.Consequences.html" class="Module">Relation.Unary.Consequences</a>
 
-<a id="91399" class="Comment">-- Polymorphic versions of standard definitions in Relation.Unary</a>
-<a id="91465" class="Keyword">import</a> <a id="91472" href="Relation.Unary.Polymorphic.html" class="Module">Relation.Unary.Polymorphic</a>
+<a id="91502" class="Comment">-- Indexed unary relations</a>
+<a id="91529" class="Keyword">import</a> <a id="91536" href="Relation.Unary.Indexed.html" class="Module">Relation.Unary.Indexed</a>
 
-<a id="91500" class="Comment">-- Properties of polymorphic versions of standard definitions in</a>
-<a id="91565" class="Comment">-- Relation.Unary</a>
-<a id="91583" class="Keyword">import</a> <a id="91590" href="Relation.Unary.Polymorphic.Properties.html" class="Module">Relation.Unary.Polymorphic.Properties</a>
+<a id="91560" class="Comment">-- Polymorphic versions of standard definitions in Relation.Unary</a>
+<a id="91626" class="Keyword">import</a> <a id="91633" href="Relation.Unary.Polymorphic.html" class="Module">Relation.Unary.Polymorphic</a>
 
-<a id="91629" class="Comment">-- Predicate transformers</a>
-<a id="91655" class="Keyword">import</a> <a id="91662" href="Relation.Unary.PredicateTransformer.html" class="Module">Relation.Unary.PredicateTransformer</a>
+<a id="91661" class="Comment">-- Properties of polymorphic versions of standard definitions in</a>
+<a id="91726" class="Comment">-- Relation.Unary</a>
+<a id="91744" class="Keyword">import</a> <a id="91751" href="Relation.Unary.Polymorphic.Properties.html" class="Module">Relation.Unary.Polymorphic.Properties</a>
 
-<a id="91699" class="Comment">-- Properties of constructions over unary relations</a>
-<a id="91751" class="Keyword">import</a> <a id="91758" href="Relation.Unary.Properties.html" class="Module">Relation.Unary.Properties</a>
+<a id="91790" class="Comment">-- Predicate transformers</a>
+<a id="91816" class="Keyword">import</a> <a id="91823" href="Relation.Unary.PredicateTransformer.html" class="Module">Relation.Unary.PredicateTransformer</a>
 
-<a id="91785" class="Comment">-- Equality of unary relations</a>
-<a id="91816" class="Keyword">import</a> <a id="91823" href="Relation.Unary.Relation.Binary.Equality.html" class="Module">Relation.Unary.Relation.Binary.Equality</a>
+<a id="91860" class="Comment">-- Properties of constructions over unary relations</a>
+<a id="91912" class="Keyword">import</a> <a id="91919" href="Relation.Unary.Properties.html" class="Module">Relation.Unary.Properties</a>
 
-<a id="91864" class="Comment">-- Order properties of the subset relations _⊆_ and _⊂_</a>
-<a id="91920" class="Keyword">import</a> <a id="91927" href="Relation.Unary.Relation.Binary.Subset.html" class="Module">Relation.Unary.Relation.Binary.Subset</a>
+<a id="91946" class="Comment">-- Equality of unary relations</a>
+<a id="91977" class="Keyword">import</a> <a id="91984" href="Relation.Unary.Relation.Binary.Equality.html" class="Module">Relation.Unary.Relation.Binary.Equality</a>
 
-<a id="91966" class="Comment">-- ANSI escape codes</a>
-<a id="91987" class="Keyword">import</a> <a id="91994" href="System.Console.ANSI.html" class="Module">System.Console.ANSI</a>
+<a id="92025" class="Comment">-- Order properties of the subset relations _⊆_ and _⊂_</a>
+<a id="92081" class="Keyword">import</a> <a id="92088" href="Relation.Unary.Relation.Binary.Subset.html" class="Module">Relation.Unary.Relation.Binary.Subset</a>
 
-<a id="92015" class="Comment">-- A simple tactic for used to automatically compute the function</a>
-<a id="92081" class="Comment">-- argument to cong.</a>
-<a id="92102" class="Keyword">import</a> <a id="92109" href="Tactic.Cong.html" class="Module">Tactic.Cong</a>
+<a id="92127" class="Comment">-- ANSI escape codes</a>
+<a id="92148" class="Keyword">import</a> <a id="92155" href="System.Console.ANSI.html" class="Module">System.Console.ANSI</a>
 
-<a id="92122" class="Comment">-- Reflection-based solver for monoid equalities</a>
-<a id="92171" class="Keyword">import</a> <a id="92178" href="Tactic.MonoidSolver.html" class="Module">Tactic.MonoidSolver</a>
+<a id="92176" class="Comment">-- A simple tactic for used to automatically compute the function</a>
+<a id="92242" class="Comment">-- argument to cong.</a>
+<a id="92263" class="Keyword">import</a> <a id="92270" href="Tactic.Cong.html" class="Module">Tactic.Cong</a>
 
-<a id="92199" class="Comment">-- A solver that uses reflection to automatically obtain and solve</a>
-<a id="92266" class="Comment">-- equations over rings.</a>
-<a id="92291" class="Keyword">import</a> <a id="92298" href="Tactic.RingSolver.html" class="Module">Tactic.RingSolver</a>
+<a id="92283" class="Comment">-- Reflection-based solver for monoid equalities</a>
+<a id="92332" class="Keyword">import</a> <a id="92339" href="Tactic.MonoidSolver.html" class="Module">Tactic.MonoidSolver</a>
 
-<a id="92317" class="Comment">-- Almost commutative rings</a>
-<a id="92345" class="Keyword">import</a> <a id="92352" href="Tactic.RingSolver.Core.AlmostCommutativeRing.html" class="Module">Tactic.RingSolver.Core.AlmostCommutativeRing</a>
+<a id="92360" class="Comment">-- A solver that uses reflection to automatically obtain and solve</a>
+<a id="92427" class="Comment">-- equations over rings.</a>
+<a id="92452" class="Keyword">import</a> <a id="92459" href="Tactic.RingSolver.html" class="Module">Tactic.RingSolver</a>
 
-<a id="92398" class="Comment">-- A type for expressions over a raw ring.</a>
-<a id="92441" class="Keyword">import</a> <a id="92448" href="Tactic.RingSolver.Core.Expression.html" class="Module">Tactic.RingSolver.Core.Expression</a>
+<a id="92478" class="Comment">-- Almost commutative rings</a>
+<a id="92506" class="Keyword">import</a> <a id="92513" href="Tactic.RingSolver.Core.AlmostCommutativeRing.html" class="Module">Tactic.RingSolver.Core.AlmostCommutativeRing</a>
 
-<a id="92483" class="Comment">-- Simple implementation of sets of ℕ.</a>
-<a id="92522" class="Keyword">import</a> <a id="92529" href="Tactic.RingSolver.Core.NatSet.html" class="Module">Tactic.RingSolver.Core.NatSet</a>
+<a id="92559" class="Comment">-- A type for expressions over a raw ring.</a>
+<a id="92602" class="Keyword">import</a> <a id="92609" href="Tactic.RingSolver.Core.Expression.html" class="Module">Tactic.RingSolver.Core.Expression</a>
 
-<a id="92560" class="Comment">-- Sparse polynomials in a commutative ring, encoded in Horner normal</a>
-<a id="92630" class="Comment">-- form.</a>
-<a id="92639" class="Keyword">import</a> <a id="92646" href="Tactic.RingSolver.Core.Polynomial.Base.html" class="Module">Tactic.RingSolver.Core.Polynomial.Base</a>
+<a id="92644" class="Comment">-- Simple implementation of sets of ℕ.</a>
+<a id="92683" class="Keyword">import</a> <a id="92690" href="Tactic.RingSolver.Core.NatSet.html" class="Module">Tactic.RingSolver.Core.NatSet</a>
 
-<a id="92686" class="Comment">-- Some specialised instances of the ring solver</a>
-<a id="92735" class="Keyword">import</a> <a id="92742" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism</a>
+<a id="92721" class="Comment">-- Sparse polynomials in a commutative ring, encoded in Horner normal</a>
+<a id="92791" class="Comment">-- form.</a>
+<a id="92800" class="Keyword">import</a> <a id="92807" href="Tactic.RingSolver.Core.Polynomial.Base.html" class="Module">Tactic.RingSolver.Core.Polynomial.Base</a>
 
-<a id="92790" class="Comment">-- Homomorphism proofs for addition over polynomials</a>
-<a id="92843" class="Keyword">import</a> <a id="92850" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Addition.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Addition</a>
+<a id="92847" class="Comment">-- Some specialised instances of the ring solver</a>
+<a id="92896" class="Keyword">import</a> <a id="92903" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism</a>
 
-<a id="92907" class="Comment">-- Homomorphism proofs for constants over polynomials</a>
-<a id="92961" class="Keyword">import</a> <a id="92968" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Constants.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Constants</a>
+<a id="92951" class="Comment">-- Homomorphism proofs for addition over polynomials</a>
+<a id="93004" class="Keyword">import</a> <a id="93011" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Addition.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Addition</a>
 
-<a id="93026" class="Comment">-- Homomorphism proofs for exponentiation over polynomials</a>
-<a id="93085" class="Keyword">import</a> <a id="93092" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Exponentiation.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Exponentiation</a>
+<a id="93068" class="Comment">-- Homomorphism proofs for constants over polynomials</a>
+<a id="93122" class="Keyword">import</a> <a id="93129" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Constants.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Constants</a>
 
-<a id="93155" class="Comment">-- Lemmas for use in proving the polynomial homomorphism.</a>
-<a id="93213" class="Keyword">import</a> <a id="93220" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Lemmas.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Lemmas</a>
+<a id="93187" class="Comment">-- Homomorphism proofs for exponentiation over polynomials</a>
+<a id="93246" class="Keyword">import</a> <a id="93253" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Exponentiation.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Exponentiation</a>
 
-<a id="93275" class="Comment">-- Homomorphism proofs for multiplication over polynomials</a>
-<a id="93334" class="Keyword">import</a> <a id="93341" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Multiplication.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Multiplication</a>
+<a id="93316" class="Comment">-- Lemmas for use in proving the polynomial homomorphism.</a>
+<a id="93374" class="Keyword">import</a> <a id="93381" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Lemmas.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Lemmas</a>
 
-<a id="93404" class="Comment">-- Homomorphism proofs for negation over polynomials</a>
-<a id="93457" class="Keyword">import</a> <a id="93464" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Negation.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Negation</a>
+<a id="93436" class="Comment">-- Homomorphism proofs for multiplication over polynomials</a>
+<a id="93495" class="Keyword">import</a> <a id="93502" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Multiplication.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Multiplication</a>
 
-<a id="93521" class="Comment">-- Homomorphism proofs for variables and constants over polynomials</a>
-<a id="93589" class="Keyword">import</a> <a id="93596" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Variables.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Variables</a>
+<a id="93565" class="Comment">-- Homomorphism proofs for negation over polynomials</a>
+<a id="93618" class="Keyword">import</a> <a id="93625" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Negation.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Negation</a>
 
-<a id="93654" class="Comment">-- Bundles of parameters for passing to the Ring Solver</a>
-<a id="93710" class="Keyword">import</a> <a id="93717" href="Tactic.RingSolver.Core.Polynomial.Parameters.html" class="Module">Tactic.RingSolver.Core.Polynomial.Parameters</a>
+<a id="93682" class="Comment">-- Homomorphism proofs for variables and constants over polynomials</a>
+<a id="93750" class="Keyword">import</a> <a id="93757" href="Tactic.RingSolver.Core.Polynomial.Homomorphism.Variables.html" class="Module">Tactic.RingSolver.Core.Polynomial.Homomorphism.Variables</a>
 
-<a id="93763" class="Comment">-- Polynomial reasoning</a>
-<a id="93787" class="Keyword">import</a> <a id="93794" href="Tactic.RingSolver.Core.Polynomial.Reasoning.html" class="Module">Tactic.RingSolver.Core.Polynomial.Reasoning</a>
+<a id="93815" class="Comment">-- Bundles of parameters for passing to the Ring Solver</a>
+<a id="93871" class="Keyword">import</a> <a id="93878" href="Tactic.RingSolver.Core.Polynomial.Parameters.html" class="Module">Tactic.RingSolver.Core.Polynomial.Parameters</a>
 
-<a id="93839" class="Comment">-- &quot;Evaluating&quot; a polynomial, using Horner&#39;s method.</a>
-<a id="93892" class="Keyword">import</a> <a id="93899" href="Tactic.RingSolver.Core.Polynomial.Semantics.html" class="Module">Tactic.RingSolver.Core.Polynomial.Semantics</a>
+<a id="93924" class="Comment">-- Polynomial reasoning</a>
+<a id="93948" class="Keyword">import</a> <a id="93955" href="Tactic.RingSolver.Core.Polynomial.Reasoning.html" class="Module">Tactic.RingSolver.Core.Polynomial.Reasoning</a>
 
-<a id="93944" class="Comment">-- An implementation of the ring solver that requires you to manually</a>
-<a id="94014" class="Comment">-- pass the equation you wish to solve.</a>
-<a id="94054" class="Keyword">import</a> <a id="94061" href="Tactic.RingSolver.NonReflective.html" class="Module">Tactic.RingSolver.NonReflective</a>
+<a id="94000" class="Comment">-- &quot;Evaluating&quot; a polynomial, using Horner&#39;s method.</a>
+<a id="94053" class="Keyword">import</a> <a id="94060" href="Tactic.RingSolver.Core.Polynomial.Semantics.html" class="Module">Tactic.RingSolver.Core.Polynomial.Semantics</a>
 
-<a id="94094" class="Comment">-- Levenshtein distance for Strings</a>
-<a id="94130" class="Comment">-- We include both the case sensitive and insensitive versions.</a>
-<a id="94194" class="Keyword">import</a> <a id="94201" href="Text.Distance.Levenshtein.html" class="Module">Text.Distance.Levenshtein</a>
+<a id="94105" class="Comment">-- An implementation of the ring solver that requires you to manually</a>
+<a id="94175" class="Comment">-- pass the equation you wish to solve.</a>
+<a id="94215" class="Keyword">import</a> <a id="94222" href="Tactic.RingSolver.NonReflective.html" class="Module">Tactic.RingSolver.NonReflective</a>
 
-<a id="94228" class="Comment">-- Format strings for Printf and Scanf</a>
-<a id="94267" class="Keyword">import</a> <a id="94274" href="Text.Format.html" class="Module">Text.Format</a>
+<a id="94255" class="Comment">-- Levenshtein distance for Strings</a>
+<a id="94291" class="Comment">-- We include both the case sensitive and insensitive versions.</a>
+<a id="94355" class="Keyword">import</a> <a id="94362" href="Text.Distance.Levenshtein.html" class="Module">Text.Distance.Levenshtein</a>
 
-<a id="94287" class="Comment">-- Format strings for Printf and Scanf</a>
-<a id="94326" class="Keyword">import</a> <a id="94333" href="Text.Format.Generic.html" class="Module">Text.Format.Generic</a>
+<a id="94389" class="Comment">-- Format strings for Printf and Scanf</a>
+<a id="94428" class="Keyword">import</a> <a id="94435" href="Text.Format.html" class="Module">Text.Format</a>
 
-<a id="94354" class="Comment">-- Printf</a>
-<a id="94364" class="Keyword">import</a> <a id="94371" href="Text.Printf.html" class="Module">Text.Printf</a>
+<a id="94448" class="Comment">-- Format strings for Printf and Scanf</a>
+<a id="94487" class="Keyword">import</a> <a id="94494" href="Text.Format.Generic.html" class="Module">Text.Format.Generic</a>
 
-<a id="94384" class="Comment">-- Generic printf function.</a>
-<a id="94412" class="Keyword">import</a> <a id="94419" href="Text.Printf.Generic.html" class="Module">Text.Printf.Generic</a>
+<a id="94515" class="Comment">-- Printf</a>
+<a id="94525" class="Keyword">import</a> <a id="94532" href="Text.Printf.html" class="Module">Text.Printf</a>
 
-<a id="94440" class="Comment">-- Regular expressions</a>
-<a id="94463" class="Keyword">import</a> <a id="94470" href="Text.Regex.html" class="Module">Text.Regex</a>
+<a id="94545" class="Comment">-- Generic printf function.</a>
+<a id="94573" class="Keyword">import</a> <a id="94580" href="Text.Printf.Generic.html" class="Module">Text.Printf.Generic</a>
 
-<a id="94482" class="Comment">-- Regular expressions: basic types and semantics</a>
-<a id="94532" class="Keyword">import</a> <a id="94539" href="Text.Regex.Base.html" class="Module">Text.Regex.Base</a>
+<a id="94601" class="Comment">-- Regular expressions</a>
+<a id="94624" class="Keyword">import</a> <a id="94631" href="Text.Regex.html" class="Module">Text.Regex</a>
 
-<a id="94556" class="Comment">-- Regular expressions: Brzozowski derivative</a>
-<a id="94602" class="Keyword">import</a> <a id="94609" href="Text.Regex.Derivative.Brzozowski.html" class="Module">Text.Regex.Derivative.Brzozowski</a>
+<a id="94643" class="Comment">-- Regular expressions: basic types and semantics</a>
+<a id="94693" class="Keyword">import</a> <a id="94700" href="Text.Regex.Base.html" class="Module">Text.Regex.Base</a>
 
-<a id="94643" class="Comment">-- Properties of regular expressions and their semantics</a>
-<a id="94700" class="Keyword">import</a> <a id="94707" href="Text.Regex.Properties.html" class="Module">Text.Regex.Properties</a>
+<a id="94717" class="Comment">-- Regular expressions: Brzozowski derivative</a>
+<a id="94763" class="Keyword">import</a> <a id="94770" href="Text.Regex.Derivative.Brzozowski.html" class="Module">Text.Regex.Derivative.Brzozowski</a>
 
-<a id="94730" class="Comment">-- Regular expressions: search algorithms</a>
-<a id="94772" class="Keyword">import</a> <a id="94779" href="Text.Regex.Search.html" class="Module">Text.Regex.Search</a>
+<a id="94804" class="Comment">-- Properties of regular expressions and their semantics</a>
+<a id="94861" class="Keyword">import</a> <a id="94868" href="Text.Regex.Properties.html" class="Module">Text.Regex.Properties</a>
 
-<a id="94798" class="Comment">-- Regular expressions: smart constructors</a>
-<a id="94841" class="Comment">-- Computing the Brzozowski derivative of a regular expression may lead</a>
-<a id="94913" class="Comment">-- to a blow-up in the size of the expression. To keep it tractable it</a>
-<a id="94984" class="Comment">-- is crucial to use smart constructors.</a>
-<a id="95025" class="Keyword">import</a> <a id="95032" href="Text.Regex.SmartConstructors.html" class="Module">Text.Regex.SmartConstructors</a>
+<a id="94891" class="Comment">-- Regular expressions: search algorithms</a>
+<a id="94933" class="Keyword">import</a> <a id="94940" href="Text.Regex.Search.html" class="Module">Text.Regex.Search</a>
 
-<a id="95062" class="Comment">-- Regular expressions acting on strings</a>
-<a id="95103" class="Keyword">import</a> <a id="95110" href="Text.Regex.String.html" class="Module">Text.Regex.String</a>
+<a id="94959" class="Comment">-- Regular expressions: smart constructors</a>
+<a id="95002" class="Comment">-- Computing the Brzozowski derivative of a regular expression may lead</a>
+<a id="95074" class="Comment">-- to a blow-up in the size of the expression. To keep it tractable it</a>
+<a id="95145" class="Comment">-- is crucial to use smart constructors.</a>
+<a id="95186" class="Keyword">import</a> <a id="95193" href="Text.Regex.SmartConstructors.html" class="Module">Text.Regex.SmartConstructors</a>
 
-<a id="95129" class="Comment">-- Fancy display functions for List-based tables</a>
-<a id="95178" class="Keyword">import</a> <a id="95185" href="Text.Tabular.Base.html" class="Module">Text.Tabular.Base</a>
+<a id="95223" class="Comment">-- Regular expressions acting on strings</a>
+<a id="95264" class="Keyword">import</a> <a id="95271" href="Text.Regex.String.html" class="Module">Text.Regex.String</a>
 
-<a id="95204" class="Comment">-- Fancy display functions for List-based tables</a>
-<a id="95253" class="Keyword">import</a> <a id="95260" href="Text.Tabular.List.html" class="Module">Text.Tabular.List</a>
+<a id="95290" class="Comment">-- Fancy display functions for List-based tables</a>
+<a id="95339" class="Keyword">import</a> <a id="95346" href="Text.Tabular.Base.html" class="Module">Text.Tabular.Base</a>
 
-<a id="95279" class="Comment">-- Fancy display functions for Vec-based tables</a>
-<a id="95327" class="Keyword">import</a> <a id="95334" href="Text.Tabular.Vec.html" class="Module">Text.Tabular.Vec</a>
+<a id="95365" class="Comment">-- Fancy display functions for List-based tables</a>
+<a id="95414" class="Keyword">import</a> <a id="95421" href="Text.Tabular.List.html" class="Module">Text.Tabular.List</a>
+
+<a id="95440" class="Comment">-- Fancy display functions for Vec-based tables</a>
+<a id="95488" class="Keyword">import</a> <a id="95495" href="Text.Tabular.Vec.html" class="Module">Text.Tabular.Vec</a>
 
 </pre></body></html>
