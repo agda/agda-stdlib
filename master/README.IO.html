@@ -84,9 +84,9 @@
 <a id="2937" class="Comment">-- cat the content of a finite file</a>
 <a id="cat"></a><a id="2973" href="README.IO.html#2973" class="Function">cat</a> <a id="2977" class="Symbol">:</a> <a id="2979" href="Agda.Builtin.String.html#352" class="Postulate">String</a> <a id="2986" class="Symbol">→</a> <a id="2988" href="IO.Base.html#1296" class="Datatype">IO</a> <a id="2991" class="Symbol">_</a>
 <a id="2993" href="README.IO.html#2973" class="Function">cat</a> <a id="2997" href="README.IO.html#2997" class="Bound">fp</a> <a id="3000" class="Symbol">=</a> <a id="3002" class="Keyword">do</a>
-  <a id="3007" href="README.IO.html#3007" class="Bound">content</a> <a id="3015" href="IO.Base.html#2200" class="Function Operator">←</a> <a id="3017" href="IO.html#2913" class="Function">readFiniteFile</a> <a id="3032" href="README.IO.html#2997" class="Bound">fp</a>
+  <a id="3007" href="README.IO.html#3007" class="Bound">content</a> <a id="3015" href="IO.Base.html#2200" class="Function Operator">←</a> <a id="3017" href="IO.html#2977" class="Function">readFiniteFile</a> <a id="3032" href="README.IO.html#2997" class="Bound">fp</a>
   <a id="3037" class="Keyword">let</a> <a id="3041" href="README.IO.html#3041" class="Bound">ls</a> <a id="3044" class="Symbol">=</a> <a id="3046" href="Data.String.Base.html#5221" class="Function">lines</a> <a id="3052" href="README.IO.html#3007" class="Bound">content</a>
-  <a id="3062" href="IO.html#2157" class="Function">List.mapM′</a> <a id="3073" href="IO.Finite.html#1691" class="Function">putStrLn</a> <a id="3082" href="README.IO.html#3041" class="Bound">ls</a>
+  <a id="3062" href="IO.html#2221" class="Function">List.mapM′</a> <a id="3073" href="IO.Finite.html#1691" class="Function">putStrLn</a> <a id="3082" href="README.IO.html#3041" class="Bound">ls</a>
 
 <a id="3086" class="Comment">------------------------------------------------------------------------</a>
 <a id="3159" class="Comment">-- TOP-LEVEL LOOP</a>
