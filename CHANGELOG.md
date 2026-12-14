@@ -256,6 +256,9 @@ Minor improvements
 * The definitions in `Relation.Binary.Construct.Union` have been made more
   `Level`-polymorphic.
 
+* In `Induction.WellFoudned`, the final parameter of `Acc` has been changed to
+  an index.
+
 Deprecated modules
 ------------------
 
