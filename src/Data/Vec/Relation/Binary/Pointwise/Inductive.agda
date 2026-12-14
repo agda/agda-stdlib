@@ -139,7 +139,7 @@ module _ {_∼_ : Rel A ℓ} where
                      IsDecEquivalence (Pointwise _∼_ {n})
   isDecEquivalence decEquiv n = record
     { isEquivalence = isEquivalence Eq.isEquivalence n
-    ; _≟_           = decidable Eq._≈?_
+    ; _≈?_          = decidable Eq._≈?_
     } where module Eq = IsDecEquivalence decEquiv
 
 ------------------------------------------------------------------------
@@ -317,3 +317,9 @@ Pointwise-≡⇒≡ (≡.refl ∷ xs∼ys) = ≡.cong (_ ∷_) (Pointwise-≡⇒
 
 Pointwise-≡↔≡ : ∀ {n} {xs ys : Vec A n} → Pointwise _≡_ xs ys ⇔ xs ≡ ys
 Pointwise-≡↔≡ = mk⇔ Pointwise-≡⇒≡ ≡⇒Pointwise-≡
+
+-- if two relations P and Q are antisymmetric with respect to _≡_, then so are
+-- Pointwise P and Pointwise Q.
+antisym-≡ : ∀ {P : Rel A ℓ₁} {Q : Rel A ℓ₂} {n}
+          → Antisym P Q _≡_ → Antisym (Pointwise P {n}) (Pointwise Q {n}) _≡_
+antisym-≡ asym ps qs = Pointwise-≡⇒≡ (antisym asym ps qs)

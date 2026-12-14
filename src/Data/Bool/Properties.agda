@@ -8,7 +8,7 @@
 
 module Data.Bool.Properties where
 open import Algebra.Bundles
-  using (Magma; Semigroup; Band; CommutativeMonoid
+  using (Magma; Semigroup; Band; Monoid; CommutativeMonoid
         ; IdempotentCommutativeMonoid; CommutativeSemiring; CommutativeRing)
 open import Algebra.Lattice.Bundles
   using (Lattice; DistributiveLattice; BooleanAlgebra; Semilattice)
@@ -139,7 +139,7 @@ true  ≤? true  = yes b≤b
 ≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
 ≤-isDecTotalOrder = record
   { isTotalOrder = ≤-isTotalOrder
-  ; _≟_          = _≡?_
+  ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
 
@@ -199,7 +199,7 @@ false <? true  = yes f<t
 true  <? _     = no  (λ())
 
 <-resp₂-≡ : _<_ Respects₂ _≡_
-<-resp₂-≡ = subst (_ <_) , subst (_< _)
+<-resp₂-≡ = subst (_< _) , subst (_ <_)
 
 <-irrelevant : Irrelevant _<_
 <-irrelevant f<t f<t = refl
@@ -346,6 +346,11 @@ true  <? _     = no  (λ())
 ∨-isMonoid = record
   { isSemigroup = ∨-isSemigroup
   ; identity = ∨-identity
+  }
+
+∨-monoid : Monoid 0ℓ 0ℓ
+∨-monoid = record
+  { isMonoid = ∨-isMonoid
   }
 
 ∨-isCommutativeMonoid : IsCommutativeMonoid _∨_ false
@@ -518,6 +523,11 @@ true  <? _     = no  (λ())
 ∧-isMonoid = record
   { isSemigroup = ∧-isSemigroup
   ; identity = ∧-identity
+  }
+
+∧-monoid : Monoid 0ℓ 0ℓ
+∧-monoid = record
+  { isMonoid = ∧-isMonoid
   }
 
 ∧-isCommutativeMonoid : IsCommutativeMonoid _∧_ true
@@ -889,11 +899,11 @@ push-function-into-if = if-float
 Please use if-float instead."
 #-}
 
--- Version 2.4
+-- Version 3.0
 
 infix 4 _≟_
 _≟_ = _≡?_
 {-# WARNING_ON_USAGE _≟_
-"Warning: _≟_ was deprecated in v2.4.
+"Warning: _≟_ was deprecated in v3.0.
 Please use _≡?_ instead."
 #-}

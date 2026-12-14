@@ -9,20 +9,21 @@
 
 module Data.Rational.Unnormalised.Properties where
 
+open import Algebra.Apartness.Consequences
+open import Algebra.Apartness.Definitions
+open import Algebra.Apartness
+  using (IsHeytingCommutativeRing; IsHeytingField
+        ; HeytingCommutativeRing; HeytingField)
+open import Algebra.Bundles
 open import Algebra.Definitions
 open import Algebra.Structures
   using (IsMagma; IsSemigroup; IsBand; IsSelectiveMagma; IsMonoid
         ; IsCommutativeMonoid; IsGroup; IsAbelianGroup; IsRing
         ; IsCommutativeRing)
-open import Algebra.Bundles
-open import Algebra.Apartness
-  using (IsHeytingCommutativeRing; IsHeytingField
-        ; HeytingCommutativeRing; HeytingField)
 open import Algebra.Lattice
-  using (IsLattice; IsDistributiveLattice; IsSemilattice
-        ; Semilattice; Lattice; DistributiveLattice; RawLattice)
+  using (IsSemilattice; IsLattice; IsDistributiveLattice
+        ; RawLattice; Semilattice; Lattice; DistributiveLattice)
 import Algebra.Consequences.Setoid as Consequences
-open import Algebra.Consequences.Propositional
 open import Algebra.Construct.NaturalChoice.Base
   using (MaxOperator; MinOperator)
 import Algebra.Construct.NaturalChoice.MinMaxOp as MinMaxOp
@@ -43,26 +44,31 @@ import Data.Sign as Sign
 open import Function.Base using (_on_; _$_; _∘_; flip)
 open import Level using (0ℓ)
 open import Relation.Nullary.Decidable.Core as Dec using (yes; no)
-open import Relation.Nullary.Negation.Core using (¬_; contradiction)
+open import Relation.Nullary.Negation.Core
+  using (¬_; contradiction; contraposition)
 open import Relation.Binary.Core using (_⇒_; _Preserves_⟶_; _Preserves₂_⟶_⟶_)
 open import Relation.Binary.Bundles
   using (Setoid; DecSetoid; Preorder; TotalPreorder; Poset; TotalOrder
         ; DecTotalOrder; StrictPartialOrder; StrictTotalOrder; DenseLinearOrder)
 open import Relation.Binary.Structures
-  using (IsEquivalence; IsDecEquivalence; IsApartnessRelation; IsTotalPreorder
-        ; IsPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder
+  using (IsEquivalence; IsDecEquivalence; IsApartnessRelation; IsTightApartnessRelation
+        ; IsPreorder; IsTotalPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder
         ; IsStrictPartialOrder; IsStrictTotalOrder; IsDenseLinearOrder)
 open import Relation.Binary.Definitions
   using (Reflexive; Symmetric; Transitive; Cotransitive; Tight; Decidable
         ; Antisymmetric; Asymmetric; Dense; Total; Trans; Trichotomous
         ; Irreflexive; Irrelevant; _Respectsˡ_; _Respectsʳ_; _Respects₂_
         ; tri≈; tri<; tri>; Monotonic₁; LeftMonotonic; RightMonotonic; Monotonic₂)
-import Relation.Binary.Consequences as BC
+import Relation.Binary.Consequences as Binary
 open import Relation.Binary.PropositionalEquality
+import Relation.Binary.Properties.Setoid as SetoidProperties
+import Relation.Binary.Properties.DecSetoid as DecSetoidProperties
 import Relation.Binary.Properties.Poset as PosetProperties
 import Relation.Binary.Reasoning.Setoid as ≈-Reasoning
 open import Relation.Binary.Reasoning.Syntax
+import Relation.Unary as U
 
+open import Algebra.Consequences.Propositional {A = ℚᵘ}
 open import Algebra.Properties.CommutativeSemigroup ℤ.*-commutativeSemigroup
 
 private
@@ -125,18 +131,6 @@ p ≃? q = Dec.map′ *≡* drop-*≡* (↥ p ℤ.* ↧ q ℤ.≡? ↥ q ℤ.* �
 0≄1 : 0ℚᵘ ≄ 1ℚᵘ
 0≄1 = Dec.from-no (0ℚᵘ ≃? 1ℚᵘ)
 
-≃-≄-irreflexive : Irreflexive _≃_ _≄_
-≃-≄-irreflexive x≃y x≄y = x≄y x≃y
-
-≄-symmetric : Symmetric _≄_
-≄-symmetric x≄y y≃x = x≄y (≃-sym y≃x)
-
-≄-cotransitive : Cotransitive _≄_
-≄-cotransitive {x} {y} x≄y z with x ≃? z | z ≃? y
-... | no  x≄z | _       = inj₁ x≄z
-... | yes _   | no z≄y  = inj₂ z≄y
-... | yes x≃z | yes z≃y = contradiction (≃-trans x≃z z≃y) x≄y
-
 ≃-isEquivalence : IsEquivalence _≃_
 ≃-isEquivalence = record
   { refl  = ≃-refl
@@ -147,19 +141,8 @@ p ≃? q = Dec.map′ *≡* drop-*≡* (↥ p ℤ.* ↧ q ℤ.≡? ↥ q ℤ.* �
 ≃-isDecEquivalence : IsDecEquivalence _≃_
 ≃-isDecEquivalence = record
   { isEquivalence = ≃-isEquivalence
-  ; _≟_           = _≃?_
+  ; _≈?_          = _≃?_
   }
-
-≄-isApartnessRelation : IsApartnessRelation _≃_ _≄_
-≄-isApartnessRelation = record
-  { irrefl  = ≃-≄-irreflexive
-  ; sym     = ≄-symmetric
-  ; cotrans = ≄-cotransitive
-  }
-
-≄-tight : Tight _≃_ _≄_
-proj₁ (≄-tight p q) ¬p≄q = Dec.decidable-stable (p ≃? q) ¬p≄q
-proj₂ (≄-tight p q) p≃q p≄q = p≄q p≃q
 
 ≃-setoid : Setoid 0ℓ 0ℓ
 ≃-setoid = record
@@ -170,6 +153,22 @@ proj₂ (≄-tight p q) p≃q p≄q = p≄q p≃q
 ≃-decSetoid = record
   { isDecEquivalence = ≃-isDecEquivalence
   }
+
+open SetoidProperties ≃-setoid public
+  renaming
+  ( ≉-sym to ≄-symmetric
+  ; ≉-irrefl to ≃-≄-irreflexive
+  )
+
+open DecSetoidProperties ≃-decSetoid public
+  renaming
+  ( ≉-cotrans to ≄-cotransitive
+  ; ≉-tight to ≄-tight
+  ; ≉-isApartnessRelation to ≄-isApartnessRelation
+  ; ≉-apartnessRelation to ≄-ApartnessRelation
+  ; ≉-isTightApartnessRelation to ≄-isTightApartnessRelation
+  ; ≉-tightApartnessRelation to ≄-tightApartnessRelation
+  )
 
 module ≃-Reasoning = ≈-Reasoning ≃-setoid
 
@@ -282,7 +281,7 @@ drop-*≤* (*≤* pq≤qp) = pq≤qp
 ≤-respʳ-≃ x≈y z≤x = ≤-trans z≤x (≤-reflexive x≈y)
 
 ≤-resp₂-≃ : _≤_ Respects₂ _≃_
-≤-resp₂-≃ = ≤-respʳ-≃ , ≤-respˡ-≃
+≤-resp₂-≃ = ≤-respˡ-≃ , ≤-respʳ-≃
 
 infix 4 _≤?_ _≥?_
 
@@ -326,7 +325,7 @@ _≥?_ = flip _≤?_
 ≤-isDecTotalOrder : IsDecTotalOrder _≃_ _≤_
 ≤-isDecTotalOrder = record
   { isTotalOrder = ≤-isTotalOrder
-  ; _≟_          = _≃?_
+  ; _≈?_         = _≃?_
   ; _≤?_         = _≤?_
   }
 
@@ -391,10 +390,10 @@ _≥?_ = flip _≤?_
 -- Other properties of _≤_
 
 mono⇒cong : ∀ {f} → Monotonic₁ _≤_ _≤_ f → Congruent₁ _≃_ f
-mono⇒cong = BC.mono⇒cong _≃_ _≃_ ≃-sym ≤-reflexive ≤-antisym
+mono⇒cong = Binary.mono⇒cong _≃_ _≃_ ≃-sym ≤-reflexive ≤-antisym
 
 antimono⇒cong : ∀ {f} → Monotonic₁ _≤_ _≥_ f → Congruent₁ _≃_ f
-antimono⇒cong = BC.antimono⇒cong _≃_ _≃_ ≃-sym ≤-reflexive ≤-antisym
+antimono⇒cong = Binary.antimono⇒cong _≃_ _≃_ ≃-sym ≤-reflexive ≤-antisym
 
 ------------------------------------------------------------------------
 -- Properties of _≤ᵇ_
@@ -566,7 +565,7 @@ _>?_ = flip _<?_
   $ neg-mono-< (<-respʳ-≃ (-‿cong q≃r) (neg-mono-< q<p))
 
 <-resp-≃ : _<_ Respects₂ _≃_
-<-resp-≃ = <-respʳ-≃ , <-respˡ-≃
+<-resp-≃ = <-respˡ-≃ , <-respʳ-≃
 
 ------------------------------------------------------------------------
 -- Structures
@@ -576,7 +575,7 @@ _>?_ = flip _<?_
   { isEquivalence = isEquivalence
   ; irrefl        = <-irrefl-≡
   ; trans         = <-trans
-  ; <-resp-≈      = subst (_ <_) , subst (_< _)
+  ; <-resp-≈      = subst (_< _) , subst (_ <_)
   }
 
 <-isStrictPartialOrder : IsStrictPartialOrder _≃_ _<_
@@ -657,15 +656,39 @@ module ≤-Reasoning where
 ------------------------------------------------------------------------
 -- Properties of sign predicates
 
+positive? : U.Decidable Positive
+positive? p = ℤ.positive? (↥ p)
+
+positive-irrelevant : U.Irrelevant Positive
+positive-irrelevant = ℤ.positive-irrelevant
+
 positive⁻¹ : ∀ p → .{{Positive p}} → p > 0ℚᵘ
 positive⁻¹ (mkℚᵘ +[1+ n ] _) = *<* (ℤ.+<+ ℕ.z<s)
+
+nonNegative? : U.Decidable NonNegative
+nonNegative? p = ℤ.nonNegative? (↥ p)
+
+nonNegative-irrelevant : U.Irrelevant NonNegative
+nonNegative-irrelevant = ℤ.nonNegative-irrelevant
 
 nonNegative⁻¹ : ∀ p → .{{NonNegative p}} → p ≥ 0ℚᵘ
 nonNegative⁻¹ (mkℚᵘ +0       _) = *≤* (ℤ.+≤+ ℕ.z≤n)
 nonNegative⁻¹ (mkℚᵘ +[1+ n ] _) = *≤* (ℤ.+≤+ ℕ.z≤n)
 
+negative? : U.Decidable Negative
+negative? p = ℤ.negative? (↥ p)
+
+negative-irrelevant : U.Irrelevant Negative
+negative-irrelevant = ℤ.negative-irrelevant
+
 negative⁻¹ : ∀ p → .{{Negative p}} → p < 0ℚᵘ
 negative⁻¹ (mkℚᵘ -[1+ n ] _) = *<* ℤ.-<+
+
+nonPositive? : U.Decidable NonPositive
+nonPositive? p = ℤ.nonPositive? (↥ p)
+
+nonPositive-irrelevant : U.Irrelevant NonPositive
+nonPositive-irrelevant = ℤ.nonPositive-irrelevant
 
 nonPositive⁻¹ : ∀ p → .{{NonPositive p}} → p ≤ 0ℚᵘ
 nonPositive⁻¹ (mkℚᵘ +0       _) = *≤* (ℤ.+≤+ ℕ.z≤n)
@@ -780,7 +803,7 @@ neg⇒nonZero (mkℚᵘ (-[1+ _ ]) _) = _
 +-identityˡ p = ≃-reflexive (+-identityˡ-≡ p)
 
 +-identityʳ-≡ : RightIdentity _≡_ 0ℚᵘ _+_
-+-identityʳ-≡ = comm∧idˡ⇒idʳ +-comm-≡ {e = 0ℚᵘ} +-identityˡ-≡
++-identityʳ-≡ = comm∧idˡ⇒idʳ +-comm-≡ +-identityˡ-≡
 
 +-identityʳ : RightIdentity _≃_ 0ℚᵘ _+_
 +-identityʳ p = ≃-reflexive (+-identityʳ-≡ p)
@@ -808,8 +831,8 @@ neg⇒nonZero (mkℚᵘ (-[1+ _ ]) _) = _
 +-inverse : Inverse _≃_ 0ℚᵘ -_ _+_
 +-inverse = +-inverseˡ , +-inverseʳ
 
-+-cancelˡ : ∀ {r p q} → r + p ≃ r + q → p ≃ q
-+-cancelˡ {r} {p} {q} r+p≃r+q = begin-equality
++-cancelˡ : LeftCancellative _≃_ _+_
++-cancelˡ r p q r+p≃r+q = begin-equality
   p            ≃⟨ +-identityʳ p ⟨
   p + 0ℚᵘ      ≃⟨ +-congʳ p (+-inverseʳ r) ⟨
   p + (r - r)  ≃⟨ +-assoc p r (- r) ⟨
@@ -821,15 +844,26 @@ neg⇒nonZero (mkℚᵘ (-[1+ _ ]) _) = _
   q + 0ℚᵘ      ≃⟨ +-identityʳ q ⟩
   q            ∎ where open ≤-Reasoning
 
-+-cancelʳ : ∀ {r p q} → p + r ≃ q + r → p ≃ q
-+-cancelʳ {r} {p} {q} p+r≃q+r = +-cancelˡ {r} $ begin-equality
-  r + p ≃⟨ +-comm r p ⟩
-  p + r ≃⟨ p+r≃q+r ⟩
-  q + r ≃⟨ +-comm q r ⟩
-  r + q ∎ where open ≤-Reasoning
++-cancelʳ : RightCancellative _≃_ _+_
++-cancelʳ = Consequences.comm∧cancelˡ⇒cancelʳ ≃-setoid +-comm +-cancelˡ
 
 p+p≃0⇒p≃0 : ∀ p → p + p ≃ 0ℚᵘ → p ≃ 0ℚᵘ
 p+p≃0⇒p≃0 (mkℚᵘ ℤ.+0 _) (*≡* _) = *≡* refl
+
+-- Apartness
+
++-stronglyCongruentˡ : ∀ p → StronglyCongruent₁ _≄_ (p +_)
++-stronglyCongruentˡ p = contraposition (+-congʳ p)
+
++-stronglyCongruentʳ : ∀ r → StronglyCongruent₁ _≄_ (_+ r)
++-stronglyCongruentʳ r = contraposition (+-congˡ r)
+
++-stronglyCongruent : StronglyCongruent₂ _≄_ _+_
++-stronglyCongruent = +-stronglyCongruentˡ , +-stronglyCongruentʳ
+
++-stronglyExtensional : StronglyExtensional _≄_ _+_
++-stronglyExtensional =
+  cotransitive∧congruent⇒extensional _≄_ ≄-cotransitive +-stronglyCongruent
 
 ------------------------------------------------------------------------
 -- Properties of _+_ and -_
@@ -879,7 +913,7 @@ private
 
 +-mono-≤ : Monotonic₂ _≤_ _≤_ _≤_ _+_
 +-mono-≤ =
-  BC.monoˡ∧monoʳ⇒mono₂ _≤_ _≤_ _≤_ ≤-trans +-monoʳ-≤ +-monoˡ-≤
+  Binary.monoˡ∧monoʳ⇒mono₂ _≤_ _≤_ _≤_ ≤-trans +-monoʳ-≤ +-monoˡ-≤
 
 p≤q⇒p≤r+q : ∀ r .{{_ : NonNegative r}} → p ≤ q → p ≤ r + q
 p≤q⇒p≤r+q {p} {q} r p≤q = subst (_≤ r + q) (+-identityˡ-≡ p) (+-mono-≤ (nonNegative⁻¹ r) p≤q)
@@ -1229,6 +1263,21 @@ p*q≢0⇒q≢0 {p} {q} pq≄0 q≃0 = pq≄0 $ begin-equality
   0ℚᵘ     ∎
   where open ≤-Reasoning
 
+-- Apartness
+
+*-stronglyCongruentˡ : ∀ p → StronglyCongruent₁ _≄_ (p *_)
+*-stronglyCongruentˡ p = contraposition (*-congˡ {x = p})
+
+*-stronglyCongruentʳ : ∀ r → StronglyCongruent₁ _≄_ (_* r)
+*-stronglyCongruentʳ r = contraposition (*-congʳ {x = r})
+
+*-stronglyCongruent : StronglyCongruent₂ _≄_ _*_
+*-stronglyCongruent = *-stronglyCongruentˡ , *-stronglyCongruentʳ
+
+*-stronglyExtensional : StronglyExtensional _≄_ _*_
+*-stronglyExtensional =
+  cotransitive∧congruent⇒extensional _≄_ ≄-cotransitive *-stronglyCongruent
+
 ------------------------------------------------------------------------
 -- Properties of _*_ and -_
 
@@ -1452,15 +1501,16 @@ nonNeg*nonNeg⇒nonNeg p q = nonNegative
 +-*-isHeytingCommutativeRing : IsHeytingCommutativeRing _≃_ _≄_ _+_ _*_ -_ 0ℚᵘ 1ℚᵘ
 +-*-isHeytingCommutativeRing = record
   { isCommutativeRing   = +-*-isCommutativeRing
-  ; isApartnessRelation = ≄-isApartnessRelation
-  ; #⇒invertible        = ≄⇒invertible
-  ; invertible⇒#        = invertible⇒≄
+  ; isTightApartnessRelation = ≄-isTightApartnessRelation
+  ; +-stronglyExtensional = +-stronglyExtensional
+  ; *-stronglyExtensional = *-stronglyExtensional
   }
 
 +-*-isHeytingField : IsHeytingField _≃_ _≄_ _+_ _*_ -_ 0ℚᵘ 1ℚᵘ
 +-*-isHeytingField = record
   { isHeytingCommutativeRing = +-*-isHeytingCommutativeRing
-  ; tight                    = ≄-tight
+  ; #⇒invertible        = ≄⇒invertible
+  ; invertible⇒#        = invertible⇒≄
   }
 
 ------------------------------------------------------------------------
@@ -1944,14 +1994,6 @@ pos⊔pos⇒pos p q = positive (⊔-mono-< (positive⁻¹ p) (positive⁻¹ q))
 ------------------------------------------------------------------------
 -- Please use the new names as continuing support for the old names is
 -- not guaranteed.
-
--- Version 1.5
-
-neg-mono-<-> = neg-mono-<
-{-# WARNING_ON_USAGE neg-mono-<->
-"Warning: neg-mono-<-> was deprecated in v1.5.
-Please use neg-mono-< instead."
-#-}
 
 -- Version 2.0
 

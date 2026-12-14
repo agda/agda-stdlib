@@ -14,6 +14,7 @@ open import Algebra.Construct.NaturalChoice.Base
 import Algebra.Construct.NaturalChoice.MinMaxOp as MinMaxOp
 import Algebra.Lattice.Construct.NaturalChoice.MinMaxOp as LatticeMinMaxOp
 open import Data.Bool.Base using (T; true; false)
+open import Data.Bool.Properties using (T-irrelevant)
 open import Data.Integer.Base renaming (suc to sucℤ)
 open import Data.Integer.Properties.NatLemmas
 open import Data.Nat.Base as ℕ
@@ -43,9 +44,10 @@ open import Relation.Nullary.Decidable.Core using (yes; no)
 import Relation.Nullary.Reflects as Reflects
 open import Relation.Nullary.Negation.Core using (¬_; contradiction)
 import Relation.Nullary.Decidable as Dec
+import Relation.Unary as U
 
 open import Algebra.Definitions {A = ℤ} _≡_
-open import Algebra.Consequences.Propositional
+open import Algebra.Consequences.Propositional {A = ℤ}
   using (comm∧idˡ⇒idʳ; comm∧invˡ⇒invʳ; comm∧zeˡ⇒zeʳ; comm∧distrʳ⇒distrˡ)
 open import Algebra.Structures {A = ℤ} _≡_
 module ℤtoℕ = Morphism.Definitions ℤ ℕ _≡_
@@ -82,6 +84,34 @@ _≡?_ : DecidableEquality ℤ
 
 ≡-decSetoid : DecSetoid 0ℓ 0ℓ
 ≡-decSetoid = decSetoid _≡?_
+
+------------------------------------------------------------------------
+-- Properties of Positive/NonPositive/Negative/NonNegative
+------------------------------------------------------------------------
+
+positive? : U.Decidable Positive
+positive? i = Dec.map′ Positive.constructor Positive.pos (Dec.T? (0ℤ <ᵇ i))
+
+positive-irrelevant : U.Irrelevant Positive
+positive-irrelevant _ _ = cong Positive.constructor (T-irrelevant _ _)
+
+nonPositive? : U.Decidable NonPositive
+nonPositive? i = Dec.map′ NonPositive.constructor NonPositive.nonPos (Dec.T? (i ≤ᵇ 0ℤ))
+
+nonPositive-irrelevant : U.Irrelevant NonPositive
+nonPositive-irrelevant _ _ = cong NonPositive.constructor (T-irrelevant _ _)
+
+negative? : U.Decidable Negative
+negative? i = Dec.map′ Negative.constructor Negative.neg (Dec.T? (i <ᵇ 0ℤ))
+
+negative-irrelevant : U.Irrelevant Negative
+negative-irrelevant _ _ = cong Negative.constructor (T-irrelevant _ _)
+
+nonNegative? : U.Decidable NonNegative
+nonNegative? i = Dec.map′ NonNegative.constructor NonNegative.nonNeg (Dec.T? (0ℤ ≤ᵇ i))
+
+nonNegative-irrelevant : U.Irrelevant NonNegative
+nonNegative-irrelevant _ _ = cong NonNegative.constructor (T-irrelevant _ _)
 
 ------------------------------------------------------------------------
 -- Properties of _≤_
@@ -162,7 +192,7 @@ _≤?_ : Decidable _≤_
 ≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
 ≤-isDecTotalOrder = record
   { isTotalOrder = ≤-isTotalOrder
-  ; _≟_          = _≡?_
+  ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
 
@@ -344,7 +374,7 @@ _<?_ : Decidable _<_
   { isEquivalence = isEquivalence
   ; irrefl        = <-irrefl
   ; trans         = <-trans
-  ; <-resp-≈      = subst (_ <_) , subst (_< _)
+  ; <-resp-≈      = subst (_< _) , subst (_ <_)
   }
 
 <-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
@@ -2068,107 +2098,6 @@ neg-distrib-⊓-⊔ = antimono-<-distrib-⊓ -_ neg-mono-<
 -- Please use the new names as continuing support for the old names is
 -- not guaranteed.
 
--- Version 1.5
-
-neg-mono-<-> = neg-mono-<
-{-# WARNING_ON_USAGE neg-mono-<->
-"Warning: neg-mono-<-> was deprecated in v1.5.
-Please use neg-mono-< instead."
-#-}
-
-neg-mono-≤-≥ = neg-mono-≤
-{-# WARNING_ON_USAGE neg-mono-≤-≥
-"Warning: neg-mono-≤-≥ was deprecated in v1.5.
-Please use neg-mono-≤ instead."
-#-}
-
-*-monoʳ-≤-non-neg = *-monoʳ-≤-nonNeg
-{-# WARNING_ON_USAGE *-monoʳ-≤-non-neg
-"Warning: *-monoʳ-≤-non-neg was deprecated in v1.5.
-Please use *-monoʳ-≤-nonNeg instead."
-#-}
-
-*-monoˡ-≤-non-neg = *-monoˡ-≤-nonNeg
-{-# WARNING_ON_USAGE *-monoˡ-≤-non-neg
-"Warning: *-monoˡ-≤-non-neg deprecated in v1.5.
-Please use *-monoˡ-≤-nonNeg instead."
-#-}
-
-*-cancelˡ-<-non-neg = *-cancelˡ-<-nonNeg
-{-# WARNING_ON_USAGE *-cancelˡ-<-non-neg
-"Warning: *-cancelˡ-<-non-neg was deprecated in v1.5.
-Please use *-cancelˡ-<-nonNeg instead."
-#-}
-
-*-cancelʳ-<-non-neg = *-cancelʳ-<-nonNeg
-{-# WARNING_ON_USAGE *-cancelʳ-<-non-neg
-"Warning: *-cancelʳ-<-non-neg was deprecated in v1.5.
-Please use *-cancelʳ-<-nonNeg instead."
-#-}
-
--- Version 1.6
-
-m≤n⇒m⊓n≡m = i≤j⇒i⊓j≡i
-{-# WARNING_ON_USAGE m≤n⇒m⊓n≡m
-"Warning: m≤n⇒m⊓n≡m was deprecated in v1.6
-Please use i≤j⇒i⊓j≡i instead."
-#-}
-m⊓n≡m⇒m≤n = i⊓j≡i⇒i≤j
-{-# WARNING_ON_USAGE m⊓n≡m⇒m≤n
-"Warning: m≤n⇒m⊓n≡m was deprecated in v1.6
-Please use i⊓j≡i⇒i≤j instead."
-#-}
-m≥n⇒m⊓n≡n = i≥j⇒i⊓j≡j
-{-# WARNING_ON_USAGE m≥n⇒m⊓n≡n
-"Warning: m≥n⇒m⊓n≡n was deprecated in v1.6
-Please use i≥j⇒i⊓j≡j instead."
-#-}
-m⊓n≡n⇒m≥n = i⊓j≡j⇒j≤i
-{-# WARNING_ON_USAGE m⊓n≡n⇒m≥n
-"Warning: m⊓n≡n⇒m≥n was deprecated in v1.6
-Please use i⊓j≡j⇒j≤i instead."
-#-}
-m⊓n≤n = i⊓j≤j
-{-# WARNING_ON_USAGE m⊓n≤n
-"Warning: m⊓n≤n was deprecated in v1.6
-Please use i⊓j≤j instead."
-#-}
-m⊓n≤m = i⊓j≤i
-{-# WARNING_ON_USAGE m⊓n≤m
-"Warning: m⊓n≤m was deprecated in v1.6
-Please use i⊓j≤i instead."
-#-}
-m≤n⇒m⊔n≡n = i≤j⇒i⊔j≡j
-{-# WARNING_ON_USAGE m≤n⇒m⊔n≡n
-"Warning: m≤n⇒m⊔n≡n was deprecated in v1.6
-Please use i≤j⇒i⊔j≡j instead."
-#-}
-m⊔n≡n⇒m≤n = i⊔j≡j⇒i≤j
-{-# WARNING_ON_USAGE m⊔n≡n⇒m≤n
-"Warning: m⊔n≡n⇒m≤n was deprecated in v1.6
-Please use i⊔j≡j⇒i≤j instead."
-#-}
-m≥n⇒m⊔n≡m = i≥j⇒i⊔j≡i
-{-# WARNING_ON_USAGE m≥n⇒m⊔n≡m
-"Warning: m≥n⇒m⊔n≡m was deprecated in v1.6
-Please use i≥j⇒i⊔j≡i instead."
-#-}
-m⊔n≡m⇒m≥n = i⊔j≡i⇒j≤i
-{-# WARNING_ON_USAGE m⊔n≡m⇒m≥n
-"Warning: m⊔n≡m⇒m≥n was deprecated in v1.6
-Please use i⊔j≡i⇒j≤i instead."
-#-}
-m≤m⊔n = i≤i⊔j
-{-# WARNING_ON_USAGE m≤m⊔n
-"Warning: m≤m⊔n was deprecated in v1.6
-Please use i≤i⊔j instead."
-#-}
-n≤m⊔n = i≤j⊔i
-{-# WARNING_ON_USAGE n≤m⊔n
-"Warning: n≤m⊔n was deprecated in v1.6
-Please use i≤j⊔i instead."
-#-}
-
 -- Version 2.0
 
 +-pos-monoʳ-≤ : ∀ n → (_+_ (+ n)) Preserves _≤_ ⟶ _≤_
@@ -2396,12 +2325,11 @@ Please use +-0-isAbelianGroup instead."
 open Data.Integer.Base public
   using (*-rawMagma; *-1-rawMonoid)
 
--- Version 2.4
+-- Version 3.0
 
 infix 4 _≟_
 _≟_ = _≡?_
 {-# WARNING_ON_USAGE _≟_
-"Warning: _≟_ was deprecated in v2.4.
+"Warning: _≟_ was deprecated in v3.0.
 Please use _≡?_ instead."
 #-}
-

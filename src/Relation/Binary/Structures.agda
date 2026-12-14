@@ -65,20 +65,15 @@ record IsDecEquivalence : Set (a ⊔ ℓ) where
   infix 4 _≈?_ _≟_
   field
     isEquivalence : IsEquivalence
-    _≟_           : Decidable _≈_
+    _≈?_          : Decidable _≈_
 
   open IsEquivalence isEquivalence public
 
-  -- v2.4: establish new name for public re-export and use
-  _≈?_ = _≟_
-  -- v3.0: change field name and export old name, now deprecated
-  {-
   _≟_ = _≈?_
   {-# WARNING_ON_USAGE _≟_
   "Warning: _≟_ was deprecated in v3.0.
   Please use _≈?_ instead. "
   #-}
-  -}
 
 ------------------------------------------------------------------------
 -- Preorders
@@ -103,7 +98,7 @@ record IsPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   ≲-respʳ-≈ x≈y z∼x = trans z∼x (reflexive x≈y)
 
   ≲-resp-≈ : _≲_ Respects₂ _≈_
-  ≲-resp-≈ = ≲-respʳ-≈ , ≲-respˡ-≈
+  ≲-resp-≈ = ≲-respˡ-≈ , ≲-respʳ-≈
 
   ∼-respˡ-≈ = ≲-respˡ-≈
   {-# WARNING_ON_USAGE ∼-respˡ-≈
@@ -133,7 +128,7 @@ record IsTotalPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
 record IsDecPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
     isPreorder : IsPreorder _≲_
-    _≟_        : Decidable _≈_
+    _≈?_       : Decidable _≈_
     _≲?_       : Decidable _≲_
 
   open IsPreorder isPreorder public
@@ -144,13 +139,13 @@ record IsDecPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
     isDecEquivalence : IsDecEquivalence
     isDecEquivalence = record
       { isEquivalence = isEquivalence
-      ; _≟_           = _≟_
+      ; _≈?_          = _≈?_
       }
 
     open IsDecEquivalence isDecEquivalence public
-      hiding (_≟_)
+      hiding (_≈?_)
 
-  open Eq public using (_≈?_)
+  open Eq public using (_≟_)
 
 
 ------------------------------------------------------------------------
@@ -171,10 +166,10 @@ record IsPartialOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
 
 
 record IsDecPartialOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
-  infix 4 _≟_ _≤?_
+  infix 4 _≈?_ _≤?_
   field
     isPartialOrder : IsPartialOrder _≤_
-    _≟_            : Decidable _≈_
+    _≈?_           : Decidable _≈_
     _≤?_           : Decidable _≤_
 
   open IsPartialOrder isPartialOrder public
@@ -183,14 +178,14 @@ record IsDecPartialOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) whe
   isDecPreorder : IsDecPreorder _≤_
   isDecPreorder = record
     { isPreorder = isPreorder
-    ; _≟_  = _≟_
+    ; _≈?_ = _≈?_
     ; _≲?_ = _≤?_
     }
 
   open IsDecPreorder isDecPreorder public
     using (module Eq)
 
-  open Eq public using (_≈?_)
+  open Eq public using (_≟_)
 
 
 record IsStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
@@ -205,18 +200,18 @@ record IsStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wh
   asym : Asymmetric _<_
   asym {x} {y} = trans∧irr⇒asym Eq.refl trans irrefl {x = x} {y}
 
-  <-respʳ-≈ : _<_ Respectsʳ _≈_
-  <-respʳ-≈ = proj₁ <-resp-≈
-
   <-respˡ-≈ : _<_ Respectsˡ _≈_
-  <-respˡ-≈ = proj₂ <-resp-≈
+  <-respˡ-≈ = proj₁ <-resp-≈
+
+  <-respʳ-≈ : _<_ Respectsʳ _≈_
+  <-respʳ-≈ = proj₂ <-resp-≈
 
 
 record IsDecStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
-  infix 4 _≟_ _<?_
+  infix 4 _≈?_ _<?_
   field
     isStrictPartialOrder : IsStrictPartialOrder _<_
-    _≟_                  : Decidable _≈_
+    _≈?_                 : Decidable _≈_
     _<?_                 : Decidable _<_
 
   private
@@ -229,12 +224,12 @@ record IsDecStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂)
     isDecEquivalence : IsDecEquivalence
     isDecEquivalence = record
       { isEquivalence = SPO.isEquivalence
-      ; _≟_           = _≟_
+      ; _≈?_          = _≈?_
       }
 
     open IsDecEquivalence isDecEquivalence public
 
-  open Eq public using (_≈?_)
+  open Eq public using (_≟_)
 
 
 ------------------------------------------------------------------------
@@ -256,10 +251,10 @@ record IsTotalOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
 
 
 record IsDecTotalOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
-  infix 4 _≟_ _≤?_
+  infix 4 _≈?_ _≤?_
   field
     isTotalOrder : IsTotalOrder _≤_
-    _≟_          : Decidable _≈_
+    _≈?_         : Decidable _≈_
     _≤?_         : Decidable _≤_
 
   open IsTotalOrder isTotalOrder public
@@ -268,14 +263,14 @@ record IsDecTotalOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   isDecPartialOrder : IsDecPartialOrder _≤_
   isDecPartialOrder = record
     { isPartialOrder = isPartialOrder
-    ; _≟_            = _≟_
+    ; _≈?_           = _≈?_
     ; _≤?_           = _≤?_
     }
 
   open IsDecPartialOrder isDecPartialOrder public
     using (isDecPreorder; module Eq)
 
-  open Eq public using (_≈?_)
+  open Eq public using (_≟_)
 
 
 -- Note that these orders are decidable. The current implementation
@@ -304,7 +299,7 @@ record IsStrictTotalOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wher
   isDecStrictPartialOrder : IsDecStrictPartialOrder _<_
   isDecStrictPartialOrder = record
     { isStrictPartialOrder = isStrictPartialOrder
-    ; _≟_                  = _≈?_
+    ; _≈?_                  = _≈?_
     ; _<?_                 = _<?_
     }
 
@@ -314,17 +309,17 @@ record IsStrictTotalOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wher
     isDecEquivalence : IsDecEquivalence
     isDecEquivalence = record
       { isEquivalence = isEquivalence
-      ; _≟_           = _≈?_
+      ; _≈?_          = _≈?_
       }
 
     open IsDecEquivalence isDecEquivalence public
 
-  open Eq public hiding (isDecEquivalence; _≈?_)
+  open Eq public using (_≟_)
 
   isDecEquivalence : IsDecEquivalence
   isDecEquivalence = record
-    { isEquivalence = Eq.isEquivalence
-    ; _≟_           = _≈?_
+    { isEquivalence = isEquivalence
+    ; _≈?_          = _≈?_
     }
   {-# WARNING_ON_USAGE isDecEquivalence
   "Warning: isDecEquivalence was deprecated in v2.0.
@@ -349,5 +344,12 @@ record IsApartnessRelation (_#_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) whe
     sym     : Symmetric _#_
     cotrans : Cotransitive _#_
 
-  _¬#_ : A → A → Set _
+  _¬#_ : Rel A ℓ₂
   x ¬# y = ¬ (x # y)
+
+record IsTightApartnessRelation (_#_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
+  field
+    isApartnessRelation : IsApartnessRelation _#_
+    tight               : Tight _≈_ _#_
+
+  open IsApartnessRelation isApartnessRelation public

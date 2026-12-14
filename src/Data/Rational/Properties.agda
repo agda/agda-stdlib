@@ -9,6 +9,8 @@
 
 module Data.Rational.Properties where
 
+open import Algebra.Apartness.Consequences
+open import Algebra.Apartness.Definitions
 open import Algebra.Apartness
   using (IsHeytingCommutativeRing; IsHeytingField
         ; HeytingCommutativeRing; HeytingField)
@@ -16,7 +18,6 @@ open import Algebra.Construct.NaturalChoice.Base
   using (MinOperator; MaxOperator)
 import Algebra.Construct.NaturalChoice.MinMaxOp as MinMaxOp
 import Algebra.Lattice.Construct.NaturalChoice.MinMaxOp as LatticeMinMaxOp
-open import Algebra.Consequences.Propositional
 open import Algebra.Morphism
 open import Algebra.Bundles
 import Algebra.Morphism.MagmaMonomorphism  as MagmaMonomorphisms
@@ -54,20 +55,24 @@ open import Function.Base using (_∘_; _∘′_; _∘₂_; _$_; flip)
 open import Function.Definitions using (Congruent; Injective)
 open import Level using (0ℓ)
 open import Relation.Binary
+open import Relation.Binary.Consequences using (flip-Connex)
 open import Relation.Binary.Morphism.Structures
   using (IsRelHomomorphism; IsRelMonomorphism
         ; IsOrderHomomorphism; IsOrderMonomorphism)
 import Relation.Binary.Morphism.OrderMonomorphism as OrderMonomorphisms
 import Relation.Binary.Properties.DecSetoid as DecSetoidProperties
 open import Relation.Binary.PropositionalEquality.Core
-  using (_≡_; refl; cong; cong₂; sym; trans; _≢_; subst; subst₂; resp₂)
+  using (_≡_; refl; cong; cong₂; sym; trans; _≢_; subst; subst₂; resp₂; ≢-sym)
 open import Relation.Binary.PropositionalEquality.Properties
   using (setoid; decSetoid; module ≡-Reasoning; isEquivalence)
 import Relation.Binary.Reasoning.Setoid as ≈-Reasoning
 open import Relation.Binary.Reasoning.Syntax using (module ≃-syntax)
 open import Relation.Nullary.Decidable.Core as Dec
   using (yes; no; recompute; map′; _×-dec_)
-open import Relation.Nullary.Negation.Core using (¬_; contradiction)
+open import Relation.Nullary.Negation.Core
+  using (¬_; contradiction; contraposition)
+import Relation.Unary as U
+
 
 open import Algebra.Definitions {A = ℚ} _≡_
 open import Algebra.Structures  {A = ℚ} _≡_
@@ -173,9 +178,9 @@ drop-*≡* (*≡* eq) = eq
       ℤ.∣ n₁ ∣ ℕ.* suc d₂    ∎)
 
   helper : mkℚ n₁ d₁ c₁ ≡ mkℚ n₂ d₂ c₂
-  helper with ∣-antisym 1+d₁∣1+d₂ 1+d₂∣1+d₁
-  ... | refl with ℤ.*-cancelʳ-≡ n₁ n₂ (+ suc d₁) eq
-  ...   | refl = refl
+  helper with refl ← ∣-antisym 1+d₁∣1+d₂ 1+d₂∣1+d₁
+         with refl ← ℤ.*-cancelʳ-≡ n₁ n₂ (+ suc d₁) eq
+    = refl
 
 ≃-sym : Symmetric _≃_
 ≃-sym = ≡⇒≃ ∘′ sym ∘′ ≃⇒≡
@@ -202,6 +207,30 @@ p≡0⇒↥p≡0 p refl = refl
 ------------------------------------------------------------------------
 -- Basic properties of sign predicates
 ------------------------------------------------------------------------
+
+positive? : U.Decidable Positive
+positive? p = ℤ.positive? (↥ᵘ toℚᵘ p)
+
+positive-irrelevant : U.Irrelevant Positive
+positive-irrelevant = ℤ.positive-irrelevant
+
+nonPositive? : U.Decidable NonPositive
+nonPositive? p = ℤ.nonPositive? (↥ᵘ toℚᵘ p)
+
+nonPositive-irrelevant : U.Irrelevant NonPositive
+nonPositive-irrelevant = ℤ.nonPositive-irrelevant
+
+negative? : U.Decidable Negative
+negative? p = ℤ.negative? (↥ᵘ toℚᵘ p)
+
+negative-irrelevant : U.Irrelevant Negative
+negative-irrelevant = ℤ.negative-irrelevant
+
+nonNegative? : U.Decidable NonNegative
+nonNegative? p = ℤ.nonNegative? (↥ᵘ toℚᵘ p)
+
+nonNegative-irrelevant : U.Irrelevant NonNegative
+nonNegative-irrelevant = ℤ.nonNegative-irrelevant
 
 nonNeg≢neg : ∀ p q → .{{NonNegative p}} → .{{Negative q}} → p ≢ q
 nonNeg≢neg (mkℚ (+ _) _ _) (mkℚ -[1+ _ ] _ _) ()
@@ -600,7 +629,7 @@ _≥?_ = flip _≤?_
 ≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
 ≤-isDecTotalOrder = record
   { isTotalOrder = ≤-isTotalOrder
-  ; _≟_          = _≡?_
+  ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
 
@@ -664,8 +693,23 @@ toℚᵘ-isOrderMonomorphism-< = record
 <⇒≢ : _<_ ⇒ _≢_
 <⇒≢ (*<* p<q) = ℤ.<⇒≢ p<q ∘ drop-*≡* ∘ ≡⇒≃
 
+>⇒≢ : _>_ ⇒ _≢_
+>⇒≢ = ≢-sym ∘ <⇒≢
+
 ≤⇒≯ : _≤_ ⇒ _≯_
 ≤⇒≯ (*≤* p≤q) (*<* q<p) = ℤ.≤⇒≯ p≤q q<p
+
+≰⇒≮ : _≰_ ⇒ _≮_
+≰⇒≮ p≰q p<q = p≰q (<⇒≤ p<q)
+
+<⇒≱ : _<_ ⇒ _≱_
+<⇒≱ p<q p≥q = ≤⇒≯ p≥q p<q
+
+≤∧≢⇒< : p ≤ q → p ≢ q → p < q
+≤∧≢⇒< (*≤* p≤q) p≢q = *<* (ℤ.≤∧≢⇒< p≤q (p≢q ∘ ≃⇒≡ ∘ *≡*))
+
+≤∧≮⇒≡ : p ≤ q → p ≮ q → p ≡ q
+≤∧≮⇒≡ (*≤* p≤q) p≮q = ≃⇒≡ (*≡* (ℤ.≤∧≮⇒≡ p≤q (p≮q ∘ *<*)))
 
 <-irrefl : Irreflexive _≡_ _<_
 <-irrefl refl (*<* p<p) = ℤ.<-irrefl refl p<p
@@ -722,6 +766,20 @@ toℚᵘ-isOrderMonomorphism-< = record
 <-trans : Transitive _<_
 <-trans p<q = ≤-<-trans (<⇒≤ p<q)
 
+≤-<-connex : Connex _≤_ _<_
+≤-<-connex p q with p ≤? q
+... | yes p≤q = inj₁ p≤q
+... | no  p≰q = inj₂ (≰⇒> p≰q)
+
+≥->-connex : Connex _≥_ _>_
+≥->-connex = flip ≤-<-connex
+
+<-≤-connex : Connex _<_ _≤_
+<-≤-connex = flip-Connex ≤-<-connex
+
+>-≥-connex : Connex _>_ _≥_
+>-≥-connex = flip-Connex ≥->-connex
+
 infix 4 _<?_ _>?_
 
 _<?_ : Decidable _<_
@@ -746,7 +804,7 @@ _>?_ = flip _<?_
 <-respˡ-≡ = subst (_< _)
 
 <-resp-≡ : _<_ Respects₂ _≡_
-<-resp-≡ = <-respʳ-≡ , <-respˡ-≡
+<-resp-≡ = <-respˡ-≡ , <-respʳ-≡
 
 ------------------------------------------------------------------------
 -- Structures
@@ -914,14 +972,14 @@ toℚᵘ-homo-+ p@record{} q@record{} with +-nf p q ℤ.≡? 0ℤ
   eq : ↥ (p + q) ≡ 0ℤ
   eq rewrite eq2 = cong ↥_ (0/n≡0 (↧ₙ p ℕ.* ↧ₙ q))
 
-... | no  nf[p,q]≢0 = *≡* (ℤ.*-cancelʳ-≡ _ _ (+-nf p q) {{ℤ.≢-nonZero nf[p,q]≢0}} $ begin
+... | no  nf[p,q]≢0 = *≡* (ℤ.*-cancelʳ-≡ _ _ (+-nf p q) {{ℤ.≢-nonZero nf[p,q]≢0}} (begin
     (↥ᵘ (toℚᵘ (p + q))) ℤ.* ↧+ᵘ p q  ℤ.* +-nf p q ≡⟨ cong (λ v → v ℤ.* ↧+ᵘ p q ℤ.* +-nf p q) (↥ᵘ-toℚᵘ (p + q)) ⟩
     ↥ (p + q) ℤ.* ↧+ᵘ p q ℤ.* +-nf p q            ≡⟨ xy∙z≈xz∙y (↥ (p + q)) _ _ ⟩
     ↥ (p + q) ℤ.* +-nf p q ℤ.* ↧+ᵘ p q            ≡⟨ cong (ℤ._* ↧+ᵘ p q) (↥-+ p q) ⟩
     ↥+ᵘ p q ℤ.* ↧+ᵘ p q                           ≡⟨ cong (↥+ᵘ p q ℤ.*_) (sym (↧-+ p q)) ⟩
     ↥+ᵘ p q ℤ.* (↧ (p + q) ℤ.* +-nf p q)          ≡⟨ x∙yz≈xy∙z (↥+ᵘ p q) _ _ ⟩
     ↥+ᵘ p q ℤ.* ↧ (p + q)  ℤ.* +-nf p q           ≡⟨ cong (λ v → ↥+ᵘ p q ℤ.* v ℤ.* +-nf p q) (↧ᵘ-toℚᵘ (p + q)) ⟨
-    ↥+ᵘ p q ℤ.* ↧ᵘ (toℚᵘ (p + q)) ℤ.* +-nf p q    ∎)
+    ↥+ᵘ p q ℤ.* ↧ᵘ (toℚᵘ (p + q)) ℤ.* +-nf p q    ∎))
   where open ≡-Reasoning; open CommSemigroupProperties ℤ.*-commutativeSemigroup
 
 toℚᵘ-isMagmaHomomorphism-+ : IsMagmaHomomorphism +-rawMagma ℚᵘ.+-rawMagma toℚᵘ
@@ -1149,14 +1207,14 @@ toℚᵘ-homo-* p@record{} q@record{} with *-nf p q ℤ.≡? 0ℤ
 
   eq : ↥ (p * q) ≡ 0ℤ
   eq rewrite eq2 = cong ↥_ (0/n≡0 (↧ₙ p ℕ.* ↧ₙ q))
-... | no nf[p,q]≢0 = *≡* (ℤ.*-cancelʳ-≡ _ _ (*-nf p q) {{ℤ.≢-nonZero nf[p,q]≢0}} $ begin
+... | no nf[p,q]≢0 = *≡* (ℤ.*-cancelʳ-≡ _ _ (*-nf p q) {{ℤ.≢-nonZero nf[p,q]≢0}} (begin
   ↥ᵘ (toℚᵘ (p * q)) ℤ.* (↧ p ℤ.* ↧ q) ℤ.* *-nf p q     ≡⟨ cong (λ v → v ℤ.* (↧ p ℤ.* ↧ q) ℤ.* *-nf p q) (↥ᵘ-toℚᵘ (p * q)) ⟩
   ↥ (p * q)         ℤ.* (↧ p ℤ.* ↧ q) ℤ.* *-nf p q     ≡⟨ xy∙z≈xz∙y (↥ (p * q)) _ _ ⟩
   ↥ (p * q)         ℤ.* *-nf p q ℤ.* (↧ p ℤ.* ↧ q)     ≡⟨ cong (ℤ._* (↧ p ℤ.* ↧ q)) (↥-* p q) ⟩
   (↥ p ℤ.* ↥ q)     ℤ.* (↧ p ℤ.* ↧ q)                  ≡⟨ cong ((↥ p ℤ.* ↥ q) ℤ.*_) (sym (↧-* p q)) ⟩
   (↥ p ℤ.* ↥ q)     ℤ.* (↧ (p * q) ℤ.* *-nf p q)       ≡⟨ x∙yz≈xy∙z (↥ p ℤ.* ↥ q) _ _ ⟩
   (↥ p ℤ.* ↥ q)     ℤ.* ↧ (p * q)  ℤ.* *-nf p q        ≡⟨ cong (λ v → (↥ p ℤ.* ↥ q) ℤ.* v ℤ.* *-nf p q) (↧ᵘ-toℚᵘ (p * q)) ⟨
-  (↥ p ℤ.* ↥ q)     ℤ.* ↧ᵘ (toℚᵘ (p * q)) ℤ.* *-nf p q ∎)
+  (↥ p ℤ.* ↥ q)     ℤ.* ↧ᵘ (toℚᵘ (p * q)) ℤ.* *-nf p q ∎))
   where open ≡-Reasoning; open CommSemigroupProperties ℤ.*-commutativeSemigroup
 
 toℚᵘ-homo-1/ : ∀ p .{{_ : NonZero p}} → toℚᵘ (1/ p) ℚᵘ.≃ (ℚᵘ.1/ toℚᵘ p)
@@ -1355,17 +1413,46 @@ p*q≢0⇒q≢0 {p} {q} pq≢0 q≡0 = pq≢0 $ begin
 
 module _ where
   open CommutativeRing +-*-commutativeRing
-    using (+-group; zeroˡ; *-congʳ; isCommutativeRing)
+    using (+-group; zeroˡ; +-congˡ; +-congʳ; *-congˡ; *-congʳ; isCommutativeRing)
 
   open GroupProperties +-group
   open DecSetoidProperties ≡-decSetoid
+    using (≉-isTightApartnessRelation)
+    renaming (≉-cotrans to ≢-cotransitive)
+
+  -- NB *section* (p +_) clashes with ℤ.+_!!!
+  +-stronglyCongruentˡ : ∀ p → StronglyCongruent₁ _≢_ λ # → p + #
+  +-stronglyCongruentˡ p = contraposition (+-congˡ {x = p})
+
+  +-stronglyCongruentʳ : ∀ r → StronglyCongruent₁ _≢_ (_+ r)
+  +-stronglyCongruentʳ r = contraposition (+-congʳ {x = r})
+
+  +-stronglyCongruent : StronglyCongruent₂ _≢_ _+_
+  +-stronglyCongruent = +-stronglyCongruentˡ , +-stronglyCongruentʳ
+
+  +-stronglyExtensional : StronglyExtensional _≢_ _+_
+  +-stronglyExtensional =
+    cotransitive∧congruent⇒extensional _≢_ ≢-cotransitive +-stronglyCongruent
+
+  *-stronglyCongruentˡ : ∀ p → StronglyCongruent₁ _≢_ (p *_)
+  *-stronglyCongruentˡ p = contraposition (*-congˡ {x = p})
+
+  *-stronglyCongruentʳ : ∀ r → StronglyCongruent₁ _≢_ (_* r)
+  *-stronglyCongruentʳ r = contraposition (*-congʳ {x = r})
+
+  *-stronglyCongruent : StronglyCongruent₂ _≢_ _*_
+  *-stronglyCongruent = *-stronglyCongruentˡ , *-stronglyCongruentʳ
+
+  *-stronglyExtensional : StronglyExtensional _≢_ _*_
+  *-stronglyExtensional =
+    cotransitive∧congruent⇒extensional _≢_ ≢-cotransitive *-stronglyCongruent
 
   #⇒invertible : p ≢ q → Invertible 1ℚ _*_ (p - q)
   #⇒invertible {p} {q} p≢q = let r = p - q in 1/ r , *-inverseˡ r , *-inverseʳ r
     where instance _ = ≢-nonZero (p≢q ∘ (x∙y⁻¹≈ε⇒x≈y p q))
 
   invertible⇒# : Invertible 1ℚ _*_ (p - q) → p ≢ q
-  invertible⇒# {p} {q} (1/[p-q] , _ , [p-q]/[p-q]≡1) p≡q = contradiction 1≡0 1≢0
+  invertible⇒# {p} {q} (1/[p-q] , _ , [p-q]/[p-q]≡1) p≡q = 1≢0 1≡0
     where
     open ≈-Reasoning ≡-setoid
     1≡0 : 1ℚ ≡ 0ℚ
@@ -1378,15 +1465,16 @@ module _ where
   isHeytingCommutativeRing : IsHeytingCommutativeRing _≡_ _≢_ _+_ _*_ -_ 0ℚ 1ℚ
   isHeytingCommutativeRing = record
     { isCommutativeRing = isCommutativeRing
-    ; isApartnessRelation = ≉-isApartnessRelation
-    ; #⇒invertible = #⇒invertible
-    ; invertible⇒# = invertible⇒#
+    ; isTightApartnessRelation = ≉-isTightApartnessRelation
+    ; +-stronglyExtensional = +-stronglyExtensional
+    ; *-stronglyExtensional = *-stronglyExtensional
     }
 
   isHeytingField : IsHeytingField _≡_ _≢_ _+_ _*_ -_ 0ℚ 1ℚ
   isHeytingField = record
     { isHeytingCommutativeRing = isHeytingCommutativeRing
-    ; tight = ≉-tight
+    ; #⇒invertible = #⇒invertible
+    ; invertible⇒# = invertible⇒#
     }
 
   heytingCommutativeRing : HeytingCommutativeRing 0ℓ 0ℓ 0ℓ
@@ -1805,6 +1893,46 @@ antimono-≤-distrib-⊔ : ∀ {f} → Monotonic₁ _≤_ _≥_ f →
                        ∀ p q → f (p ⊔ q) ≡ f p ⊓ f q
 antimono-≤-distrib-⊔ {f} = ⊓-⊔-properties.antimono-≤-distrib-⊔ (cong f)
 
+pos⊓pos⇒pos : ∀ p .{{_ : Positive p}} q .{{_ : Positive q}} → Positive (p ⊓ q)
+pos⊓pos⇒pos p q with ⊓-sel p q
+... | inj₁ eq = positive (<-respʳ-≡ (sym eq) (positive⁻¹ p))
+... | inj₂ eq = positive (<-respʳ-≡ (sym eq) (positive⁻¹ q))
+
+nonNeg⊓nonNeg⇒nonNeg : ∀ p .{{_ : NonNegative p}} q .{{_ : NonNegative q}} → NonNegative (p ⊓ q)
+nonNeg⊓nonNeg⇒nonNeg p q = nonNegative (⊓-glb (nonNegative⁻¹ p) (nonNegative⁻¹ q))
+
+nonPos⊓⇒nonPos : ∀ p .{{_ : NonPositive p}} q → NonPositive (p ⊓ q)
+nonPos⊓⇒nonPos p q = nonPositive (≤-trans (p⊓q≤p p q) (nonPositive⁻¹ p))
+
+⊓nonPos⇒nonPos : ∀ p q .{{_ : NonPositive q}} → NonPositive (p ⊓ q)
+⊓nonPos⇒nonPos p q = nonPositive (≤-trans (p⊓q≤q p q) (nonPositive⁻¹ q))
+
+neg⊓⇒neg : ∀ p .{{_ : Negative p}} q → Negative (p ⊓ q)
+neg⊓⇒neg p q = negative (≤-<-trans (p⊓q≤p p q) (negative⁻¹ p))
+
+⊓neg⇒neg : ∀ p q .{{_ : Negative q}} → Negative (p ⊓ q)
+⊓neg⇒neg p q = negative (≤-<-trans (p⊓q≤q p q) (negative⁻¹ q))
+
+pos⊔⇒pos : ∀ p .{{_ : Positive p}} q → Positive (p ⊔ q)
+pos⊔⇒pos p q = positive (<-≤-trans (positive⁻¹ p) (p≤p⊔q p q))
+
+⊔pos⇒pos : ∀ p q .{{_ : Positive q}} → Positive (p ⊔ q)
+⊔pos⇒pos p q = positive (<-≤-trans (positive⁻¹ q) (p≤q⊔p p q))
+
+nonNeg⊔⇒nonNeg : ∀ p .{{_ : NonNegative p}} q → NonNegative (p ⊔ q)
+nonNeg⊔⇒nonNeg p q = nonNegative (≤-trans (nonNegative⁻¹ p) (p≤p⊔q p q))
+
+⊔nonNeg⇒nonNeg : ∀ p q .{{_ : NonNegative q}} → NonNegative (p ⊔ q)
+⊔nonNeg⇒nonNeg p q = nonNegative (≤-trans (nonNegative⁻¹ q) (p≤q⊔p p q))
+
+nonPos⊔nonPos⇒nonPos : ∀ p .{{_ : NonPositive p}} q .{{_ : NonPositive q}} → NonPositive (p ⊔ q)
+nonPos⊔nonPos⇒nonPos p q = nonPositive (⊔-lub (nonPositive⁻¹ p) (nonPositive⁻¹ q))
+
+neg⊔neg⇒neg : ∀ p .{{_ : Negative p}} q .{{_ : Negative q}} → Negative (p ⊔ q)
+neg⊔neg⇒neg p q with ⊔-sel p q
+... | inj₁ eq = negative (<-respˡ-≡ (sym eq) (negative⁻¹ p))
+... | inj₂ eq = negative (<-respˡ-≡ (sym eq) (negative⁻¹ q))
+
 ------------------------------------------------------------------------
 -- Properties of _⊓_ and _*_
 
@@ -2181,9 +2309,11 @@ nonPos*nonPos⇒nonPos = nonPos*nonPos⇒nonNeg
 Please use nonPos*nonPos⇒nonNeg instead."
 #-}
 
+-- Version 3.0
+
 infix 4 _≟_
 _≟_ = _≡?_
 {-# WARNING_ON_USAGE _≟_
-"Warning: _≟_ was deprecated in v2.4.
+"Warning: _≟_ was deprecated in v3.0.
 Please use _≡?_ instead."
 #-}

@@ -27,7 +27,7 @@ open Raw public
         ; RawQuasigroup; RawLoop; RawKleeneAlgebra)
 
 ------------------------------------------------------------------------
--- Bundles with 1 unary operation & 1 element
+-- Bundles with 1 unary operation & 1 constant
 ------------------------------------------------------------------------
 
 record SuccessorSet c ℓ : Set (suc (c ⊔ ℓ)) where
@@ -268,7 +268,7 @@ record CommutativeBand c ℓ : Set (suc (c ⊔ ℓ)) where
 
 
 ------------------------------------------------------------------------
--- Bundles with 1 binary operation & 1 element
+-- Bundles with 1 binary operation & 1 constant
 ------------------------------------------------------------------------
 
 record UnitalMagma c ℓ : Set (suc (c ⊔ ℓ)) where
@@ -392,18 +392,8 @@ record IdempotentCommutativeMonoid c ℓ : Set (suc (c ⊔ ℓ)) where
   open CommutativeBand commutativeBand public
     using (band)
 
--- Idempotent commutative monoids are also known as bounded lattices.
--- Note that the BoundedLattice necessarily uses the notation inherited
--- from monoids rather than lattices.
-
-BoundedLattice = IdempotentCommutativeMonoid
-
-module BoundedLattice {c ℓ} (idemCommMonoid : IdempotentCommutativeMonoid c ℓ) =
-       IdempotentCommutativeMonoid idemCommMonoid
-
-
 ------------------------------------------------------------------------
--- Bundles with 1 binary operation, 1 unary operation & 1 element
+-- Bundles with 1 binary operation, 1 unary operation & 1 constant
 ------------------------------------------------------------------------
 
 record InvertibleMagma c ℓ : Set (suc (c ⊔ ℓ)) where
@@ -509,7 +499,7 @@ record AbelianGroup c ℓ : Set (suc (c ⊔ ℓ)) where
     using (commutativeMagma; commutativeSemigroup)
 
 ------------------------------------------------------------------------
--- Bundles with 2 binary operations & 1 element
+-- Bundles with 2 binary operations & 1 constant
 ------------------------------------------------------------------------
 
 record NearSemiring c ℓ : Set (suc (c ⊔ ℓ)) where
@@ -620,7 +610,7 @@ record CommutativeSemiringWithoutOne c ℓ : Set (suc (c ⊔ ℓ)) where
     )
 
 ------------------------------------------------------------------------
--- Bundles with 2 binary operations & 2 elements
+-- Bundles with 2 binary operations & 2 constants
 ------------------------------------------------------------------------
 
 record SemiringWithoutAnnihilatingZero c ℓ : Set (suc (c ⊔ ℓ)) where
@@ -864,7 +854,7 @@ record KleeneAlgebra c ℓ : Set (suc (c ⊔ ℓ)) where
   open IdempotentSemiring idempotentSemiring public
     using
     ( _≉_; +-rawMagma; +-magma; +-unitalMagma; +-commutativeMagma
-    ; +-semigroup; +-commutativeSemigroup
+    ; +-semigroup; +-commutativeSemigroup; +-commutativeBand
     ; *-rawMagma; *-magma; *-semigroup
     ; +-rawMonoid; +-monoid; +-commutativeMonoid
     ; *-rawMonoid; *-monoid
@@ -957,7 +947,7 @@ record BooleanSemiring c ℓ : Set (suc (c ⊔ ℓ)) where
 
 
 ------------------------------------------------------------------------
--- Bundles with 2 binary operations, 1 unary operation & 1 element
+-- Bundles with 2 binary operations, 1 unary operation & 1 constant
 ------------------------------------------------------------------------
 
 record RingWithoutOne c ℓ : Set (suc (c ⊔ ℓ)) where
@@ -1005,7 +995,7 @@ record RingWithoutOne c ℓ : Set (suc (c ⊔ ℓ)) where
 
 
 ------------------------------------------------------------------------
--- Bundles with 2 binary operations, 1 unary operation & 2 elements
+-- Bundles with 2 binary operations, 1 unary operation & 2 constants
 ------------------------------------------------------------------------
 
 record NonAssociativeRing c ℓ : Set (suc (c ⊔ ℓ)) where

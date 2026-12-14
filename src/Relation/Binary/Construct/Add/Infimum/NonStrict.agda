@@ -27,7 +27,7 @@ open import Relation.Binary.Structures
   using (IsPreorder; IsPartialOrder; IsDecPartialOrder; IsTotalOrder
         ; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Minimum; Transitive; Total; Decidable; Irrelevant; Antisymmetric
+  using (Minimum; Reflexive; Transitive; Total; Decidable; Irrelevant; Antisymmetric
         ; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Construct.Add.Infimum using (⊥₋; [_]; _₋; ≡-dec)
 open import Relation.Nullary.Decidable.Core using (yes; no; map′)
@@ -46,6 +46,10 @@ data _≤₋_ : Rel (A ₋) (a ⊔ ℓ) where
 
 [≤]-injective : ∀ {k l} → [ k ] ≤₋ [ l ] → k ≤ l
 [≤]-injective [ p ] = p
+
+≤₋-refl : Reflexive _≤_ → Reflexive _≤₋_
+≤₋-refl ≤-refl {⊥₋} = ⊥₋≤ ⊥₋
+≤₋-refl ≤-refl {[ x ]} = [ ≤-refl ]
 
 ≤₋-trans : Transitive _≤_ → Transitive _≤₋_
 ≤₋-trans ≤-trans (⊥₋≤ l) q     = ⊥₋≤ _
@@ -86,7 +90,7 @@ data _≤₋_ : Rel (A ₋) (a ⊔ ℓ) where
 ≤₋-respʳ-≡ = subst (_ ≤₋_)
 
 ≤₋-resp-≡ : _≤₋_ Respects₂ _≡_
-≤₋-resp-≡ = ≤₋-respʳ-≡ , ≤₋-respˡ-≡
+≤₋-resp-≡ = ≤₋-respˡ-≡ , ≤₋-respʳ-≡
 
 ------------------------------------------------------------------------
 -- Relational properties + setoid equality
@@ -113,7 +117,7 @@ module _ {e} {_≈_ : Rel A e} where
   ≤₋-respʳ-≈₋ ≤-respʳ-≈ ⊥₋≈⊥₋ q = q
 
   ≤₋-resp-≈₋ : _≤_ Respects₂ _≈_ → _≤₋_ Respects₂ _≈₋_
-  ≤₋-resp-≈₋ = Product.map ≤₋-respʳ-≈₋ ≤₋-respˡ-≈₋
+  ≤₋-resp-≈₋ = Product.map ≤₋-respˡ-≈₋ ≤₋-respʳ-≈₋
 
 ------------------------------------------------------------------------
 -- Structures + propositional equality
@@ -134,7 +138,7 @@ module _ {e} {_≈_ : Rel A e} where
 ≤₋-isDecPartialOrder-≡ : IsDecPartialOrder _≡_ _≤_ → IsDecPartialOrder _≡_ _≤₋_
 ≤₋-isDecPartialOrder-≡ ≤-isDecPartialOrder = record
   { isPartialOrder = ≤₋-isPartialOrder-≡ isPartialOrder
-  ; _≟_            = ≡-dec _≈?_
+  ; _≈?_           = ≡-dec _≈?_
   ; _≤?_           = ≤₋-dec _≤?_
   } where open IsDecPartialOrder ≤-isDecPartialOrder
 
@@ -147,7 +151,7 @@ module _ {e} {_≈_ : Rel A e} where
 ≤₋-isDecTotalOrder-≡ : IsDecTotalOrder _≡_ _≤_ → IsDecTotalOrder _≡_ _≤₋_
 ≤₋-isDecTotalOrder-≡ ≤-isDecTotalOrder = record
   { isTotalOrder = ≤₋-isTotalOrder-≡ isTotalOrder
-  ; _≟_          = ≡-dec _≈?_
+  ; _≈?_         = ≡-dec _≈?_
   ; _≤?_         = ≤₋-dec _≤?_
   } where open IsDecTotalOrder ≤-isDecTotalOrder
 
@@ -174,7 +178,7 @@ module _ {e} {_≈_ : Rel A e} where
   ≤₋-isDecPartialOrder : IsDecPartialOrder _≈_ _≤_ → IsDecPartialOrder _≈₋_ _≤₋_
   ≤₋-isDecPartialOrder ≤-isDecPartialOrder = record
     { isPartialOrder = ≤₋-isPartialOrder isPartialOrder
-    ; _≟_            = ≈₋-dec _≈?_
+    ; _≈?_           = ≈₋-dec _≈?_
     ; _≤?_           = ≤₋-dec _≤?_
     } where open IsDecPartialOrder ≤-isDecPartialOrder
 
@@ -187,6 +191,6 @@ module _ {e} {_≈_ : Rel A e} where
   ≤₋-isDecTotalOrder : IsDecTotalOrder _≈_ _≤_ → IsDecTotalOrder _≈₋_ _≤₋_
   ≤₋-isDecTotalOrder ≤-isDecTotalOrder = record
     { isTotalOrder = ≤₋-isTotalOrder isTotalOrder
-    ; _≟_          = ≈₋-dec _≈?_
+    ; _≈?_         = ≈₋-dec _≈?_
     ; _≤?_         = ≤₋-dec _≤?_
     } where open IsDecTotalOrder ≤-isDecTotalOrder

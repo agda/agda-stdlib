@@ -59,8 +59,6 @@ quantₙ : (∀ {i l} {I : Set i} → (I → Set l) → Set (i ⊔ l)) →
 quantₙ Q zero     f = f
 quantₙ Q (suc n)  f = Q (λ x → quantₙ Q n (f x))
 
-infix 5 ∃⟨_⟩ Π[_] ∀[_]
-
 -- existential quantifier
 
 ∃⟨_⟩ : ∀ {n ls r} {as : Sets n ls} → as ⇉ Set r → Set (r ⊔ (⨆ n ls))
@@ -214,10 +212,10 @@ toWitness {suc n} R R? = toWitness (R _) (R? _)
 -- Please use the new names as continuing support for the old names is
 -- not guaranteed.
 
--- Version 2.4
+-- Version 3.0
 
 ≟-mapₙ = ≡?-mapₙ
 {-# WARNING_ON_USAGE ≟-mapₙ
-"Warning: ≟-mapₙ was deprecated in v2.4.
+"Warning: ≟-mapₙ was deprecated in v3.0.
 Please use ≡?-mapₙ instead."
 #-}
