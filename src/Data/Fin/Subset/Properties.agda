@@ -815,6 +815,14 @@ x∈p∧x∉q⇒x∈p─q {q = inside  ∷ q} here        i∉q = contradiction 
 x∈p∧x∉q⇒x∈p─q {q = outside ∷ q} (there i∈p) i∉q = there (x∈p∧x∉q⇒x∈p─q i∈p (i∉q ∘ there))
 x∈p∧x∉q⇒x∈p─q {q = inside  ∷ q} (there i∈p) i∉q = there (x∈p∧x∉q⇒x∈p─q i∈p (i∉q ∘ there))
 
+x∈p─q⇒x∈p : x ∈ p ─ q → x ∈ p
+x∈p─q⇒x∈p {x = zero} {p = inside ∷ p} {q = outside ∷ q} here = here
+x∈p─q⇒x∈p {x = suc x} {p = _ ∷ p} {q = _ ∷ q} (there x∈p─q) = there (x∈p─q⇒x∈p x∈p─q)
+
+x∈p─q⇒x∉q : x ∈ p ─ q → x ∉ q
+x∈p─q⇒x∉q {x = zero} {p = inside ∷ p} {q = outside ∷ q} here ()
+x∈p─q⇒x∉q {x = suc x} {p = a ∷ p} {q = b ∷ q} (there x∈p─q) (there x∈q) = x∈p─q⇒x∉q x∈p─q x∈q
+
 p─q⊆p : ∀ (p q : Subset n) → p ─ q ⊆ p
 p─q⊆p (inside  ∷ p) (outside ∷ q) here        = here
 p─q⊆p (inside  ∷ p) (outside ∷ q) (there x∈p) = there (p─q⊆p p q x∈p)
