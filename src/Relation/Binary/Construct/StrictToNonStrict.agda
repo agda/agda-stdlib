@@ -17,17 +17,19 @@ module Relation.Binary.Construct.StrictToNonStrict
   (_≈_ : Rel A ℓ₁) (_<_ : Rel A ℓ₂)
   where
 
-open import Data.Product.Base using (_×_; _,_; proj₁; proj₂)
-open import Data.Sum.Base using (inj₁; inj₂; _⊎_; [_,_]; [_,_]′)
-open import Data.Empty using (⊥; ⊥-elim)
+open import Data.Product.Base using (_,_)
+open import Data.Sum.Base as Sum using (inj₁; inj₂; [_,_]′)
 open import Function.Base using (_∘_; flip; _$_)
 open import Relation.Binary.Consequences using (trans∧irr⇒asym)
+open import Relation.Binary.Construct.Union using (_∪_)
 open import Relation.Binary.Structures
-  using (IsEquivalence; IsPreorder; IsStrictPartialOrder; IsPartialOrder
+  using (IsEquivalence; IsPreorder; IsDecPreorder
+        ; IsStrictPartialOrder; IsPartialOrder; IsDecPartialOrder
         ; IsStrictTotalOrder; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Transitive; Symmetric; Irreflexive; Antisymmetric; Trichotomous; Decidable
-        ; Trans; Total; _Respects₂_; _Respectsʳ_; _Respectsˡ_; tri<; tri≈; tri>)
+  using (Trans; Transitive; Symmetric; Irreflexive; Antisymmetric
+        ; _Respects₂_; _Respectsʳ_; _Respectsˡ_
+        ; Decidable; Total; Trichotomous; tri<; tri≈; tri>)
 open import Relation.Nullary.Decidable.Core using (_⊎?_; yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction)
 
@@ -38,17 +40,21 @@ open import Relation.Nullary.Negation.Core using (contradiction)
 infix 4  _≤_
 
 _≤_ : Rel A _
-x ≤ y = (x < y) ⊎ (x ≈ y)
+_≤_ = _<_ ∪ _≈_
+
+-- introducing these avoids having `public` re-export `inj₁`, `inj₂` from `Sum`
+pattern ≤-strict p = inj₁ p
+pattern ≤-reflexive q = inj₂ q
 
 ------------------------------------------------------------------------
 -- The converted relations have certain properties
 -- (if the original relations have certain other properties)
 
 <⇒≤ : _<_ ⇒ _≤_
-<⇒≤ = inj₁
+<⇒≤ = ≤-strict
 
 reflexive : _≈_ ⇒ _≤_
-reflexive = inj₂
+reflexive = ≤-reflexive
 
 antisym : IsEquivalence _≈_ → Transitive _<_ → Irreflexive _≈_ _<_ →
           Antisymmetric _≈_ _≤_
@@ -127,6 +133,14 @@ isPreorder₂ SPO = record
   ; trans         = trans S.isEquivalence S.<-resp-≈ S.trans
   }
   where module S = IsStrictPartialOrder SPO
+
+isDecPreorder : IsDecPreorder _≈_ _<_ → IsDecPreorder _≈_ _≤_
+isDecPreorder DPO = record
+  { isPreorder = isPreorder₁ S.isPreorder
+  ; _≈?_ = S._≈?_
+  ; _≲?_ = decidable S._≈?_ S._≲?_
+  }
+  where module S = IsDecPreorder DPO
 
 isPartialOrder : IsStrictPartialOrder _≈_ _<_ → IsPartialOrder _≈_ _≤_
 isPartialOrder SPO = record
