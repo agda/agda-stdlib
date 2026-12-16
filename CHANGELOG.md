@@ -242,6 +242,10 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* The constructor `odd<even of `_<_` in `Data.Nat.Binary.Base` has been
+  renamed to `odd≤even  : ∀ {x y} → x < y ⊎ x ≡ y → 1+[2 x ] < 2[1+ y ]`,
+  with additional pattern synonyms for the `_<_` and `_≡_` special cases.
+
 Minor improvements
 ------------------
 
@@ -632,6 +636,12 @@ Additions to existing modules
   ¬Null-∷         : ¬ Null (x ∷ xs)
   Null?           : Decidable Null
   Null-irrelevant : Irrelevant Null
+  ```
+
+* In `Data.Nat.Binary.Base`:
+  ```agda
+  pattern odd<even x<y = odd≤even (inj₁ x<y)
+  pattern odd≡even x≡y = odd≤even (inj₂ x≡y)
   ```
 
 * In `Data.Nat.DivMod`:
