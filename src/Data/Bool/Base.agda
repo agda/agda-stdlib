@@ -32,7 +32,7 @@ data _≤_ : Bool → Bool → Set where
   f≤t : false ≤ true
   ≤-reflexive : ∀ {b c} → b ≡ c → b ≤ c
 
-pattern b≤b = ≤-reflexive refl
+pattern b≤b {b} = ≤-reflexive {c = b} refl
 
 data _<_ : Bool → Bool → Set where
   f<t : false < true
