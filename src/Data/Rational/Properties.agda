@@ -711,7 +711,7 @@ toℚᵘ-isOrderMonomorphism-< = record
 ≤∧≮⇒≡ : p ≤ q → p ≮ q → p ≡ q
 ≤∧≮⇒≡ (*≤* p≤q) p≮q = ≃⇒≡ (*≡* (ℤ.≤∧≮⇒≡ p≤q (p≮q ∘ *<*)))
 
-<-irrefl : Irreflexive _≡_ _<_
+<-irrefl : Irrefl _≡_ _<_
 <-irrefl refl (*<* p<p) = ℤ.<-irrefl refl p<p
 
 <-asym : Asymmetric _<_

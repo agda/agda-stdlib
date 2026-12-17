@@ -32,9 +32,9 @@ open import Relation.Binary.Bundles
   using (Setoid; DecSetoid; Poset; Preorder; TotalOrder; DecTotalOrder
         ; StrictPartialOrder; StrictTotalOrder)
 open import Relation.Binary.Definitions
-  using (Decidable; DecidableEquality ; Reflexive; Transitive; Antisymmetric
-        ; Minimum; Maximum; Total; Irrelevant ; Irreflexive; Asymmetric; Trans
-        ; Trichotomous; tri≈; tri<; tri>; _Respects₂_)
+  using (Decidable; DecidableEquality ; Reflexive; Trans; Transitive
+        ; Minimum; Maximum; Irrefl; Irreflexive; Antisymmetric; Asymmetric
+        ; Irrelevant; Total; Trichotomous; tri≈; tri<; tri>; _Respects₂_)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; sym; cong; cong₂; subst; trans; _≢_; ¬[x≢x])
 open import Relation.Binary.PropositionalEquality.Properties
@@ -170,8 +170,11 @@ true  ≤? true  = yes b≤b
 
 -- Relational properties
 
-<-irrefl : Irreflexive _≡_ _<_
+<-irrefl : Irrefl _≡_ _<_
 <-irrefl refl ()
+
+<-irreflexive : Irreflexive _<_
+<-irreflexive ()
 
 <-asym : Asymmetric _<_
 <-asym f<t ()

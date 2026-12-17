@@ -18,7 +18,7 @@ open import Data.Product.Base using (_,_; map)
 open import Function.Base using (_∘_)
 open import Level using (_⊔_)
 open import Relation.Binary.Definitions
-  using (Asymmetric; Transitive; Decidable; Irrelevant; Irreflexive; Trans
+  using (Asymmetric; Transitive; Decidable; Irrelevant; Irrefl; Trans
         ; Trichotomous; tri≈; tri>; tri<; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Construct.Add.Supremum
   using (⊤⁺; _⁺; [_]; ≡-dec; []-injective)
@@ -91,7 +91,7 @@ module _ {r} {_≤_ : Rel A r} where
 ... | tri≈ ¬a refl ¬c = tri≈ (¬a ∘ [<]-injective) refl (¬c ∘ [<]-injective)
 ... | tri> ¬a ¬b    c = tri> (¬a ∘ [<]-injective) (¬b ∘ []-injective) [ c ]
 
-<⁺-irrefl-≡ : Irreflexive _≡_ _<_ → Irreflexive _≡_ _<⁺_
+<⁺-irrefl-≡ : Irrefl _≡_ _<_ → Irrefl _≡_ _<⁺_
 <⁺-irrefl-≡ <-irrefl refl [ x ] = <-irrefl refl x
 
 <⁺-respˡ-≡ : _<⁺_ Respectsˡ _≡_
@@ -119,7 +119,7 @@ module _ {e} {_≈_ : Rel A e} where
   ... | tri≈ ¬a b ¬c = tri≈ (¬a ∘ [<]-injective) [ b ] (¬c ∘ [<]-injective)
   ... | tri> ¬a ¬b c = tri> (¬a ∘ [<]-injective) (¬b ∘ [≈]-injective) [ c ]
 
-  <⁺-irrefl : Irreflexive _≈_ _<_ → Irreflexive _≈⁺_ _<⁺_
+  <⁺-irrefl : Irrefl _≈_ _<_ → Irrefl _≈⁺_ _<⁺_
   <⁺-irrefl <-irrefl [ p ] [ q ] = <-irrefl p q
 
   <⁺-respˡ-≈⁺ : _<_ Respectsˡ _≈_ → _<⁺_ Respectsˡ _≈⁺_

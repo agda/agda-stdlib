@@ -23,7 +23,7 @@ open import Relation.Binary.Bundles
 open import Relation.Binary.Structures
   using (IsEquivalence; IsStrictPartialOrder; IsStrictTotalOrder; IsPreorder; IsPartialOrder; IsDecPartialOrder; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Irreflexive; Symmetric; _Respects₂_; Total; Asymmetric; Antisymmetric; Transitive; Trichotomous; Decidable; tri≈; tri<; tri>)
+  using (Irrefl; Symmetric; _Respects₂_; Total; Asymmetric; Antisymmetric; Transitive; Trichotomous; Decidable; tri≈; tri<; tri>)
 open import Relation.Binary.Consequences
 open import Data.List.Relation.Binary.Pointwise as Pointwise
    using (Pointwise; []; _∷_; head; tail)
@@ -55,7 +55,7 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
     ¬[]<[] : ¬ [] < []
     ¬[]<[] = xs≮[]
 
-    <-irreflexive : Irreflexive _≈_ _≺_ → Irreflexive _≋_ _<_
+    <-irreflexive : Irrefl _≈_ _≺_ → Irrefl _≋_ _<_
     <-irreflexive irr (x≈y ∷ xs≋ys) (this x<y)     = irr x≈y x<y
     <-irreflexive irr (x≈y ∷ xs≋ys) (next _ xs⊴ys) =
       <-irreflexive irr xs≋ys xs⊴ys
@@ -64,7 +64,7 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
                    Asymmetric _<_
     <-asymmetric sym resp as = asym
       where
-      irrefl : Irreflexive _≈_ _≺_
+      irrefl : Irrefl _≈_ _≺_
       irrefl = asym⇒irr resp sym as
 
       asym : Asymmetric _<_
@@ -74,7 +74,7 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       asym (next x≈y xs⊴ys) (this y<x)       = irrefl (sym x≈y) y<x
       asym (next x≈y xs⊴ys) (next y≈x ys⊴xs) = asym xs⊴ys ys⊴xs
 
-    <-antisymmetric : Symmetric _≈_ → Irreflexive _≈_ _≺_ →
+    <-antisymmetric : Symmetric _≈_ → Irrefl _≈_ _≺_ →
                       Asymmetric _≺_ → Antisymmetric _≋_ _<_
     <-antisymmetric = Core.antisymmetric
 
@@ -154,7 +154,7 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       _≋_ = Pointwise _≈_
       _≤_ = Lex-≤ _≈_ _≺_
 
-    ≤-antisymmetric : Symmetric _≈_ → Irreflexive _≈_ _≺_ →
+    ≤-antisymmetric : Symmetric _≈_ → Irrefl _≈_ _≺_ →
                       Asymmetric _≺_ → Antisymmetric _≋_ _≤_
     ≤-antisymmetric = Core.antisymmetric
 

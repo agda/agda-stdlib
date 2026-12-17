@@ -286,7 +286,7 @@ p⊂q⇒p⊆q = proj₁
 ⊆-⊂-trans : Trans {A = Subset n} _⊆_ _⊂_ _⊂_
 ⊆-⊂-trans p⊆q (q⊆r , x , x∈r , x∉q) = ⊆-trans p⊆q q⊆r , x , x∈r , x∉q ∘ p⊆q
 
-⊂-irref : Irreflexive {A = Subset n} _≡_ _⊂_
+⊂-irref : Irrefl {A = Subset n} _≡_ _⊂_
 ⊂-irref refl (_ , x , x∈p , x∉q) = contradiction x∈p x∉q
 
 ⊂-antisym : Antisymmetric {A = Subset n} _≡_ _⊂_

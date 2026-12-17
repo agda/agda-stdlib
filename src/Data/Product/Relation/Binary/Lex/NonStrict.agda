@@ -24,7 +24,7 @@ open import Relation.Binary.Structures
   using (IsPartialOrder; IsEquivalence; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
   using (Transitive; Symmetric; Decidable; Antisymmetric; Total; Trichotomous
-        ; Irreflexive; Asymmetric; _Respects₂_; tri<; tri>; tri≈)
+        ; Irrefl; Asymmetric; _Respects₂_; tri<; tri>; tri≈)
 open import Relation.Binary.Consequences
 import Relation.Binary.Construct.NonStrictToStrict as Conv
 
@@ -105,7 +105,7 @@ module _ {_≈₁_ : Rel A ℓ₁} {_≤₁_ : Rel A ℓ₂}
     open IsPartialOrder po₁
     open Eq renaming (refl to ≈-refl₁; sym to ≈-sym₁)
 
-    irrefl₁ : Irreflexive _≈₁_ (Conv._<_ _≈₁_ _≤₁_)
+    irrefl₁ : Irrefl _≈₁_ (Conv._<_ _≈₁_ _≤₁_)
     irrefl₁ = Conv.<-irrefl _≈₁_ _≤₁_
 
     asym₁ : Asymmetric (Conv._<_ _≈₁_ _≤₁_)

@@ -16,7 +16,7 @@ open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Construct.Composition
   using (_;_; impliesˡ; transitive⇒≈;≈⊆≈)
 open import Relation.Binary.Definitions
-  using (Symmetric; _Respectsˡ_; _Respectsʳ_; _Respects₂_; Irreflexive)
+  using (Symmetric; _Respectsˡ_; _Respectsʳ_; _Respects₂_; Irrefl)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_; ¬[x≢x])
 open import Relation.Binary.Structures using (IsPreorder; IsPartialOrder)
 
@@ -86,7 +86,7 @@ preorder = record
 ≉-resp₂ : _≉_ Respects₂ _≈_
 ≉-resp₂ = ≉-respˡ , ≉-respʳ
 
-≉-irrefl : Irreflexive _≈_ _≉_
+≉-irrefl : Irrefl _≈_ _≉_
 ≉-irrefl x≈y x≉y = x≉y x≈y
 
 ¬[x≉x] : .(x ≉ x) → Whatever

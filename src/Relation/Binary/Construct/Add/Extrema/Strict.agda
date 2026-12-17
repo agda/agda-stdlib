@@ -25,7 +25,7 @@ import Relation.Binary.Construct.Add.Extrema.Equality as Equality
 import Relation.Binary.Construct.Add.Extrema.NonStrict as NonStrict
 open import Relation.Binary.Definitions
   using (Asymmetric; Transitive; Decidable; Irrelevant; Trichotomous
-        ; Irreflexive; Trans; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
+        ; Irrefl; Trans; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Binary.Structures
   using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictTotalOrder)
 
@@ -80,7 +80,7 @@ module _ {r} {_≤_ : Rel A r} where
 <±-cmp-≡ : Trichotomous _≡_ _<_ → Trichotomous _≡_ _<±_
 <±-cmp-≡ = Sup.<⁺-cmp-≡ ∘′ Inf.<₋-cmp-≡
 
-<±-irrefl-≡ : Irreflexive _≡_ _<_ → Irreflexive _≡_ _<±_
+<±-irrefl-≡ : Irrefl _≡_ _<_ → Irrefl _≡_ _<±_
 <±-irrefl-≡ = Sup.<⁺-irrefl-≡ ∘′ Inf.<₋-irrefl-≡
 
 <±-respˡ-≡ : _<±_ Respectsˡ _≡_
@@ -102,7 +102,7 @@ module _ {e} {_≈_ : Rel A e} where
   <±-cmp : Trichotomous _≈_ _<_ → Trichotomous _≈±_ _<±_
   <±-cmp = Sup.<⁺-cmp ∘′ Inf.<₋-cmp
 
-  <±-irrefl : Irreflexive _≈_ _<_ → Irreflexive _≈±_ _<±_
+  <±-irrefl : Irrefl _≈_ _<_ → Irrefl _≈±_ _<±_
   <±-irrefl = Sup.<⁺-irrefl ∘′ Inf.<₋-irrefl
 
   <±-respˡ-≈± : _<_ Respectsˡ _≈_ → _<±_ Respectsˡ _≈±_

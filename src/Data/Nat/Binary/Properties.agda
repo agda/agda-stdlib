@@ -357,9 +357,12 @@ toℕ-isMonomorphism-< = record
 ------------------------------------------------------------------------
 -- Relational properties of _<_
 
-<-irrefl : Irreflexive _≡_ _<_
-<-irrefl refl (even<even x<x) =  <-irrefl refl x<x
-<-irrefl refl (odd<odd x<x)   =  <-irrefl refl x<x
+<-irreflexive : Irreflexive _<_
+<-irreflexive (even<even x<x) =  <-irreflexive x<x
+<-irreflexive (odd<odd x<x)   =  <-irreflexive x<x
+
+<-irrefl : Irrefl _≡_ _<_
+<-irrefl refl = <-irreflexive
 
 <-trans : Transitive _<_
 <-trans {zero} {_}      {2[1+ _ ]} _  _        =  0<even

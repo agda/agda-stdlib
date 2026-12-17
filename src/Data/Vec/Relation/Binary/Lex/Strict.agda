@@ -33,7 +33,7 @@ open import Relation.Binary.Structures
         ; IsDecStrictPartialOrder; IsDecTotalOrder; IsStrictTotalOrder
         ; IsPreorder; IsTotalOrder; IsPartialEquivalence)
 open import Relation.Binary.Definitions
-  using (Irreflexive; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Antisymmetric
+  using (Irrefl; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Antisymmetric
         ; Asymmetric; Symmetric; Trans; Decidable; Total; Trichotomous
         ; Transitive; Irrelevant; tri≈; tri>; tri<)
 open import Relation.Binary.Consequences using (asym⇒irr)
@@ -81,9 +81,9 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
   ¬[]<[] : ¬ [] < []
   ¬[]<[] = xs≮[]
 
-  module _ (≺-irrefl : Irreflexive _≈_ _≺_) where
+  module _ (≺-irrefl : Irrefl _≈_ _≺_) where
 
-    <-irrefl : ∀ {m n} → Irreflexive (_≋_ {m} {n}) (_<_ {m} {n})
+    <-irrefl : ∀ {m n} → Irrefl (_≋_ {m} {n}) (_<_ {m} {n})
     <-irrefl []            (base ())
     <-irrefl (x≈y ∷ xs≋ys) (this x≺y m≡n)   = ≺-irrefl x≈y x≺y
     <-irrefl (x≈y ∷ xs≋ys) (next _   xs<ys) = <-irrefl xs≋ys xs<ys
@@ -96,7 +96,7 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
     <-asym (next x≈y xs<ys) (this y≺x n≡m) = asym⇒irr ≺-resp-≈ ≈-sym ≺-asym (≈-sym x≈y) y≺x
     <-asym (next x≈y xs<ys) (next y≈x ys<xs) = <-asym xs<ys ys<xs
 
-  <-antisym : Symmetric _≈_ → Irreflexive _≈_ _≺_ → Asymmetric _≺_ →
+  <-antisym : Symmetric _≈_ → Irrefl _≈_ _≺_ → Asymmetric _≺_ →
               ∀ {n} → Antisymmetric (_≋_ {n} {n}) _<_
   <-antisym = Core.antisym
 
@@ -132,7 +132,7 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
                 ∀ {n} → _Respects₂_ (_<_ {n} {n}) _≋_
   <-respects₂ = Core.respects₂
 
-  <-irrelevant : Irrelevant _≈_ → Irrelevant _≺_ → Irreflexive _≈_ _≺_ →
+  <-irrelevant : Irrelevant _≈_ → Irrelevant _≺_ → Irrefl _≈_ _≺_ →
                  ∀ {m n} → Irrelevant (_<_ {m} {n})
   <-irrelevant = Core.irrelevant (λ ())
 
@@ -213,7 +213,7 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
   ≤-refl []            = base tt
   ≤-refl (x≈y ∷ xs≋ys) = next x≈y (≤-refl xs≋ys)
 
-  ≤-antisym : Symmetric _≈_ → Irreflexive _≈_ _≺_ → Asymmetric _≺_ →
+  ≤-antisym : Symmetric _≈_ → Irrefl _≈_ _≺_ → Asymmetric _≺_ →
               ∀ {n} → Antisymmetric (_≋_ {n} {n}) _≤_
   ≤-antisym = Core.antisym
 
@@ -253,7 +253,7 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
           ∀ {m n} → Decidable (_≤_ {m} {n})
   ≤-dec = Core.decidable (yes tt)
 
-  ≤-irrelevant : Irrelevant _≈_ → Irrelevant _≺_ → Irreflexive _≈_ _≺_ →
+  ≤-irrelevant : Irrelevant _≈_ → Irrelevant _≺_ → Irrefl _≈_ _≺_ →
                  ∀ {m n} → Irrelevant (_≤_ {m} {n})
   ≤-irrelevant = Core.irrelevant ⊤-irrelevant
 

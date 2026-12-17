@@ -23,7 +23,7 @@ open import Relation.Binary.Structures
         ; IsStrictTotalOrder)
 open import Relation.Binary.Definitions
   using (Reflexive; Symmetric; Transitive; Asymmetric; Total; _Respects_
-        ; _Respects₂_; Minimum; Maximum; Irreflexive; Antisymmetric
+        ; _Respects₂_; Minimum; Maximum; Irrefl; Antisymmetric
         ; Trichotomous; Decidable)
 
 private
@@ -67,7 +67,7 @@ module _ (≈ : REL A B ℓ₁) (∼ : REL A B ℓ₂) where
   implies : ≈ ⇒ ∼ → flip ≈ ⇒ flip ∼
   implies impl = impl
 
-  irreflexive : Irreflexive ≈ ∼ → Irreflexive (flip ≈) (flip ∼)
+  irreflexive : Irrefl ≈ ∼ → Irrefl (flip ≈) (flip ∼)
   irreflexive irrefl = irrefl
 
 module _ (≈ : Rel A ℓ₁) (∼ : Rel A ℓ₂) where

@@ -21,7 +21,7 @@ open import Relation.Binary.Structures
         ; IsDecPartialOrder; IsStrictPartialOrder; IsTotalOrder
         ; IsDecTotalOrder; IsStrictTotalOrder)
 open import Relation.Binary.Definitions
-  using (Reflexive; Irreflexive; Symmetric; Transitive; Antisymmetric
+  using (Reflexive; Irrefl; Symmetric; Transitive; Antisymmetric
         ; Asymmetric; Decidable; Total; Trichotomous; _Respects_; _Respects₂_)
 
 private
@@ -43,7 +43,7 @@ module _ (f : B → A) where
   reflexive _ refl = refl
 
   irreflexive : (≈ : Rel A ℓ₁) (∼ : Rel A ℓ₂) →
-                Irreflexive ≈ ∼ → Irreflexive (≈ on f) (∼ on f)
+                Irrefl ≈ ∼ → Irrefl (≈ on f) (∼ on f)
   irreflexive _ _ irrefl = irrefl
 
   symmetric : (∼ : Rel A ℓ) → Symmetric ∼ → Symmetric (∼ on f)

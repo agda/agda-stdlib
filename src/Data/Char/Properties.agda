@@ -13,7 +13,8 @@ open import Data.Char.Base as Char using (Char; _≈_; _≉_; _<_; _≤_; toℕ)
 import Data.Nat.Base as ℕ using (ℕ; _<_; _≤_)
 import Data.Nat.Properties as ℕ
   using (_<?_; <-cmp; <-isStrictPartialOrder; <-isStrictTotalOrder
-        ; <-strictPartialOrder; <-strictTotalOrder; <-irrefl; <-trans; <-asym
+        ; <-strictPartialOrder; <-strictTotalOrder; <-irrefl; <-irreflexive
+        ; <-trans; <-asym
         ; _≡?_)
 open import Data.Product.Base using (_,_)
 open import Function.Base using (const; _∘′_)
@@ -27,7 +28,7 @@ open import Relation.Binary.Structures
   using (IsDecEquivalence; IsStrictPartialOrder; IsStrictTotalOrder
         ; IsPreorder; IsPartialOrder; IsDecPartialOrder; IsEquivalence)
 open import Relation.Binary.Definitions
-  using (Decidable; DecidableEquality; Trichotomous; Irreflexive
+  using (Decidable; DecidableEquality; Trichotomous; Irrefl; Irreflexive
         ; Transitive; Asymmetric; Antisymmetric; Symmetric; Substitutive
         ; Reflexive; tri<; tri≈; tri>)
 import Relation.Binary.Construct.On as On
@@ -128,8 +129,11 @@ _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
 ... | tri≈ ¬lt eq ¬gt = tri≈ ¬lt (≈⇒≡ eq) ¬gt
 ... | tri> ¬lt ¬eq gt = tri> ¬lt (≉⇒≢ ¬eq) gt
 
-<-irrefl : Irreflexive _≡_ _<_
+<-irrefl : Irrefl _≡_ _<_
 <-irrefl = ℕ.<-irrefl ∘′ cong toℕ
+
+<-irreflexive : Irreflexive _<_
+<-irreflexive = ℕ.<-irreflexive
 
 <-trans : Transitive _<_
 <-trans {c} {d} {e} = On.transitive toℕ ℕ._<_ ℕ.<-trans {c} {d} {e}

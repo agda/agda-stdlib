@@ -24,7 +24,7 @@ open import Relation.Binary.Bundles
 open import Relation.Binary.Structures
   using (IsEquivalence; IsPreorder; IsStrictPartialOrder; IsStrictTotalOrder)
 open import Relation.Binary.Definitions
-  using (Transitive; Symmetric; Irreflexive; Asymmetric; Total; Decidable
+  using (Transitive; Symmetric; Irrefl; Asymmetric; Total; Decidable
         ; Antisymmetric; Trichotomous; _Respects₂_; _Respectsʳ_; _Respectsˡ_
         ; tri<; tri>; tri≈)
 open import Relation.Binary.Consequences using (asym⇒irr)
@@ -83,7 +83,7 @@ module _ {_≈₁_ : Rel A ℓ₁} {_<₁_ : Rel A ℓ₂} {_<₂_ : Rel B ℓ�
                  Asymmetric _<ₗₑₓ_
   ×-asymmetric sym₁ resp₁ asym₁ asym₂ = asym
     where
-    irrefl₁ : Irreflexive _≈₁_ _<₁_
+    irrefl₁ : Irrefl _≈₁_ _<₁_
     irrefl₁ = asym⇒irr resp₁ sym₁ asym₁
 
     asym : Asymmetric _<ₗₑₓ_
@@ -123,12 +123,12 @@ module _ {_≈₁_ : Rel A ℓ₁} {_<₁_ : Rel A ℓ₂}
     _≋_    = Pointwise _≈₁_ _≈₂_
     _<ₗₑₓ_ = ×-Lex _≈₁_ _<₁_ _<₂_
 
-  ×-irreflexive : Irreflexive _≈₁_ _<₁_ → Irreflexive _≈₂_ _<₂_ →
-                  Irreflexive (Pointwise _≈₁_ _≈₂_) _<ₗₑₓ_
+  ×-irreflexive : Irrefl _≈₁_ _<₁_ → Irrefl _≈₂_ _<₂_ →
+                  Irrefl (Pointwise _≈₁_ _≈₂_) _<ₗₑₓ_
   ×-irreflexive ir₁ ir₂ x≈y (inj₁ x₁<y₁) = ir₁ (proj₁ x≈y) x₁<y₁
   ×-irreflexive ir₁ ir₂ x≈y (inj₂ x≈<y)  = ir₂ (proj₂ x≈y) (proj₂ x≈<y)
 
-  ×-antisymmetric : Symmetric _≈₁_ → Irreflexive _≈₁_ _<₁_ → Asymmetric _<₁_ →
+  ×-antisymmetric : Symmetric _≈₁_ → Irrefl _≈₁_ _<₁_ → Asymmetric _<₁_ →
                     Antisymmetric _≈₂_ _<₂_ → Antisymmetric _≋_ _<ₗₑₓ_
   ×-antisymmetric sym₁ irrefl₁ asym₁ antisym₂ = antisym
     where

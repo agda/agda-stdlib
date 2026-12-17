@@ -112,8 +112,8 @@ drop-inj₂ (inj₂ x) = x
 ⊎-reflexive refl₁ refl₂ (inj₁ x) = inj₁ (refl₁ x)
 ⊎-reflexive refl₁ refl₂ (inj₂ x) = inj₂ (refl₂ x)
 
-⊎-irreflexive : Irreflexive ≈₁ R → Irreflexive ≈₂ S →
-                Irreflexive (Pointwise ≈₁ ≈₂) (Pointwise R S)
+⊎-irreflexive : Irrefl ≈₁ R → Irrefl ≈₂ S →
+                Irrefl (Pointwise ≈₁ ≈₂) (Pointwise R S)
 ⊎-irreflexive irrefl₁ irrefl₂ (inj₁ x) (inj₁ y) = irrefl₁ x y
 ⊎-irreflexive irrefl₁ irrefl₂ (inj₂ x) (inj₂ y) = irrefl₂ x y
 

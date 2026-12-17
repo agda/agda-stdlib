@@ -20,7 +20,7 @@ open import Level using (Level; _⊔_)
 open import Relation.Nullary.Negation.Core using (¬_)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 open import Relation.Binary.Consequences
-  using (tri⇒dec≈; tri⇒dec<; trans∧irr⇒asym)
+  using (tri⇒dec≈; tri⇒dec<)
 open import Relation.Binary.Definitions
 
 private
@@ -191,14 +191,17 @@ record IsDecPartialOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) whe
 record IsStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
     isEquivalence : IsEquivalence
-    irrefl        : Irreflexive _≈_ _<_
+    irrefl        : Irrefl _≈_ _<_
     trans         : Transitive _<_
     <-resp-≈      : _<_ Respects₂ _≈_
 
   module Eq = IsEquivalence isEquivalence
 
+  irreflexive : Irreflexive _<_
+  irreflexive = irrefl Eq.refl
+
   asym : Asymmetric _<_
-  asym {x} {y} = trans∧irr⇒asym Eq.refl trans irrefl {x = x} {y}
+  asym x<y y<x = irreflexive (trans x<y y<x)
 
   <-respˡ-≈ : _<_ Respectsˡ _≈_
   <-respˡ-≈ = proj₁ <-resp-≈
@@ -340,7 +343,7 @@ record IsDenseLinearOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wher
 
 record IsApartnessRelation (_#_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
-    irrefl  : Irreflexive _≈_ _#_
+    irrefl  : Irrefl _≈_ _#_
     sym     : Symmetric _#_
     cotrans : Cotransitive _#_
 

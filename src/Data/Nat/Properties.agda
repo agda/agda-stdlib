@@ -389,8 +389,11 @@ n≤1⇒n≡0∨n≡1 (s≤s z≤n) = inj₂ refl
 ------------------------------------------------------------------------
 -- Relational properties of _<_
 
-<-irrefl : Irreflexive _≡_ _<_
-<-irrefl refl (s<s n<n) = <-irrefl refl n<n
+<-irreflexive : Irreflexive _<_
+<-irreflexive (s<s n<n) = <-irreflexive n<n
+
+<-irrefl : Irrefl _≡_ _<_
+<-irrefl refl = <-irreflexive
 
 <-asym : Asymmetric _<_
 <-asym (s<s n<m) (s<s m<n) = <-asym n<m m<n
@@ -2336,7 +2339,7 @@ _>‴?_ = flip _<‴?_
 ≤‴⇒≤ : _≤‴_ ⇒ _≤_
 ≤‴⇒≤ = ≤″⇒≤ ∘ ≤‴⇒≤″
 
-<‴-irrefl : Irreflexive _≡_ _<‴_
+<‴-irrefl : Irrefl _≡_ _<‴_
 <‴-irrefl eq = <-irrefl eq ∘ ≤‴⇒≤
 
 ≤‴-irrelevant : Irrelevant _≤‴_

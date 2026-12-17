@@ -26,7 +26,7 @@ open import Relation.Binary.Structures
   using (IsEquivalence; IsPartialOrder; IsStrictPartialOrder; IsTotalOrder
         ; IsStrictTotalOrder; IsPreorder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Irreflexive; _Respects₂_; Antisymmetric; Asymmetric; Symmetric
+  using (Irrefl; _Respects₂_; Antisymmetric; Asymmetric; Symmetric
         ; Transitive; Decidable; Total; Trichotomous)
 import Relation.Binary.Construct.NonStrictToStrict as Conv
 
@@ -54,8 +54,8 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       _≋_ = Pointwise _≈_
       _<_ = Lex-< _≈_ _≼_
 
-    <-irreflexive : Irreflexive _≋_ _<_
-    <-irreflexive = Strict.<-irreflexive (Conv.<-irrefl _≈_ _≼_)
+    <-irrefl : Irrefl _≋_ _<_
+    <-irrefl = Strict.<-irreflexive (Conv.<-irrefl _≈_ _≼_)
 
     <-asymmetric : IsEquivalence _≈_ → _≼_ Respects₂ _≈_ →
                    Antisymmetric _≈_ _≼_ → Asymmetric _<_
