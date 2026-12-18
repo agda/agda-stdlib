@@ -16,6 +16,7 @@ open import Data.Product.Base using (_×_; _,_)
 open import Function.Base using (flip)
 open import Level using (Level)
 open import Relation.Binary.Core using (Rel)
+open import Relation.Binary.Definitions using (Adjoint)
 
 private
   variable
@@ -33,5 +34,4 @@ Infimum : Rel A ℓ → Op₂ A → Set _
 Infimum _≤_ = Supremum (flip _≤_)
 
 Exponential : Rel A ℓ → Op₂ A → Op₂ A → Set _
-Exponential _≤_ _∧_ _⇨_ =
-  ∀ w x y → ((w ∧ x) ≤ y → w ≤ (x ⇨ y)) × (w ≤ (x ⇨ y) → (w ∧ x) ≤ y)
+Exponential _≤_ _∧_ _⇨_ = ∀ z → Adjoint _≤_ _≤_ (_∧ z) (z ⇨_)
