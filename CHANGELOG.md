@@ -549,7 +549,7 @@ Additions to existing modules
 * In `Data.Bool.Base`:
   ```agda
   infixr 5 _⇒_
-  _⇒_ : Bool → Bool → Bool
+  _⇨_ : Bool → Bool → Bool
   ```
 
 * In `Data.Bool.Properties`:
@@ -557,12 +557,12 @@ Additions to existing modules
   ∨-monoid : Monoid 0ℓ 0ℓ
   ∧-monoid : Monoid 0ℓ 0ℓ
 
-  x⇨y≡not[x]∨y : ∀ x y → x ⇒ y ≡ not x ∨ y
-  x⇒⊥≡not[x]   : ∀ x → x ⇒ false ≡ not x
+  x⇨y≡not[x]∨y : ∀ x y → x ⇨ y ≡ not x ∨ y
+  x⇨⊥≡not[x]   : ∀ x → x ⇨ false ≡ not x
 
-  ⇒-half-left-adjoint  : ∀ z → HalfLeftAdjoint _≤_ _≤_ (z ∧_) (z ⇒_)
-  ⇒-half-right-adjoint : ∀ z → HalfRightAdjoint _≤_ _≤_ (z ∧_)(z ⇒_)
-  ⇒-adjoint            : ∀ z → Adjoint _≤_ _≤_ (z ∧_) (z ⇒_)
+  ⇨-half-left-adjoint  : ∀ z → HalfLeftAdjoint _≤_ _≤_ (z ∧_) (z ⇨_)
+  ⇨-half-right-adjoint : ∀ z → HalfRightAdjoint _≤_ _≤_ (z ∧_)(z ⇨_)
+  ⇨-adjoint            : ∀ z → Adjoint _≤_ _≤_ (z ∧_) (z ⇨_)
   ```
 
 * In `Data.Char.Base`:
