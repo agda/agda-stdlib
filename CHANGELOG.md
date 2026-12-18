@@ -548,7 +548,7 @@ Additions to existing modules
 
 * In `Data.Bool.Base`:
   ```agda
-  infixr 5 _⇒_
+  infixr 5 _⇨_
   _⇨_ : Bool → Bool → Bool
   ```
 
