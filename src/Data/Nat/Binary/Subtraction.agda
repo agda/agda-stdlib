@@ -97,7 +97,7 @@ toℕ-homo-∸ 2[1+ x ] 1+[2 y ] with x <? y
   where open ≡-Reasoning
 toℕ-homo-∸ 1+[2 x ] zero     = refl
 toℕ-homo-∸ 1+[2 x ] 2[1+ y ] with x ≤? y
-... | yes x≤y = x<y⇒0≡xN∸yN (odd<even x≤y)
+... | yes x≤y = x<y⇒0≡xN∸yN (odd≤even x≤y)
 ... | no  _   = begin
   toℕ (pred (double (x ∸ y)))                   ≡⟨ toℕ-pred (double (x ∸ y)) ⟩
   ℕ.pred (toℕ (double (x ∸ y)))                 ≡⟨ cong ℕ.pred (toℕ-double (x ∸ y)) ⟩
