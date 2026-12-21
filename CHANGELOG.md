@@ -50,6 +50,10 @@ Highlights
 Bug-fixes
 ---------
 
+* In `Algebra.Apartness.Structures`, renamed `sym` from `IsApartnessRelation`
+  to `#-sym` in order to avoid overloaded projection. The field names
+  `irrefl` and `cotrans` are similarly renamed for the sake of consistency.
+
 * Removed unnecessary parameter `zero : Zero 0# *` from
   `Algebra.Structures.IsNonAssociativeRing`.
 
@@ -75,8 +79,40 @@ Bug-fixes
   `fromFunction` from `*Inverse` with corresponding deprecations in
   `Function.Properties.Inverse`.
 
+* [issue #3155](https://github.com/agda/agda-stdlib/issues/3155)
+  Exposed the `≡-syntax` combinators for `Relation.Binary.Reasoning.MultiSetoid`.
+
+* In `Reflection.TCM`, add `declareData` and `defineData` to the public import
+  list of `Builtin`. This removes the need to import them manually from
+  `Agda.Builtin.Reflection`.
+
 Non-backwards compatible changes
 --------------------------------
+
+* [issue #1905](https://github.com/agda/agda-stdlib/issues/1905)
+  The definition of `Algebra.Bundles.BoundedLattice` as a synonym for
+  `IdempotentCommutativeMonoid` has been removed. The bundled definitions
+  `BoundedMeetSemilattice` and `BoundedJoinSemilattice` have been retained
+  under `Algebra.Lattice.Bundles`, along with `(Is)BoundedLattice` under
+  `Relation.Binary.Lattice.{Structures|Bundles}`.
+
+* [issue #2587](https://github.com/agda/agda-stdlib/issues/2587)
+  The definitions of `Algebra.Structures.IsHeyting*` and
+  `Algebra.Bundles.Heyting*` have been refactored, together
+  with that of `Relation.Binary.Definitions.Tight` on which they depend.
+  Specifically:
+  - `Tight _≈_ _#_` has been redefined as `∀ x y → ¬ x # y → x ≈ y`,
+    dropping the redundant second conjunct, because it is equivalent to
+    `Irreflexive _≈_ _#_`.
+  - new definitions: `(Is)TightApartnessRelation` structure/bundle, exploiting
+    the above redefinition.
+  - the definition of `IsHeytingCommutativeRing` now drops the properties of
+    invertibility, `#⇒invertible` and `invertible⇒#`, in favour of moving them
+    to `IsHeytingField`.
+  - both `Heyting*` algebraic structure/bundles have been redefined to base
+    off an underlying `TightApartnessRelation`.
+  - both also further require `_+_`/`_*_` to be `StronglyExtensional` wrt `_#_`,
+    definition introduced in `Algebra.Apartness.Definitions` below.
 
 * A major overhaul of the `Function` hierarchy sees the systematic development
   and use of the theory of the left inverse `from` to a given `Surjective` function
@@ -94,6 +130,16 @@ Non-backwards compatible changes
     hypothesis, and `Function.Construct.Symmetry.bijection-≡` is now redundant/deleted.
   - `Function.Properties.Bijection.sym-≡` is now redundant as an instance of a fully
     general symmetry property `Function.Properties.Bijection.sym`, hence also deleted.
+
+* A further minor refactoring of the `Function` hierarchy restores the division of
+  `Function.Definitions`, with the relational/implicational definitions of `Injective`
+  etc. which are parametetrised on source/target 'equality' relations remaining as
+  `Definitions`, in line with `Algebra.Definitions` and `Algebra.Structures`, while
+  the former `Strictly*` properties, defined wrt a *single* relation, are factored out
+  as `Function.Definitions.Strictly`. The change is not backwards compatible, as both
+  the parametrisation of the modules has changed, and definitions `StrictlySurjective`
+  should now be imported *qualified* as eg `Strictly.Surjective` from an import
+  `import Function.Definitions.Strictly as Strictly`.
 
 * The notation for `Decidable` relations has been (partially) standardised: thus
   - `_≡?_` (at `infix 4`) for `DecidableEquality`
@@ -153,6 +199,11 @@ Non-backwards compatible changes
   their definitions and signatures updated to use `IsMagmaHomomorphism` and
   `IsMonoidHomomorphism` respectively
 
+* In `Data.List.Base`: the function definition `[_]` has been turned into
+  a `pattern` synonym, with a companion function definition `singleton` instead.
+  Similarly for `Data.List.NonEmpty.Base`, `Data.List.Fresh.NonEmpty`, and also
+  `Data.DifferenceList.Base`, where the notation `[_]` is introduced as `syntax`.
+
 * In `Data.List.DifferenceList.Base`: `take` and `drop` are deprecated
   because they do not have a lawful relationship to their `Data.List`
   counterparts. Consider using `viaList` if you want a lawful lifting
@@ -162,6 +213,10 @@ Non-backwards compatible changes
   The custom syntax for `swap` and `prep` steps in `PermutationReasoning`,
   defined in `Data.List.Relation.Binary.Permutation.{Propositional|Setoid}`,
   has been removed.
+
+* In `Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.Insert`:
+  `insertWith-just` is strengthened to prevent the possibility of `insertWith`
+  ignoring the old value.
 
 * In `Data.Product.Relation.Binary.Pointwise.Dependent`, the universe level of
   the `record POINTWISE` has been lowered to `ℓ₁ ⊔ ℓ₂` given the universe levels
@@ -215,11 +270,23 @@ Minor improvements
   of that module to make use of the addition of `Data.List.Base.foldMap` and
   its properties.
 
+* The definitions in `Relation.Binary.Construct.Union` have been made more
+  `Level`-polymorphic.
+
+* In `Induction.WellFounded`, the final parameter of `Acc` has been changed to
+  an index.
+
 Deprecated modules
 ------------------
 
 Deprecated names
 ----------------
+
+* In `Algebra.Apartness.Properties.HeytingCommutativeRing`:
+  ```agda
+  x-0≈x  ↦   Algebra.Properties.Ring.x-0#≈x
+  #-sym  ↦   Algebra.Apartness.Structures.IsHeytingCommutativeRing.#-sym
+  ```
 
 * In `Algebra.Definitions`:
   ```agda
@@ -332,6 +399,15 @@ Deprecated names
 New modules
 -----------
 
+* `Algebra.Apartness.Consequences`, relationships between definitions, given
+  properties of a given apartness relation, notably `Cotransitive _#_`.
+
+* `Algebra.Apartness.Definitions`, properties of algebraic operations wrt
+  a given apartness relation `_#_`.
+
+* `Algebra.Apartness.Properties.HeytingField`, refactoring the existing
+  `Algebra.Apartness.Properties.HeytingCommutativeRing`.
+
 * `Algebra.Properties.KleeneAlgebra` has been completely rewritten.
 
 * `Algebra.Solver.Ring.IntegralCoefficients` for a generic solver for rings with integral
@@ -349,6 +425,11 @@ New modules
 
 * `Data.Product.Nary.NonDependent.Properties` for properties of
   nondependent heterogeneous N-ary products.
+
+* `Data.Rational.ListAction` for sums and products of lists of rational numbers.
+
+* `Data.Rational.ListAction.Properties` for the properties of sums and products
+  of lists of rational numbers.
 
 * A new type of lists that grow on the right.
   This is typically useful to model contexts of typing rules
@@ -375,8 +456,31 @@ New modules
 * `Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.ToList` adds properties of
   the AVL's operator `toList`: `toList⁺` and `toList⁻`.
 
+* `Function.Definitions.Strictly`, factoring out the former `Strictly*` definitions
+  in `Function.Definitions`, now available as
+  ```
+  Strictly.Surjective
+  Strictly.Inverseˡ
+  Strictly.Inverseʳ
+  ```
+
+* `Relation.Binary.Lattice.Properties.BooleanAlgebra` is currently a stub,
+  exporting only the underlying `HeytingAlgebra` properties.
+
 Additions to existing modules
 -----------------------------
+
+* In `Algebra.Apartness.Bundles.HeytingCommutativeRing`:
+  ```agda
+  TightApartnessRelation c ℓ₁ ℓ₂ : Set _
+  ```
+
+* In `Algebra.Apartness.Structures.IsHeytingCommutativeRing`:
+  ```agda
+  IsTightApartnessRelation _≈_ _#_ : Set _
+  +-stronglyExtensional : StronglyExtensional _#_ _+_
+  *-stronglyExtensional : StronglyExtensional _#_ _*_
+  ```
 
 * In `Algebra.Consequences.Base`:
   ```agda
@@ -408,6 +512,37 @@ Additions to existing modules
   Except_RightCancellative_    : (P : Pred A p) → Op₂ A → Set _
   ```
 
+* In `Algebra.Lattice.Bundles.Raw`:
+  ```agda
+  record RawBoundedLattice c ℓ : Set (suc (c ⊔ ℓ))
+  record RawHeytingAlgebra c ℓ : Set (suc (c ⊔ ℓ))
+  record RawBooleanAlgebra c ℓ : Set (suc (c ⊔ ℓ))
+  ```
+
+* In `Algebra.Properties.AbelianGroup`:
+  ```agda
+  x-ε≈x : RightIdentity ε _-_
+  ```
+
+* In `Algebra.Properties.Monoid.Divisibility`:
+  ```agda
+  ∣ʳ-∥-reflexive : _∥_ ⇒ _∣ʳ_
+  ∣ʳ-∥-antisym : Antisymmetric _∥_ _∣ʳ_
+  ∣ʳ-∥-isPreorder : IsPreorder _∥_ _∣ʳ_
+  ∣ʳ-∥-isPartialOrder : IsPartialOrder _∥_ _∣ʳ_
+  ∣ʳ-∥-Poset : Poset _ _ _
+  ```
+
+* In `Algebra.Properties.RingWithoutOne`:
+  ```agda
+  x-0#≈x : RightIdentity 0# _-_
+  ```
+
+* In `Algebra.Structures.IsKleeneAlgebra`:
+  ```agda
+  _≤_            : Rel A _
+  ```
+
 * In `Algebra.Properties.KleeneAlgebra`:
   ```agda
   ≤-reflexive    : _≈_ ⇒ _≤_
@@ -425,11 +560,24 @@ Additions to existing modules
   _≤_            : Rel A _
   ```
 
+* In `Data.Bool.Base`:
+  ```agda
+  infixr 5 _⇨_
+  _⇨_ : Bool → Bool → Bool
+  ```
+
 * In `Data.Bool.Properties`:
   ```agda
   ¬t≤f     : ¬ true ≤ false
   ∨-monoid : Monoid 0ℓ 0ℓ
   ∧-monoid : Monoid 0ℓ 0ℓ
+
+  x⇨y≡not[x]∨y : ∀ x y → x ⇨ y ≡ not x ∨ y
+  x⇨⊥≡not[x]   : ∀ x → x ⇨ false ≡ not x
+
+  ⇨-half-left-adjoint  : ∀ z → HalfLeftAdjoint _≤_ _≤_ (z ∧_) (z ⇨_)
+  ⇨-half-right-adjoint : ∀ z → HalfRightAdjoint _≤_ _≤_ (z ∧_)(z ⇨_)
+  ⇨-adjoint            : ∀ z → Adjoint _≤_ _≤_ (z ∧_) (z ⇨_)
   ```
 
 * In `Data.Char.Base`:
@@ -465,6 +613,18 @@ Additions to existing modules
 * In `Data.Integer.GCD`:
   ```agda
   gcd[i,i]≡∣i∣ : ∀ i → gcd i i ≡ + ∣i∣
+  ```
+
+* In `Data.Integer.Properites`:
+  ```agda
+  positive? : Decidable Positive
+  positive-irrelevant : Irrelevant Positive
+  nonPositive? : Decidable NonPositive
+  nonPositive-irrelevant : Irrelevant NonPositive
+  negative? : Decidable Negative
+  negative-irrelevant : Irrelevant Negative
+  nonNegative? : Decidable NonNegative
+  nonNegative-irrelevant : Irrelevant NonNegative
   ```
 
 * In `Data.List.Base`:
@@ -539,6 +699,8 @@ Additions to existing modules
 
 * In `Data.Nat.Properties`:
   ```agda
+  nonZero-irrelevant : Irrelevant NonZero
+  nonTrivial-irrelevant : Irrelevant NonTrivial
   m≢0⇒m+n≢0     : ∀ m n .{{_ : NonZero m}} → NonZero (m + n)
   n≢0⇒m+n≢0     : ∀ m n .{{_ : NonZero n}} → NonZero (m + n)
   m≢0∧n≢0⇒m+n≢0 : ∀ m .{{_ : NonZero m}} n .{{_ : NonZero n}} → NonZero (m + n)
@@ -571,6 +733,14 @@ Additions to existing modules
   n/n≡1 : ∀ (n : ℕ) .{{_ : ℕ.NonZero n}} → + n / n ≡ 1ℚ
   -i/n≡-[i/n] : ∀ (i : ℤ) (n : ℕ) .{{_ : ℕ.NonZero n}} →
                 ℤ.- i / n ≡ - (i / n)
+  positive? : Decidable Positive
+  positive-irrelevant : Irrelevant Positive
+  nonPositive? : Decidable NonPositive
+  nonPositive-irrelevant : Irrelevant NonPositive
+  negative? : Decidable Negative
+  negative-irrelevant : Irrelevant Negative
+  nonNegative? : Decidable NonNegative
+  nonNegative-irrelevant : Irrelevant NonNegative
   >⇒≢ : _>_ ⇒ _≢_
   ≰⇒≮ : _≰_ ⇒ _≮_
   <⇒≱ : _<_ ⇒ _≱_
@@ -586,6 +756,37 @@ Additions to existing modules
                 (q ℤ.* + p) / (r ℕ.* p) ≡ q / r
   i/n+j/n≡[i+j]/n : ∀ (i j : ℤ) (n : ℕ) .{{_ : ℕ.NonZero n }} →
                     i / n + j / n ≡ (i ℤ.+ j) / n
+  +-stronglyCongruentˡ  : ∀ p → StronglyCongruent₁ _≢_ (p +_)
+  +-stronglyCongruentʳ  : ∀ r → StronglyCongruent₁ _≢_ (_+ r)
+  +-stronglyCongruent   : StronglyCongruent₂ _≢_ _+_
+  +-stronglyExtensional : StronglyExtensional _≢_ _+_
+  *-stronglyCongruentˡ  : ∀ p → StronglyCongruent₁ _≢_ (p *_)
+  *-stronglyCongruentʳ  : ∀ r → StronglyCongruent₁ _≢_ (_* r)
+  *-stronglyCongruent   : StronglyCongruent₂ _≢_ _*_
+  *-stronglyExtensional : StronglyExtensional _≢_ _*_
+  ```
+
+* In `Data.Rational.Unnormalised.Properties`:
+  ```agda
+  ≄-apartnessRelation        : ApartnessRelation _ _ _
+  ≄-isTightApartnessRelation : IsTightApartnessRelation _≃_ _≄_
+  ≄-tightApartnessRelation   : TightApartnessRelation _ _ _
+  positive? : Decidable Positive
+  positive-irrelevant : Irrelevant Positive
+  nonPositive? : Decidable NonPositive
+  nonPositive-irrelevant : Irrelevant NonPositive
+  negative? : Decidable Negative
+  negative-irrelevant : Irrelevant Negative
+  nonNegative? : Decidable NonNegative
+  nonNegative-irrelevant : Irrelevant NonNegative
+  +-stronglyCongruentˡ  : ∀ p → StronglyCongruent₁ _≄_ (p +_)
+  +-stronglyCongruentʳ  : ∀ r → StronglyCongruent₁ _≄_ (_+ r)
+  +-stronglyCongruent   : StronglyCongruent₂ _≄_ _+_
+  +-stronglyExtensional : StronglyExtensional _≄_ _+_
+  *-stronglyCongruentˡ  : ∀ p → StronglyCongruent₁ _≄_ (p *_)
+  *-stronglyCongruentʳ  : ∀ r → StronglyCongruent₁ _≄_ (_* r)
+  *-stronglyCongruent   : StronglyCongruent₂ _≄_ _*_
+  *-stronglyExtensional : StronglyExtensional _≄_ _*_
   pos⊓pos⇒pos : ∀ p .{{_ : Positive p}} q .{{_ : Positive q}} → Positive (p ⊓ q)
   nonNeg⊓nonNeg⇒nonNeg : ∀ p .{{_ : NonNegative p}} q .{{_ : NonNegative q}} → NonNegative (p ⊓ q)
   nonPos⊓⇒nonPos : ∀ p .{{_ : NonPositive p}} q → NonPositive (p ⊓ q)
@@ -602,8 +803,10 @@ Additions to existing modules
 
 * In `Data.Sum.Relation.Binary.Pointwise`:
   ```agda
-  elim : R =[ f ]⇒ T → S =[ g ]⇒ T →
-         Pointwise R S =[ Sum.[ f , g ]′ ]⇒ T
+  elim  : R =[ f ]⇒ T → S =[ g ]⇒ T → Sum.[ f , g ]′ ≗ h →
+          Pointwise R S =[ h ]⇒ T
+  elim′ : R =[ f ]⇒ T → S =[ g ]⇒ T →
+          Pointwise R S =[ Sum.[ f , g ]′ ]⇒ T
   ```
 
 * In `Data.Vec.Properties`:
@@ -715,7 +918,8 @@ Additions to existing modules
 
 * In `Function.Structures.IsLeftInverse`:
   ```agda
-  surjective : Surjective _≈₁_ _≈₂_ to
+  surjective   : Surjective _≈₁_ _≈₂_ to
+  isSurjection : IsSurjection to
   ```
 
 * In `Function.Structures.IsRightInverse`:
@@ -754,6 +958,7 @@ Additions to existing modules
 
   HalfRightAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
   HalfRightAdjoint _≤_ _⊑_ f g = ∀ {x y} → (f x ⊑ y → x ≤ g y)
+
   module KleeneAlgebra (_≤_ : Rel A ℓ₁) where
     StarLeftExpansive     : ∀ (e : A) (_+_ _*_ : Fun₂ A) (_⋆ : Fun₁ A) → Set _
     StarRightExpansive    : ∀ (e : A) (_+_ _*_ : Fun₂ A) (_⋆ : Fun₁ A) → Set _
@@ -761,6 +966,29 @@ Additions to existing modules
     StarLeftDestructive   : ∀ (_+_ _*_ : Fun₂ A) (_⋆ : Fun₁ A) → Set _
     StarRightDestructive  : ∀ (_+_ _*_ : Fun₂ A) (_⋆ : Fun₁ A) → Set _
     StarDestructive       : ∀ (_+_ _*_ : Fun₂ A) (_⋆ : Fun₁ A) → Set _
+  ```
+
+* In `Relation.Binary.Properties.DecSetoid`:
+  ```agda
+  ≉-isTightApartnessRelation : IsTightApartnessRelation _≈_ _#_
+  ≉-tightApartnessRelation   : TightApartnessRelation _ _ _
+  ```
+  Additionally,
+  ```agda
+  ≉-tight : Tight _≈_ _≉_
+  ```
+  has been redefined to reflect the change in the definition of `Tight`.
+
+* In `Relation.Nullary.Decidable.Core`:
+  ```agda
+  [¬A⇒B]⇒[A⊎B] : Dec A → (¬ A → B) → A ⊎ B
+  [A⇒B]⇒[¬A⊎B] : Dec A → (A → B) → ¬ A ⊎ B
+  ```
+
+* In `Relation.Nullary.Negation.Core`:
+  ```agda
+  [A⊎B]⇒[¬A⇒B] : A ⊎ B → ¬ A → B
+  [¬A⊎B]⇒[A⇒B] : ¬ A ⊎ B → A → B
   ```
 
 * In `Relation.Unary`:

@@ -19,7 +19,7 @@ open import Relation.Nullary.Decidable using (yes; no; _⊎?_)
 
 private
   variable
-    a b ℓ ℓ₁ ℓ₂ ℓ₃ : Level
+    a b ℓ ℓ₁ ℓ₂ ℓ₃ p : Level
     A : Set a
     B : Set b
 
@@ -34,30 +34,28 @@ L ∪ R = λ i j → L i j ⊎ R i j
 ------------------------------------------------------------------------
 -- Properties
 
-module _ (L : Rel A ℓ) (R : Rel A ℓ) where
+module _ (L : Rel A ℓ₁) (R : Rel A ℓ₂) where
 
   reflexive : Reflexive L ⊎ Reflexive R → Reflexive (L ∪ R)
   reflexive (inj₁ L-refl) = inj₁ L-refl
   reflexive (inj₂ R-refl) = inj₂ R-refl
 
-  total : Total L ⊎ Total R → Total (L ∪ R)
-  total (inj₁ L-total) x y = [ inj₁ ∘ inj₁ , inj₂ ∘ inj₁ ] (L-total x y)
-  total (inj₂ R-total) x y = [ inj₁ ∘ inj₂ , inj₂ ∘ inj₂ ] (R-total x y)
-
-  min : ∀ {⊤} → Minimum L ⊤ ⊎ Minimum R ⊤ → Minimum (L ∪ R) ⊤
-  min = [ inj₁ ∘_ , inj₂ ∘_ ]
-
-  max : ∀ {⊥} → Maximum L ⊥ ⊎ Maximum R ⊥ → Maximum (L ∪ R) ⊥
-  max = [ inj₁ ∘_ , inj₂ ∘_ ]
-
-module _ {L : Rel A ℓ} {R : Rel A ℓ} where
-
   symmetric : Symmetric L → Symmetric R → Symmetric (L ∪ R)
-  symmetric L-sym R-sym = [ inj₁ ∘ L-sym , inj₂ ∘ R-sym ]
+  symmetric L-sym R-sym = Sum.map L-sym R-sym
 
-  respects : ∀ {p} {P : A → Set p} →
+  respects : ∀ {P : A → Set p} →
              P Respects L → P Respects R → P Respects (L ∪ R)
   respects resp-L resp-R = [ resp-L , resp-R ]
+
+  total : Total L ⊎ Total R → Total (L ∪ R)
+  total (inj₁ L-total) x y = Sum.map inj₁ inj₁ (L-total x y)
+  total (inj₂ R-total) x y = Sum.map inj₂ inj₂ (R-total x y)
+
+  min : ∀ {⊥} → Minimum L ⊥ ⊎ Minimum R ⊥ → Minimum (L ∪ R) ⊥
+  min = [ inj₁ ∘_ , inj₂ ∘_ ]
+
+  max : ∀ {⊤} → Maximum L ⊤ ⊎ Maximum R ⊤ → Maximum (L ∪ R) ⊤
+  max = [ inj₁ ∘_ , inj₂ ∘_ ]
 
 module _ {≈ : Rel A ℓ₁} (L : REL A B ℓ₂) (R : REL A B ℓ₃) where
 
