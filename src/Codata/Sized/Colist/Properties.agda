@@ -222,14 +222,13 @@ drop-fromList-++-identity (a ∷ as) bs = drop-fromList-++-identity as bs
 
 drop-fromList-++-≤ : ∀ (as : List A) bs {m} → m ℕ.≤ List.length as →
                      drop m (fromList as ++ bs) ≡ fromList (List.drop m as) ++ bs
-drop-fromList-++-≤ []       bs {m = zero}  _ = ≡.refl
-drop-fromList-++-≤ (a ∷ as) bs {m = zero}  _ = ≡.refl
-drop-fromList-++-≤ (a ∷ as) bs {m = suc _} p = drop-fromList-++-≤ as bs (s≤s⁻¹ p)
+drop-fromList-++-≤ as       bs {m = zero}  _ = ≡.refl
+drop-fromList-++-≤ (_ ∷ as) bs {m = suc _} p = drop-fromList-++-≤ as bs (s≤s⁻¹ p)
 
 drop-fromList-++-≥ : ∀ (as : List A) bs {m} → m ℕ.≥ List.length as →
                      drop m (fromList as ++ bs) ≡ drop (m ℕ.∸ List.length as) bs
 drop-fromList-++-≥ []       bs             _ = ≡.refl
-drop-fromList-++-≥ (a ∷ as) bs {m = suc _} p = drop-fromList-++-≥ as bs (s≤s⁻¹ p)
+drop-fromList-++-≥ (_ ∷ as) bs {m = suc _} p = drop-fromList-++-≥ as bs (s≤s⁻¹ p)
 
 drop-⁺++-identity : ∀ (as : List⁺ A) bs →
                     drop (List⁺.length as) (as ⁺++ bs) ≡ bs .force
