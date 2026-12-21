@@ -145,7 +145,7 @@ isPreorder₁ : IsPreorder _≈_ _<_ → IsPreorder _≈_ _≤_
 isPreorder₁ PO = record
   { isEquivalence = S.isEquivalence
   ; reflexive     = reflexive
-  ; trans         = trans S.trans S.isEquivalence S.∼-resp-≈
+  ; trans         = trans S.trans S.isEquivalence S.≲-resp-≈
   }
   where module S = IsPreorder PO
 
