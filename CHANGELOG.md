@@ -920,7 +920,7 @@ Additions to existing modules
 
 * In `Relation.Binary.Structures.IsStrictPartialOrder`:
   ```agda
-  acyc : Acyclic _<_
+  acyclic : Acyclic _<_
   ```
 
 * In `Relation.Nullary.Decidable.Core`:
