@@ -82,8 +82,19 @@ Bug-fixes
 * [issue #3155](https://github.com/agda/agda-stdlib/issues/3155)
   Exposed the `≡-syntax` combinators for `Relation.Binary.Reasoning.MultiSetoid`.
 
+* In `Reflection.TCM`, add `declareData` and `defineData` to the public import
+  list of `Builtin`. This removes the need to import them manually from
+  `Agda.Builtin.Reflection`.
+
 Non-backwards compatible changes
 --------------------------------
+
+* [issue #1905](https://github.com/agda/agda-stdlib/issues/1905)
+  The definition of `Algebra.Bundles.BoundedLattice` as a synonym for
+  `IdempotentCommutativeMonoid` has been removed. The bundled definitions
+  `BoundedMeetSemilattice` and `BoundedJoinSemilattice` have been retained
+  under `Algebra.Lattice.Bundles`, along with `(Is)BoundedLattice` under
+  `Relation.Binary.Lattice.{Structures|Bundles}`.
 
 * [issue #2587](https://github.com/agda/agda-stdlib/issues/2587)
   The definitions of `Algebra.Structures.IsHeyting*` and
@@ -119,6 +130,16 @@ Non-backwards compatible changes
     hypothesis, and `Function.Construct.Symmetry.bijection-≡` is now redundant/deleted.
   - `Function.Properties.Bijection.sym-≡` is now redundant as an instance of a fully
     general symmetry property `Function.Properties.Bijection.sym`, hence also deleted.
+
+* A further minor refactoring of the `Function` hierarchy restores the division of
+  `Function.Definitions`, with the relational/implicational definitions of `Injective`
+  etc. which are parametetrised on source/target 'equality' relations remaining as
+  `Definitions`, in line with `Algebra.Definitions` and `Algebra.Structures`, while
+  the former `Strictly*` properties, defined wrt a *single* relation, are factored out
+  as `Function.Definitions.Strictly`. The change is not backwards compatible, as both
+  the parametrisation of the modules has changed, and definitions `StrictlySurjective`
+  should now be imported *qualified* as eg `Strictly.Surjective` from an import
+  `import Function.Definitions.Strictly as Strictly`.
 
 * The notation for `Decidable` relations has been (partially) standardised: thus
   - `_≡?_` (at `infix 4`) for `DecidableEquality`
@@ -177,6 +198,11 @@ Non-backwards compatible changes
   deprecated below as part of removing v1.x-era deprecations, have moreover had
   their definitions and signatures updated to use `IsMagmaHomomorphism` and
   `IsMonoidHomomorphism` respectively
+
+* In `Data.List.Base`: the function definition `[_]` has been turned into
+  a `pattern` synonym, with a companion function definition `singleton` instead.
+  Similarly for `Data.List.NonEmpty.Base`, `Data.List.Fresh.NonEmpty`, and also
+  `Data.DifferenceList.Base`, where the notation `[_]` is introduced as `syntax`.
 
 * In `Data.List.DifferenceList.Base`: `take` and `drop` are deprecated
   because they do not have a lawful relationship to their `Data.List`
@@ -246,6 +272,9 @@ Minor improvements
 
 * The definitions in `Relation.Binary.Construct.Union` have been made more
   `Level`-polymorphic.
+
+* In `Induction.WellFounded`, the final parameter of `Acc` has been changed to
+  an index.
 
 Deprecated modules
 ------------------
@@ -427,6 +456,14 @@ New modules
 * `Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.ToList` adds properties of
   the AVL's operator `toList`: `toList⁺` and `toList⁻`.
 
+* `Function.Definitions.Strictly`, factoring out the former `Strictly*` definitions
+  in `Function.Definitions`, now available as
+  ```
+  Strictly.Surjective
+  Strictly.Inverseˡ
+  Strictly.Inverseʳ
+  ```
+
 Additions to existing modules
 -----------------------------
 
@@ -470,6 +507,13 @@ Additions to existing modules
   _AlmostRightCancellative′_   : (P : Pred A p) → Op₂ A → Set _
   Provided_RightCancellative_  : (P : Pred A p) → Op₂ A → Set _
   Except_RightCancellative_    : (P : Pred A p) → Op₂ A → Set _
+  ```
+
+* In `Algebra.Lattice.Bundles.Raw`:
+  ```agda
+  record RawBoundedLattice c ℓ : Set (suc (c ⊔ ℓ))
+  record RawHeytingAlgebra c ℓ : Set (suc (c ⊔ ℓ))
+  record RawBooleanAlgebra c ℓ : Set (suc (c ⊔ ℓ))
   ```
 
 * In `Algebra.Properties.AbelianGroup`:
@@ -852,7 +896,8 @@ Additions to existing modules
 
 * In `Function.Structures.IsLeftInverse`:
   ```agda
-  surjective : Surjective _≈₁_ _≈₂_ to
+  surjective   : Surjective _≈₁_ _≈₂_ to
+  isSurjection : IsSurjection to
   ```
 
 * In `Function.Structures.IsRightInverse`:
