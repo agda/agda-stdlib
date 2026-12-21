@@ -21,7 +21,6 @@ open import Data.Product.Base using (_,_)
 open import Data.Sum.Base as Sum using (inj₁; inj₂; [_,_])
 open import Function.Base using (_∘_; flip; _$_)
 open import Level using (_⊔_)
-open import Relation.Binary.Consequences using (trans∧irr⇒asym)
 open import Relation.Binary.Construct.Union using (_∪_)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsPreorder; IsDecPreorder
