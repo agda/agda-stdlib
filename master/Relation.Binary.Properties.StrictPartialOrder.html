@@ -14,7 +14,7 @@
 
 <a id="450" class="Keyword">import</a> <a id="457" href="Relation.Binary.Construct.Flip.EqAndOrd.html" class="Module">Relation.Binary.Construct.Flip.EqAndOrd</a> <a id="497" class="Symbol">as</a> <a id="500" class="Module">EqAndOrd</a>
   <a id="511" class="Keyword">using</a> <a id="517" class="Symbol">(</a><a id="518" href="Relation.Binary.Construct.Flip.EqAndOrd.html#6297" class="Function">strictPartialOrder</a><a id="536" class="Symbol">)</a>
-<a id="538" class="Keyword">import</a> <a id="545" href="Relation.Binary.Construct.StrictToNonStrict.html" class="Module">Relation.Binary.Construct.StrictToNonStrict</a> <a id="589" class="Keyword">using</a> <a id="595" class="Symbol">(</a><a id="596" href="Relation.Binary.Construct.StrictToNonStrict.html#4713" class="Function">isPartialOrder</a><a id="610" class="Symbol">)</a>
+<a id="538" class="Keyword">import</a> <a id="545" href="Relation.Binary.Construct.StrictToNonStrict.html" class="Module">Relation.Binary.Construct.StrictToNonStrict</a> <a id="589" class="Keyword">using</a> <a id="595" class="Symbol">(</a><a id="596" href="Relation.Binary.Construct.StrictToNonStrict.html#4780" class="Function">isPartialOrder</a><a id="610" class="Symbol">)</a>
 
 <a id="613" class="Keyword">open</a> <a id="618" href="Relation.Binary.Bundles.html#5871" class="Module">StrictPartialOrder</a> <a id="637" href="Relation.Binary.Properties.StrictPartialOrder.html#408" class="Bound">SPO</a>
 
@@ -28,9 +28,9 @@
   <a id="934" class="Keyword">using</a> <a id="940" class="Symbol">()</a>
   <a id="945" class="Keyword">renaming</a>
   <a id="956" class="Symbol">(</a> <a id="958" href="Relation.Binary.Bundles.html#6035" class="Field Operator">_&lt;_</a>                  <a id="979" class="Symbol">to</a> <a id="982" class="Field Operator">_&gt;_</a>
-  <a id="988" class="Symbol">;</a> <a id="990" href="Relation.Binary.Structures.html#5071" class="Function">irrefl</a>               <a id="1011" class="Symbol">to</a> <a id="1014" class="Function">&gt;-irrefl</a>
-  <a id="1025" class="Symbol">;</a> <a id="1027" href="Relation.Binary.Structures.html#5111" class="Function">trans</a>                <a id="1048" class="Symbol">to</a> <a id="1051" class="Function">&gt;-trans</a>
-  <a id="1061" class="Symbol">;</a> <a id="1063" href="Relation.Binary.Structures.html#5146" class="Function">&lt;-resp-≈</a>             <a id="1084" class="Symbol">to</a> <a id="1087" class="Function">&gt;-resp-≈</a>
+  <a id="988" class="Symbol">;</a> <a id="990" href="Relation.Binary.Structures.html#5055" class="Function">irrefl</a>               <a id="1011" class="Symbol">to</a> <a id="1014" class="Function">&gt;-irrefl</a>
+  <a id="1025" class="Symbol">;</a> <a id="1027" href="Relation.Binary.Structures.html#5095" class="Function">trans</a>                <a id="1048" class="Symbol">to</a> <a id="1051" class="Function">&gt;-trans</a>
+  <a id="1061" class="Symbol">;</a> <a id="1063" href="Relation.Binary.Structures.html#5130" class="Function">&lt;-resp-≈</a>             <a id="1084" class="Symbol">to</a> <a id="1087" class="Function">&gt;-resp-≈</a>
   <a id="1098" class="Symbol">;</a> <a id="1100" href="Relation.Binary.Bundles.html#6077" class="Field">isStrictPartialOrder</a> <a id="1121" class="Symbol">to</a> <a id="1124" class="Field">&gt;-isStrictPartialOrder</a>
   <a id="1149" class="Symbol">)</a>
 
@@ -41,7 +41,7 @@
 
 <a id="poset"></a><a id="1336" href="Relation.Binary.Properties.StrictPartialOrder.html#1336" class="Function">poset</a> <a id="1342" class="Symbol">:</a> <a id="1344" href="Relation.Binary.Bundles.html#4447" class="Record">Poset</a> <a id="1350" class="Symbol">_</a> <a id="1352" class="Symbol">_</a> <a id="1354" class="Symbol">_</a>
 <a id="1356" href="Relation.Binary.Properties.StrictPartialOrder.html#1336" class="Function">poset</a> <a id="1362" class="Symbol">=</a> <a id="1364" class="Keyword">record</a>
-  <a id="1373" class="Symbol">{</a> <a id="1375" href="Relation.Binary.Bundles.html#4622" class="Field">isPartialOrder</a> <a id="1390" class="Symbol">=</a> <a id="1392" href="Relation.Binary.Construct.StrictToNonStrict.html#4713" class="Function">isPartialOrder</a> <a id="1407" href="Relation.Binary.Bundles.html#6077" class="Field">isStrictPartialOrder</a>
+  <a id="1373" class="Symbol">{</a> <a id="1375" href="Relation.Binary.Bundles.html#4622" class="Field">isPartialOrder</a> <a id="1390" class="Symbol">=</a> <a id="1392" href="Relation.Binary.Construct.StrictToNonStrict.html#4780" class="Function">isPartialOrder</a> <a id="1407" href="Relation.Binary.Bundles.html#6077" class="Field">isStrictPartialOrder</a>
   <a id="1430" class="Symbol">}</a>
 
 <a id="1433" class="Keyword">open</a> <a id="1438" href="Relation.Binary.Bundles.html#4447" class="Module">Poset</a> <a id="1444" href="Relation.Binary.Properties.StrictPartialOrder.html#1336" class="Function">poset</a> <a id="1450" class="Keyword">public</a>
