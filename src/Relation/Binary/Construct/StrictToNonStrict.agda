@@ -133,7 +133,7 @@ isPreorder₂ SPO = record
 isPartialOrder : IsStrictPartialOrder _≈_ _<_ → IsPartialOrder _≈_ _≤_
 isPartialOrder SPO = record
   { isPreorder = isPreorder₂ SPO
-  ; antisym    = antisym′ S.Eq.sym S.trans S.acyc
+  ; antisym    = antisym′ S.Eq.sym S.trans S.acyclic
   }
   where module S = IsStrictPartialOrder SPO
 

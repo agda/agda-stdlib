@@ -197,11 +197,11 @@ record IsStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wh
 
   module Eq = IsEquivalence isEquivalence
 
-  acyc : Acyclic _<_
-  acyc = irrefl Eq.refl
+  acyclic : Acyclic _<_
+  acyclic = irrefl Eq.refl
 
   asym : Asymmetric _<_
-  asym x<y y<x = acyc (trans x<y y<x)
+  asym x<y y<x = acyclic (trans x<y y<x)
 
   <-respˡ-≈ : _<_ Respectsˡ _≈_
   <-respˡ-≈ = proj₁ <-resp-≈
