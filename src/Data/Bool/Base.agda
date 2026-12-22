@@ -4,7 +4,7 @@
 -- The type for booleans and some operations
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Data.Bool.Base where
 
@@ -73,3 +73,7 @@ infix 0 if_then_else_
 if_then_else_ : Bool → A → A → A
 if true  then t else f = t
 if false then t else f = f
+
+infixr 5 _⇨_
+_⇨_ : Bool → Bool → Bool
+_⇨_ = if_then_else true

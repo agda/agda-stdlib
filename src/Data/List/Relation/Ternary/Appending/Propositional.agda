@@ -4,7 +4,7 @@
 -- Appending of lists using propositional equality
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Data.List.Relation.Ternary.Appending.Propositional
   {a} {A : Set a}
@@ -33,7 +33,8 @@ open General public
 ------------------------------------------------------------------------
 -- Definition
 
-infixr 5 _++_ _++[]
+infixr 5 _++_
+infix  5 _++[]
 
 _++_ : (as bs : List A) → Appending as bs (as List.++ bs)
 as ++ bs = Pw.≡⇒Pointwise-≡ refl General.++ Pw.≡⇒Pointwise-≡ refl

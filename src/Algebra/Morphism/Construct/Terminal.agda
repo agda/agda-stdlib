@@ -9,7 +9,7 @@
 -- define the morphism on the underlying `RawMonoid`
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 open import Level using (Level)
 
@@ -22,9 +22,7 @@ open import Algebra.Morphism.Structures
         ; IsNearSemiringHomomorphism; IsSemiringHomomorphism
         ; IsRingHomomorphism)
 open import Data.Product.Base using (_,_)
-open import Function.Definitions using (StrictlySurjective)
-import Relation.Binary.Morphism.Definitions as Rel
-open import Relation.Binary.Morphism.Structures using (IsRelHomomorphism)
+import Function.Definitions.Strictly as Strictly using (Surjective)
 
 open import Algebra.Construct.Terminal {c} {ℓ}
 
@@ -42,7 +40,7 @@ one _ = _
 ------------------------------------------------------------------------
 -- Basic properties
 
-strictlySurjective : A → StrictlySurjective 𝕆ne._≈_ one
+strictlySurjective : A → Strictly.Surjective 𝕆ne._≈_ one
 strictlySurjective x _ = x , _
 
 ------------------------------------------------------------------------
@@ -52,7 +50,7 @@ isMagmaHomomorphism : (M : RawMagma a ℓa) →
                       IsMagmaHomomorphism M rawMagma one
 isMagmaHomomorphism M = record
   { isRelHomomorphism = record { cong = _ }
-  ; homo = _
+  ; ∙-homo = _
   }
 
 isMonoidHomomorphism : (M : RawMonoid a ℓa) →

@@ -4,18 +4,19 @@
 -- A bunch of properties
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Data.Bool.Properties where
+
 open import Algebra.Bundles
-  using (Magma; Semigroup; Band; CommutativeMonoid
+  using (Magma; Semigroup; Band; Monoid; CommutativeMonoid
         ; IdempotentCommutativeMonoid; CommutativeSemiring; CommutativeRing)
 open import Algebra.Lattice.Bundles
   using (Lattice; DistributiveLattice; BooleanAlgebra; Semilattice)
 import Algebra.Lattice.Properties.BooleanAlgebra as BooleanAlgebraProperties
 open import Data.Bool.Base
-  using (Bool; true; false; not; _∧_; _∨_; _xor_ ; if_then_else_; T; _≤_; _<_
-        ; b≤b; f≤t; f<t)
+  using (Bool; true; false; not; _∧_; _∨_; _xor_ ; if_then_else_; _⇨_
+        ; T; _≤_; _<_; b≤b; f≤t; f<t)
 open import Data.Product.Base using (_×_; _,_; proj₁; proj₂)
 open import Data.Sum.Base using (_⊎_; inj₁; inj₂; [_,_])
 open import Function.Base using (_⟨_⟩_; const; id)
@@ -34,14 +35,15 @@ open import Relation.Binary.Bundles
 open import Relation.Binary.Definitions
   using (Decidable; DecidableEquality ; Reflexive; Transitive; Antisymmetric
         ; Minimum; Maximum; Total; Irrelevant ; Irreflexive; Asymmetric; Trans
-        ; Trichotomous; tri≈; tri<; tri>; _Respects₂_)
+        ; Trichotomous; tri≈; tri<; tri>; _Respects₂_
+        ; HalfLeftAdjoint; HalfRightAdjoint; Adjoint)
 open import Relation.Binary.PropositionalEquality.Core
-  using (_≡_; refl; sym; cong; cong₂; subst; trans; _≢_)
+  using (_≡_; refl; sym; cong; cong₂; subst; trans; _≢_; ¬[x≢x])
 open import Relation.Binary.PropositionalEquality.Properties
   using (module ≡-Reasoning; setoid; decSetoid; isEquivalence)
 open import Relation.Nullary.Decidable.Core
   using (True; yes; no; fromWitness ; toWitness)
-open import Relation.Nullary.Negation.Core using (contradiction)
+open import Relation.Nullary.Negation.Core using (¬_; contradiction)
 import Relation.Unary as U
 
 open import Algebra.Definitions {A = Bool} _≡_
@@ -59,19 +61,19 @@ private
 ------------------------------------------------------------------------
 -- Properties of _≡_
 
-infix 4 _≟_
+infix 4 _≡?_
 
-_≟_ : DecidableEquality Bool
-true  ≟ true  = yes refl
-false ≟ false = yes refl
-true  ≟ false = no λ()
-false ≟ true  = no λ()
+_≡?_ : DecidableEquality Bool
+true  ≡? true  = yes refl
+false ≡? false = yes refl
+true  ≡? false = no λ()
+false ≡? true  = no λ()
 
 ≡-setoid : Setoid 0ℓ 0ℓ
 ≡-setoid = setoid Bool
 
 ≡-decSetoid : DecSetoid 0ℓ 0ℓ
-≡-decSetoid = decSetoid _≟_
+≡-decSetoid = decSetoid _≡?_
 
 ------------------------------------------------------------------------
 -- Properties of _≤_
@@ -139,7 +141,7 @@ true  ≤? true  = yes b≤b
 ≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
 ≤-isDecTotalOrder = record
   { isTotalOrder = ≤-isTotalOrder
-  ; _≟_          = _≟_
+  ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
 
@@ -199,7 +201,7 @@ false <? true  = yes f<t
 true  <? _     = no  (λ())
 
 <-resp₂-≡ : _<_ Respects₂ _≡_
-<-resp₂-≡ = subst (_ <_) , subst (_< _)
+<-resp₂-≡ = subst (_< _) , subst (_ <_)
 
 <-irrelevant : Irrelevant _<_
 <-irrelevant f<t f<t = refl
@@ -346,6 +348,11 @@ true  <? _     = no  (λ())
 ∨-isMonoid = record
   { isSemigroup = ∨-isSemigroup
   ; identity = ∨-identity
+  }
+
+∨-monoid : Monoid 0ℓ 0ℓ
+∨-monoid = record
+  { isMonoid = ∨-isMonoid
   }
 
 ∨-isCommutativeMonoid : IsCommutativeMonoid _∨_ false
@@ -520,6 +527,11 @@ true  <? _     = no  (λ())
   ; identity = ∧-identity
   }
 
+∧-monoid : Monoid 0ℓ 0ℓ
+∧-monoid = record
+  { isMonoid = ∧-isMonoid
+  }
+
 ∧-isCommutativeMonoid : IsCommutativeMonoid _∧_ true
 ∧-isCommutativeMonoid = record
   { isMonoid = ∧-isMonoid
@@ -657,10 +669,10 @@ not-¬ {true}  refl ()
 not-¬ {false} refl ()
 
 ¬-not : ∀ {x y} → x ≢ y → x ≡ not y
-¬-not {true}  {true}  x≢y = contradiction refl x≢y
+¬-not {true}  {true}  x≢y = ¬[x≢x] x≢y
 ¬-not {true}  {false} _   = refl
 ¬-not {false} {true}  _   = refl
-¬-not {false} {false} x≢y = contradiction refl x≢y
+¬-not {false} {false} x≢y = ¬[x≢x] x≢y
 
 ------------------------------------------------------------------------
 -- Properties of _xor_
@@ -831,9 +843,35 @@ if-cong₂ : ∀ b {x y z w : A} → x ≡ z → y ≡ w →
 if-cong₂ _ refl refl = refl
 
 ------------------------------------------------------------------------
+-- Properties of _⇨_
+
+x⇨y≡not[x]∨y : ∀ x y → x ⇨ y ≡ not x ∨ y
+x⇨y≡not[x]∨y false y = refl
+x⇨y≡not[x]∨y true y = refl
+
+x⇨⊥≡not[x] : ∀ x → x ⇨ false ≡ not x
+x⇨⊥≡not[x] false = refl
+x⇨⊥≡not[x] true = refl
+
+⇨-half-left-adjoint : ∀ z → HalfLeftAdjoint _≤_ _≤_ (z ∧_) (z ⇨_)
+⇨-half-left-adjoint false x≤z⇨y = ≤-minimum _
+⇨-half-left-adjoint true  x≤z⇨y = x≤z⇨y
+
+⇨-half-right-adjoint : ∀ z → HalfRightAdjoint _≤_ _≤_ (z ∧_) (z ⇨_)
+⇨-half-right-adjoint false z∧x≤y = ≤-maximum _
+⇨-half-right-adjoint true  z∧x≤y = z∧x≤y
+
+⇨-adjoint : ∀ z → Adjoint _≤_ _≤_ (z ∧_) (z ⇨_)
+⇨-adjoint z = ⇨-half-left-adjoint z , ⇨-half-right-adjoint z
+
+------------------------------------------------------------------------
 -- Properties of T
 
 open Relation.Nullary.Decidable.Core public using (T?)
+
+¬T-≡ : ∀ {x} → (¬ T x) ⇔ x ≡ false
+¬T-≡ {false} = mk⇔ (const refl) (const id)
+¬T-≡ {true}  = mk⇔ (contradiction _) (λ ())
 
 T-≡ : ∀ {x} → T x ⇔ x ≡ true
 T-≡ {false} = mk⇔ (λ ())       (λ ())
@@ -883,4 +921,13 @@ push-function-into-if = if-float
 {-# WARNING_ON_USAGE push-function-into-if
 "Warning: push-function-into-if was deprecated in v2.0.
 Please use if-float instead."
+#-}
+
+-- Version 3.0
+
+infix 4 _≟_
+_≟_ = _≡?_
+{-# WARNING_ON_USAGE _≟_
+"Warning: _≟_ was deprecated in v3.0.
+Please use _≡?_ instead."
 #-}

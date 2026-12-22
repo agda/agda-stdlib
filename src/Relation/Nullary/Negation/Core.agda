@@ -4,7 +4,7 @@
 -- Core properties related to negation
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Relation.Nullary.Negation.Core where
 
@@ -78,6 +78,12 @@ contradiction′ ¬a a = contradiction-irr a ¬a
 contradiction₂ : A ⊎ B → ¬ A → ¬ B → Whatever
 contradiction₂ (inj₁ a) ¬a ¬b = contradiction a ¬a
 contradiction₂ (inj₂ b) ¬a ¬b = contradiction b ¬b
+
+[A⊎B]⇒[¬A⇒B] : A ⊎ B → ¬ A → B
+[A⊎B]⇒[¬A⇒B] = [ contradiction , const ]
+
+[¬A⊎B]⇒[A⇒B] : ¬ A ⊎ B → A → B
+[¬A⊎B]⇒[A⇒B] = [ contradiction′ , const ]
 
 -- Everything is stable in the double-negation monad.
 stable : ¬ ¬ Stable A

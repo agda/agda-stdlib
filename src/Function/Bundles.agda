@@ -15,25 +15,27 @@
 -- other library hierarchies, as this would duplicate the equality
 -- axioms.
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Function.Bundles where
 
 open import Function.Base using (_∘_)
-open import Function.Definitions
-import Function.Structures as FunctionStructures
+open import Function.Consequences.Propositional
+  using (strictlySurjective⇒surjective; strictlyInverseˡ⇒inverseˡ; strictlyInverseʳ⇒inverseʳ)
+import Function.Definitions as Definitions
+import Function.Definitions.Strictly as Strictly
+import Function.Structures as Structures
 open import Level using (Level; _⊔_; suc)
 open import Data.Product.Base using (_,_; proj₁; proj₂)
 open import Relation.Binary.Bundles using (Setoid)
-open import Relation.Binary.Core using (_Preserves_⟶_)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 import Relation.Binary.PropositionalEquality.Properties as ≡
-open import Function.Consequences.Propositional
 open Setoid using (isEquivalence)
 
 private
   variable
     a b ℓ₁ ℓ₂ : Level
+
 
 ------------------------------------------------------------------------
 -- Setoid bundles
@@ -43,7 +45,8 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
 
   open Setoid From using () renaming (Carrier to A; _≈_ to _≈₁_)
   open Setoid To   using () renaming (Carrier to B; _≈_ to _≈₂_)
-  open FunctionStructures _≈₁_ _≈₂_
+  open Definitions _≈₁_ _≈₂_
+  open Structures _≈₁_ _≈₂_
 
 ------------------------------------------------------------------------
 -- Bundles with one element
@@ -53,7 +56,7 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
   record Func : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
     field
       to   : A → B
-      cong : Congruent _≈₁_ _≈₂_ to
+      cong : Congruent to
 
     isCongruent : IsCongruent to
     isCongruent = record
@@ -69,8 +72,8 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
   record Injection : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
     field
       to          : A → B
-      cong        : Congruent _≈₁_ _≈₂_ to
-      injective   : Injective _≈₁_ _≈₂_ to
+      cong        : Congruent to
+      injective   : Injective to
 
     function : Func
     function = record
@@ -91,8 +94,8 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
   record Surjection : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
     field
       to         : A → B
-      cong       : Congruent _≈₁_ _≈₂_ to
-      surjective : Surjective _≈₁_ _≈₂_ to
+      cong       : Congruent to
+      surjective : Surjective to
 
     function : Func
     function = record
@@ -112,25 +115,36 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
     open IsSurjection isSurjection public
       using
       ( strictlySurjective
+      ; from
+      ; inverseˡ
+      ; strictlyInverseˡ
       )
 
     to⁻ : B → A
-    to⁻ = proj₁ ∘ surjective
+    to⁻ = from
+    {-# WARNING_ON_USAGE to⁻
+    "Warning: to⁻ was deprecated in v3.0.
+    Please use Function.Structures.IsSurjection.from instead. "
+    #-}
 
-    to∘to⁻ : ∀ x → to (to⁻ x) ≈₂ x
-    to∘to⁻ = proj₂ ∘ strictlySurjective
+    to∘to⁻ : Strictly.Inverseˡ _≈₂_ to from
+    to∘to⁻ = strictlyInverseˡ
+    {-# WARNING_ON_USAGE to∘to⁻
+    "Warning: to∘to⁻ was deprecated in v3.0
+    Please use Function.Structures.IsSurjection.strictlyInverseˡ instead. "
+    #-}
 
 
   record Bijection : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
     field
       to        : A → B
-      cong      : Congruent _≈₁_ _≈₂_ to
-      bijective : Bijective _≈₁_ _≈₂_ to
+      cong      : Congruent to
+      bijective : Bijective to
 
-    injective : Injective _≈₁_ _≈₂_ to
+    injective : Injective to
     injective = proj₁ bijective
 
-    surjective : Surjective _≈₁_ _≈₂_ to
+    surjective : Surjective to
     surjective = proj₂ bijective
 
     injection : Injection
@@ -145,8 +159,15 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       ; surjective = surjective
       }
 
-    open Injection  injection  public using (isInjection)
-    open Surjection surjection public using (isSurjection; to⁻;  strictlySurjective)
+    open Injection  injection  public
+      using (isInjection)
+    open Surjection surjection public
+      using (isSurjection
+            ; strictlySurjective
+            ; from
+            ; inverseˡ
+            ; strictlyInverseˡ
+            )
 
     isBijection : IsBijection to
     isBijection = record
@@ -154,7 +175,11 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       ; surjective  = surjective
       }
 
-    open IsBijection isBijection public using (module Eq₁; module Eq₂)
+    open IsBijection isBijection public
+      using (module Eq₁; module Eq₂
+            ; inverseʳ; strictlyInverseʳ
+            ; from-cong; from-injective; from-surjective; from-bijective
+            )
 
 
 ------------------------------------------------------------------------
@@ -164,14 +189,16 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
 
   open Setoid From using () renaming (Carrier to A; _≈_ to _≈₁_)
   open Setoid To   using () renaming (Carrier to B; _≈_ to _≈₂_)
-  open FunctionStructures _≈₁_ _≈₂_
+
+  open Definitions _≈₁_ _≈₂_
+  open Structures _≈₁_ _≈₂_
 
   record Equivalence : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
     field
       to        : A → B
       from      : B → A
-      to-cong   : Congruent _≈₁_ _≈₂_ to
-      from-cong : Congruent _≈₂_ _≈₁_ from
+      to-cong   : Congruent to
+      from-cong : Definitions.Congruent _≈₂_ _≈₁_ from
 
     toFunction : Func From To
     toFunction = record
@@ -198,9 +225,9 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
     field
       to        : A → B
       from      : B → A
-      to-cong   : Congruent _≈₁_ _≈₂_ to
-      from-cong : Congruent _≈₂_ _≈₁_ from
-      inverseˡ  : Inverseˡ _≈₁_ _≈₂_ to from
+      to-cong   : Congruent to
+      from-cong : Definitions.Congruent _≈₂_ _≈₁_ from
+      inverseˡ  : Inverseˡ to from
 
     isCongruent : IsCongruent to
     isCongruent = record
@@ -219,11 +246,16 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
     open IsLeftInverse isLeftInverse public
       using (module Eq₁; module Eq₂; strictlyInverseˡ; isSurjection)
 
+    open IsSurjection isSurjection public using (surjective)
+
     equivalence : Equivalence
     equivalence = record
       { to-cong   = to-cong
       ; from-cong = from-cong
       }
+
+    open Equivalence equivalence public
+      using (toFunction; fromFunction)
 
     isSplitSurjection : IsSplitSurjection to
     isSplitSurjection = record
@@ -235,7 +267,7 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
     surjection = record
       { to = to
       ; cong = to-cong
-      ; surjective = λ y → from y , inverseˡ
+      ; surjective = surjective
       }
 
 
@@ -244,9 +276,9 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
     field
       to        : A → B
       from      : B → A
-      to-cong   : Congruent _≈₁_ _≈₂_ to
-      from-cong : from Preserves _≈₂_ ⟶ _≈₁_
-      inverseʳ  : Inverseʳ _≈₁_ _≈₂_ to from
+      to-cong   : Congruent to
+      from-cong : Definitions.Congruent _≈₂_ _≈₁_ from
+      inverseʳ  : Inverseʳ to from
 
     isCongruent : IsCongruent to
     isCongruent = record
@@ -263,7 +295,16 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       }
 
     open IsRightInverse isRightInverse public
-      using (module Eq₁; module Eq₂; strictlyInverseʳ)
+      using (module Eq₁; module Eq₂; strictlyInverseʳ; isInjection)
+
+    open IsInjection isInjection public using (injective)
+
+    injection : Injection From To
+    injection = record
+      { to = to
+      ; cong = to-cong
+      ; injective = injective
+      }
 
     equivalence : Equivalence
     equivalence = record
@@ -271,19 +312,22 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       ; from-cong = from-cong
       }
 
+    open Equivalence equivalence public
+      using (toFunction; fromFunction)
+
 
   record Inverse : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
     field
       to        : A → B
       from      : B → A
-      to-cong   : Congruent _≈₁_ _≈₂_ to
-      from-cong : Congruent _≈₂_ _≈₁_ from
-      inverse   : Inverseᵇ _≈₁_ _≈₂_ to from
+      to-cong   : Congruent to
+      from-cong : Definitions.Congruent _≈₂_ _≈₁_ from
+      inverse   : Inverseᵇ to from
 
-    inverseˡ : Inverseˡ _≈₁_ _≈₂_ to from
+    inverseˡ : Inverseˡ to from
     inverseˡ = proj₁ inverse
 
-    inverseʳ : Inverseʳ _≈₁_ _≈₂_ to from
+    inverseʳ : Inverseʳ to from
     inverseʳ = proj₂ inverse
 
     leftInverse : LeftInverse
@@ -300,8 +344,11 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       ; inverseʳ  = inverseʳ
       }
 
-    open LeftInverse leftInverse   public using (isLeftInverse; strictlyInverseˡ)
-    open RightInverse rightInverse public using (isRightInverse; strictlyInverseʳ)
+    open LeftInverse leftInverse   public
+      using (isLeftInverse; strictlyInverseˡ
+            ; equivalence; toFunction; fromFunction)
+    open RightInverse rightInverse public
+      using (isRightInverse; strictlyInverseʳ)
 
     isInverse : IsInverse to from
     isInverse = record
@@ -320,9 +367,9 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       to         : A → B
       from₁      : B → A
       from₂      : B → A
-      to-cong    : Congruent _≈₁_ _≈₂_ to
-      from₁-cong : Congruent _≈₂_ _≈₁_ from₁
-      from₂-cong : Congruent _≈₂_ _≈₁_ from₂
+      to-cong    : Congruent to
+      from₁-cong : Definitions.Congruent _≈₂_ _≈₁_ from₁
+      from₂-cong : Definitions.Congruent _≈₂_ _≈₁_ from₂
 
 
   record BiInverse : Set (a ⊔ b ⊔ ℓ₁ ⊔ ℓ₂) where
@@ -330,11 +377,11 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
       to          : A → B
       from₁       : B → A
       from₂       : B → A
-      to-cong     : Congruent _≈₁_ _≈₂_ to
-      from₁-cong  : Congruent _≈₂_ _≈₁_ from₁
-      from₂-cong  : Congruent _≈₂_ _≈₁_ from₂
-      inverseˡ  : Inverseˡ _≈₁_ _≈₂_ to from₁
-      inverseʳ  : Inverseʳ _≈₁_ _≈₂_ to from₂
+      to-cong     : Congruent to
+      from₁-cong  : Definitions.Congruent _≈₂_ _≈₁_ from₁
+      from₂-cong  : Definitions.Congruent _≈₂_ _≈₁_ from₂
+      inverseˡ  : Inverseˡ to from₁
+      inverseʳ  : Inverseʳ to from₂
 
     to-isCongruent : IsCongruent to
     to-isCongruent = record
@@ -369,7 +416,7 @@ module _ (From : Setoid a ℓ₁) (To : Setoid b ℓ₂) where
   -- function for elements `x₁` and `x₂` are equal if `x₁ ≈ x₂` .
   --
   -- The difference is the `from-cong` law --- generally, the section
-  -- (called `Surjection.to⁻` or `SplitSurjection.from`) of a surjection
+  -- (called `Surjection.from` or `SplitSurjection.from`) of a surjection
   -- need not respect equality, whereas it must in a split surjection.
   --
   -- The two notions coincide when the equivalence relation on `B` is
@@ -447,27 +494,29 @@ A ↔ B = Inverse (≡.setoid A) (≡.setoid B)
 
 module _ {A : Set a} {B : Set b} where
 
+  open Definitions (_≡_ {A = A}) (_≡_ {A = B})
+
   mk⟶ : (A → B) → A ⟶ B
   mk⟶ to = record
     { to        = to
     ; cong      = ≡.cong to
     }
 
-  mk↣ : ∀ {to : A → B} → Injective _≡_ _≡_ to → A ↣ B
+  mk↣ : ∀ {to : A → B} → Injective to → A ↣ B
   mk↣ {to} inj = record
     { to         = to
     ; cong      = ≡.cong to
     ; injective = inj
     }
 
-  mk↠ : ∀ {to : A → B} → Surjective _≡_ _≡_ to → A ↠ B
+  mk↠ : ∀ {to : A → B} → Surjective to → A ↠ B
   mk↠ {to} surj = record
     { to         = to
     ; cong       = ≡.cong to
     ; surjective = surj
     }
 
-  mk⤖ : ∀ {to : A → B} → Bijective _≡_ _≡_ to → A ⤖ B
+  mk⤖ : ∀ {to : A → B} → Bijective to → A ⤖ B
   mk⤖ {to} bij = record
     { to        = to
     ; cong      = ≡.cong to
@@ -482,7 +531,7 @@ module _ {A : Set a} {B : Set b} where
     ; from-cong = ≡.cong from
     }
 
-  mk↩ : ∀ {to : A → B} {from : B → A} → Inverseˡ _≡_ _≡_ to from → A ↩ B
+  mk↩ : ∀ {to : A → B} {from : B → A} → Inverseˡ to from → A ↩ B
   mk↩ {to} {from} invˡ = record
     { to        = to
     ; from      = from
@@ -491,7 +540,7 @@ module _ {A : Set a} {B : Set b} where
     ; inverseˡ  = invˡ
     }
 
-  mk↪ : ∀ {to : A → B} {from : B → A} → Inverseʳ _≡_ _≡_ to from → A ↪ B
+  mk↪ : ∀ {to : A → B} {from : B → A} → Inverseʳ to from → A ↪ B
   mk↪ {to} {from} invʳ = record
     { to        = to
     ; from      = from
@@ -501,7 +550,7 @@ module _ {A : Set a} {B : Set b} where
     }
 
   mk↩↪ : ∀ {to : A → B} {from₁ : B → A} {from₂ : B → A} →
-         Inverseˡ _≡_ _≡_ to from₁ → Inverseʳ _≡_ _≡_ to from₂ → A ↩↪ B
+         Inverseˡ to from₁ → Inverseʳ to from₂ → A ↩↪ B
   mk↩↪ {to} {from₁} {from₂} invˡ invʳ = record
     { to         = to
     ; from₁      = from₁
@@ -513,7 +562,7 @@ module _ {A : Set a} {B : Set b} where
     ; inverseʳ   = invʳ
     }
 
-  mk↔ : ∀ {to : A → B} {from : B → A} → Inverseᵇ _≡_ _≡_ to from → A ↔ B
+  mk↔ : ∀ {to : A → B} {from : B → A} → Inverseᵇ to from → A ↔ B
   mk↔ {to} {from} inv = record
     { to        = to
     ; from      = from
@@ -524,14 +573,14 @@ module _ {A : Set a} {B : Set b} where
 
 
   -- Strict variant of the above.
-  mk↠ₛ : ∀ {to : A → B} → StrictlySurjective _≡_ to → A ↠ B
+  mk↠ₛ : ∀ {to : A → B} → Strictly.Surjective _≡_ to → A ↠ B
   mk↠ₛ = mk↠ ∘ strictlySurjective⇒surjective
 
   mk↔ₛ′ : ∀ (to : A → B) (from : B → A) →
-          StrictlyInverseˡ _≡_ to from →
-          StrictlyInverseʳ _≡_ to from →
+          Strictly.Inverseˡ _≡_ to from →
+          Strictly.Inverseʳ _≡_ to from →
           A ↔ B
-  mk↔ₛ′ to from invˡ invʳ = mk↔ {to} {from}
+  mk↔ₛ′ to from invˡ invʳ = mk↔
     ( strictlyInverseˡ⇒inverseˡ to invˡ
     , strictlyInverseʳ⇒inverseʳ to invʳ
     )

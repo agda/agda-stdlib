@@ -4,7 +4,7 @@
 -- Bijections on finite sets (i.e. permutations).
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Data.Fin.Permutation where
 
@@ -12,7 +12,7 @@ open import Data.Bool.Base using (true; false)
 open import Data.Fin.Base using (Fin; suc; cast; opposite; punchIn; punchOut)
 open import Data.Fin.Patterns using (0F; 1F)
 open import Data.Fin.Properties
-  using (¬Fin0; _≟_; ≟-≡-refl; ≟-≢
+  using (¬Fin0; _≡?_; ≡?-≡-refl; ≡?-≢
         ; cast-involutive; opposite-involutive
         ; punchInᵢ≢i; punchOut-punchIn; punchIn-punchOut
         ; punchOut-cong; punchOut-cong′)
@@ -23,7 +23,7 @@ open import Function.Bundles using (_↔_; Injection; Inverse; mk↔ₛ′)
 open import Function.Construct.Composition using (_↔-∘_)
 open import Function.Construct.Identity using (↔-id)
 open import Function.Construct.Symmetry using (↔-sym)
-open import Function.Definitions using (StrictlyInverseˡ; StrictlyInverseʳ)
+import Function.Definitions.Strictly as Strictly using (Inverseˡ; Inverseʳ)
 open import Function.Properties.Inverse using (↔⇒↣)
 open import Function.Base using (_∘_; _∘′_)
 open import Level using (0ℓ)
@@ -61,8 +61,8 @@ Permutation′ n = Permutation n n
 
 permutation : ∀ (f : Fin m → Fin n)
               (g : Fin n → Fin m) →
-              StrictlyInverseˡ _≡_ f g →
-              StrictlyInverseʳ _≡_ f g →
+              Strictly.Inverseˡ _≡_ f g →
+              Strictly.Inverseʳ _≡_ f g →
               Permutation m n
 permutation = mk↔ₛ′
 
@@ -166,7 +166,7 @@ remove {m} {n} i π = permutation to from inverseˡ′ inverseʳ′
   from : Fin n → Fin m
   from j = punchOut {j = πˡ (punchIn (πʳ i) j)} from-punchOut
 
-  inverseʳ′ : StrictlyInverseʳ _≡_ to from
+  inverseʳ′ : Strictly.Inverseʳ _≡_ to from
   inverseʳ′ j = begin
     from (to j)                                                     ≡⟨⟩
     punchOut {i = i} {πˡ (punchIn (πʳ i) (punchOut to-punchOut))} _ ≡⟨ punchOut-cong′ i (cong πˡ (punchIn-punchOut _)) ⟩
@@ -174,7 +174,7 @@ remove {m} {n} i π = permutation to from inverseˡ′ inverseʳ′
     punchOut {i = i} {punchIn i j}                                _ ≡⟨ punchOut-punchIn i ⟩
     j                                                               ∎
 
-  inverseˡ′ : StrictlyInverseˡ _≡_ to from
+  inverseˡ′ : Strictly.Inverseˡ _≡_ to from
   inverseˡ′ j = begin
     to (from j)                                                      ≡⟨⟩
     punchOut {i = πʳ i} {πʳ (punchIn i (punchOut from-punchOut))}  _ ≡⟨ punchOut-cong′ (πʳ i) (cong πʳ (punchIn-punchOut _)) ⟩
@@ -201,11 +201,11 @@ lift₀ {m} {n} π = permutation to from inverseˡ′ inverseʳ′
   from 0F      = 0F
   from (suc i) = suc (π ⟨$⟩ˡ i)
 
-  inverseʳ′ : StrictlyInverseʳ _≡_ to from
+  inverseʳ′ : Strictly.Inverseʳ _≡_ to from
   inverseʳ′ 0F      = refl
   inverseʳ′ (suc j) = cong suc (inverseˡ π)
 
-  inverseˡ′ : StrictlyInverseˡ _≡_ to from
+  inverseˡ′ : Strictly.Inverseˡ _≡_ to from
   inverseˡ′ 0F      = refl
   inverseˡ′ (suc j) = cong suc (inverseʳ π)
 
@@ -218,21 +218,21 @@ insert : ∀ {m n} → Fin (suc m) → Fin (suc n) → Permutation m n → Permu
 insert {m} {n} i j π = permutation to from inverseˡ′ inverseʳ′
   where
   to : Fin (suc m) → Fin (suc n)
-  to k with i ≟ k
+  to k with i ≡? k
   ... | yes i≡k = j
   ... | no  i≢k = punchIn j (π ⟨$⟩ʳ punchOut i≢k)
 
   from : Fin (suc n) → Fin (suc m)
-  from k with j ≟ k
+  from k with j ≡? k
   ... | yes j≡k = i
   ... | no  j≢k = punchIn i (π ⟨$⟩ˡ punchOut j≢k)
 
-  inverseʳ′ : StrictlyInverseʳ _≡_ to from
-  inverseʳ′ k with i ≟ k
-  ... | yes i≡k rewrite ≟-≡-refl j = i≡k
+  inverseʳ′ : Strictly.Inverseʳ _≡_ to from
+  inverseʳ′ k with i ≡? k
+  ... | yes i≡k rewrite ≡?-≡-refl j = i≡k
   ... | no  i≢k
     with j≢punchInⱼπʳpunchOuti≢k ← punchInᵢ≢i j (π ⟨$⟩ʳ punchOut i≢k) ∘ sym
-    rewrite ≟-≢ j≢punchInⱼπʳpunchOuti≢k
+    rewrite ≡?-≢ j≢punchInⱼπʳpunchOuti≢k
     = begin
     punchIn i (π ⟨$⟩ˡ punchOut j≢punchInⱼπʳpunchOuti≢k)                    ≡⟨ cong (λ l → punchIn i (π ⟨$⟩ˡ l)) (punchOut-cong j refl) ⟩
     punchIn i (π ⟨$⟩ˡ punchOut (punchInᵢ≢i j (π ⟨$⟩ʳ punchOut i≢k) ∘ sym)) ≡⟨ cong (λ l → punchIn i (π ⟨$⟩ˡ l)) (punchOut-punchIn j) ⟩
@@ -240,12 +240,12 @@ insert {m} {n} i j π = permutation to from inverseˡ′ inverseʳ′
     punchIn i (punchOut i≢k)                                               ≡⟨ punchIn-punchOut i≢k ⟩
     k                                                                      ∎
 
-  inverseˡ′ : StrictlyInverseˡ _≡_ to from
-  inverseˡ′ k with j ≟ k
-  ... | yes j≡k rewrite ≟-≡-refl i = j≡k
+  inverseˡ′ : Strictly.Inverseˡ _≡_ to from
+  inverseˡ′ k with j ≡? k
+  ... | yes j≡k rewrite ≡?-≡-refl i = j≡k
   ... | no  j≢k
     with i≢punchInᵢπˡpunchOutj≢k ← punchInᵢ≢i i (π ⟨$⟩ˡ punchOut j≢k) ∘ sym
-    rewrite ≟-≢ i≢punchInᵢπˡpunchOutj≢k
+    rewrite ≡?-≢ i≢punchInᵢπˡpunchOutj≢k
     = begin
     punchIn j (π ⟨$⟩ʳ punchOut i≢punchInᵢπˡpunchOutj≢k)                    ≡⟨ cong (λ l → punchIn j (π ⟨$⟩ʳ l)) (punchOut-cong i refl) ⟩
     punchIn j (π ⟨$⟩ʳ punchOut (punchInᵢ≢i i (π ⟨$⟩ˡ punchOut j≢k) ∘ sym)) ≡⟨ cong (λ l → punchIn j (π ⟨$⟩ʳ l)) (punchOut-punchIn i) ⟩
@@ -317,14 +317,14 @@ lift₀-cong π ρ f (suc i) = cong suc (f i)
 
 lift₀-transpose : ∀ (i j : Fin n) → transpose (suc i) (suc j) ≈ lift₀ (transpose i j)
 lift₀-transpose i j 0F      = refl
-lift₀-transpose i j (suc k) with does (k ≟ i)
+lift₀-transpose i j (suc k) with does (k ≡? i)
 ... | true = refl
-... | false with does (k ≟ j)
+... | false with does (k ≡? j)
 ...   | false = refl
 ...   | true = refl
 
 insert-punchIn : ∀ i j (π : Permutation m n) k → insert i j π ⟨$⟩ʳ punchIn i k ≡ punchIn j (π ⟨$⟩ʳ k)
-insert-punchIn i j π k with i ≟ punchIn i k
+insert-punchIn i j π k with i ≡? punchIn i k
 ... | yes i≡punchInᵢk = contradiction (sym i≡punchInᵢk) (punchInᵢ≢i i k)
 ... | no  i≢punchInᵢk = begin
   punchIn j (π ⟨$⟩ʳ punchOut i≢punchInᵢk)            ≡⟨ cong (λ l → punchIn j (π ⟨$⟩ʳ l)) (punchOut-cong i refl) ⟩
@@ -332,7 +332,7 @@ insert-punchIn i j π k with i ≟ punchIn i k
   punchIn j (π ⟨$⟩ʳ k)                               ∎
 
 insert-remove : ∀ i (π : Permutation (suc m) (suc n)) → insert i (π ⟨$⟩ʳ i) (remove i π) ≈ π
-insert-remove {m = m} {n = n} i π j with i ≟ j
+insert-remove {m = m} {n = n} i π j with i ≡? j
 ... | yes i≡j = cong (π ⟨$⟩ʳ_) i≡j
 ... | no  i≢j = begin
   punchIn (π ⟨$⟩ʳ i) (punchOut (punchInᵢ≢i i (punchOut i≢j) ∘ sym ∘ Injection.injective (↔⇒↣ π))) ≡⟨ punchIn-punchOut _ ⟩
@@ -340,7 +340,7 @@ insert-remove {m = m} {n = n} i π j with i ≟ j
   π ⟨$⟩ʳ j ∎
 
 remove-insert : ∀ i j (π : Permutation m n) → remove i (insert i j π) ≈ π
-remove-insert i j π k rewrite ≟-≡-refl i = begin
+remove-insert i j π k rewrite ≡?-≡-refl i = begin
   punchOut {i = j} _                               ≡⟨ punchOut-cong j (insert-punchIn i j π k) ⟩
   punchOut {i = j} (punchInᵢ≢i j (π ⟨$⟩ʳ k) ∘ sym) ≡⟨ punchOut-punchIn j ⟩
   π ⟨$⟩ʳ k                                         ∎

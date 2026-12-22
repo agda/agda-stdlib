@@ -4,7 +4,7 @@
 -- Pointwise sum
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Data.Sum.Relation.Binary.Pointwise where
 
@@ -17,7 +17,8 @@ open import Function.Bundles using (Inverse; mk↔)
 open import Relation.Nullary.Decidable.Core as Dec using (yes; no; map′)
 open import Relation.Nullary.Negation.Core using (¬_)
 open import Relation.Binary
-open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
+open import Relation.Binary.PropositionalEquality.Core as ≡
+  using (_≡_; _≗_)
 import Relation.Binary.PropositionalEquality.Properties as ≡
 
 private
@@ -39,11 +40,33 @@ data Pointwise {A : Set a} {B : Set b} {C : Set c} {D : Set d}
 ----------------------------------------------------------------------
 -- Functions
 
+-- General eliminator arising from initiality of `Pointwise`.
+--
+-- Type-theoreticaly/logically, `elim` is an inference rule for the
+-- consequence relation given by (indexed) inclusion between relations,
+-- describing what 'conclusion' T is derivable from what 'principal formula'
+-- `Pointwise R S` by appeal to the ancillary sequents witnessing that
+-- 'T follows from R' and 'T follows from S'.
+--
+-- Categorically, it expresses `Pointwise R S` as a suitably indexed
+-- generalisation of a coproduct, with elim generalising the usual
+-- arrow-out-of-a-colimit.
+
+module _ {f : A → C} {g : B → C}
+         (T : Rel C ℓ) (R⇒T : R =[ f ]⇒ T) (S⇒T : S =[ g ]⇒ T)
+         where
+
+  elim : ∀ {h} → Sum.[ f , g ]′ ≗ h → Pointwise R S =[ h ]⇒ T
+  elim H (inj₁ xRy) = ≡.subst₂ T (H (inj₁ _)) (H (inj₁ _)) (R⇒T xRy)
+  elim H (inj₂ xSy) = ≡.subst₂ T (H (inj₂ _)) (H (inj₂ _)) (S⇒T xSy)
+
+  elim′ : Pointwise R S =[ Sum.[ f , g ]′ ]⇒ T
+  elim′ = elim λ _ → ≡.refl
+
 map : ∀ {f : A → C} {g : B → D} →
       R =[ f ]⇒ T → S =[ g ]⇒ U →
       Pointwise R S =[ Sum.map f g ]⇒ Pointwise T U
-map R⇒T _ (inj₁ x) = inj₁ (R⇒T x)
-map _ S⇒U (inj₂ x) = inj₂ (S⇒U x)
+map R⇒T S⇒U = elim′ (Pointwise _ _) (inj₁ ∘ R⇒T) (inj₂ ∘ S⇒U)
 
 ------------------------------------------------------------------------
 -- Relational properties
@@ -79,10 +102,10 @@ drop-inj₂ (inj₂ x) = x
 ⊎-substitutive subst₁ subst₂ P (inj₂ x) = subst₂ (P ∘ inj₂) x
 
 ⊎-decidable : Decidable R → Decidable S → Decidable (Pointwise R S)
-⊎-decidable _≟₁_ _≟₂_ (inj₁ x) (inj₁ y) = Dec.map′ inj₁ drop-inj₁ (x ≟₁ y)
-⊎-decidable _≟₁_ _≟₂_ (inj₁ x) (inj₂ y) = no λ()
-⊎-decidable _≟₁_ _≟₂_ (inj₂ x) (inj₁ y) = no λ()
-⊎-decidable _≟₁_ _≟₂_ (inj₂ x) (inj₂ y) = Dec.map′ inj₂ drop-inj₂ (x ≟₂ y)
+⊎-decidable _R?_ _S?_ (inj₁ x) (inj₁ y) = Dec.map′ inj₁ drop-inj₁ (x R? y)
+⊎-decidable _R?_ _S?_ (inj₁ x) (inj₂ y) = no λ()
+⊎-decidable _R?_ _S?_ (inj₂ x) (inj₁ y) = no λ()
+⊎-decidable _R?_ _S?_ (inj₂ x) (inj₂ y) = Dec.map′ inj₂ drop-inj₂ (x S? y)
 
 ⊎-reflexive : ≈₁ ⇒ R → ≈₂ ⇒ S →
               (Pointwise ≈₁ ≈₂) ⇒ (Pointwise R S)
@@ -124,7 +147,7 @@ drop-inj₂ (inj₂ x) = x
 
 ⊎-respects₂ : R Respects₂ ≈₁ → S Respects₂ ≈₂ →
               (Pointwise R S) Respects₂ (Pointwise ≈₁ ≈₂)
-⊎-respects₂ (r₁ , l₁) (r₂ , l₂) = ⊎-respectsʳ r₁ r₂ , ⊎-respectsˡ l₁ l₂
+⊎-respects₂ (l₁ , r₁) (l₂ , r₂) = ⊎-respectsˡ l₁ l₂ , ⊎-respectsʳ r₁ r₂
 
 ------------------------------------------------------------------------
 -- Structures
@@ -142,7 +165,7 @@ drop-inj₂ (inj₂ x) = x
 ⊎-isDecEquivalence eq₁ eq₂ = record
   { isEquivalence =
       ⊎-isEquivalence (isEquivalence eq₁) (isEquivalence eq₂)
-  ; _≟_           = ⊎-decidable (_≟_ eq₁) (_≟_ eq₂)
+  ; _≈?_          = ⊎-decidable (_≈?_ eq₁) (_≈?_ eq₂)
   } where open IsDecEquivalence
 
 ⊎-isPreorder : IsPreorder ≈₁ R → IsPreorder ≈₂ S →

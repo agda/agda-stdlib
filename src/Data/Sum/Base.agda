@@ -4,11 +4,10 @@
 -- Sums (disjoint unions)
 ------------------------------------------------------------------------
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Data.Sum.Base where
 
-open import Data.Bool.Base using (true; false)
 open import Function.Base using (_∘_; _∘′_; _-⟪_⟫-_ ; id)
 open import Level using (Level; _⊔_)
 

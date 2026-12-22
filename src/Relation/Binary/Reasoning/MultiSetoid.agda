@@ -22,7 +22,7 @@
 -- as this introduces unsolved metas as the underlying base module
 -- `Base.Single` does not require `_≈_` be symmetric.
 
-{-# OPTIONS --cubical-compatible --safe #-}
+{-# OPTIONS --without-K --safe #-}
 
 module Relation.Binary.Reasoning.MultiSetoid where
 
@@ -71,6 +71,6 @@ module _ (S : Setoid a ℓ) where
 module _ {S : Setoid a ℓ} where
   open Setoid S
 
-  open ≡-syntax (IsRelatedTo S) (≡-go S)
+  open ≡-syntax (IsRelatedTo S) (≡-go S) public
   open ≈-syntax (IsRelatedTo S) (IsRelatedTo S) (≈-go S) sym public
   open end-syntax (IsRelatedTo S) (end S) public
