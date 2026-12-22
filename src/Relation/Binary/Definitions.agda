@@ -17,7 +17,10 @@ open import Function.Base using (_on_; flip)
 open import Function.Core using (Fun₁; Fun₂)
 open import Level using (Level; _⊔_; suc)
 open import Relation.Binary.Core
-open import Relation.Nullary as Nullary using (¬_; Dec)
+open import Relation.Nullary.Decidable.Core using (Dec)
+open import Relation.Nullary.Negation.Core using (¬_)
+import Relation.Nullary as Nullary
+  using (Irrelevant; Recomputable; Stable; WeaklyDecidable)
 
 private
   variable
@@ -86,6 +89,11 @@ Antisymmetric _≈_ _≤_ = Antisym _≤_ _≤_ _≈_
 
 Irreflexive : REL A B ℓ₁ → REL A B ℓ₂ → Set _
 Irreflexive _≈_ _<_ = ∀ {x y} → x ≈ y → ¬ (x < y)
+
+-- Acyclicity - the `Reflexive` counterpart of `Irreflexive`
+
+Acyclic : Rel A ℓ₁ → Set _
+Acyclic _<_ = ∀ {x} → ¬ (x < x)
 
 -- Asymmetry.
 
