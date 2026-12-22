@@ -46,12 +46,12 @@ module _ {_~_ : Rel A ℓ} where
     _~ᵒ_ = ReflClosure _~_
 
   fromSum : ∀ {x y} → x ≡ y ⊎ x ~ y → x ~ᵒ y
-  fromSum (inj₁ ≡.refl) = refl
-  fromSum (inj₂ y) = [ y ]
+  fromSum (inj₁ x≡y) = reflexive x≡y
+  fromSum (inj₂ x~y) = [ x~y ]
 
   toSum : ∀ {x y} → x ~ᵒ y → x ≡ y ⊎ x ~ y
-  toSum [ x∼y ] = inj₂ x∼y
-  toSum refl = inj₁ ≡.refl
+  toSum [ x∼y ]         = inj₂ x∼y
+  toSum (reflexive x≡y) = inj₁ x≡y
 
   ⊎⇔Refl : ∀ {a b} → (a ≡ b ⊎ a ~ b) ⇔ a ~ᵒ b
   ⊎⇔Refl = mk⇔ fromSum toSum
@@ -74,18 +74,18 @@ module _ {_~_ : Rel A ℓ} where
 
   total : Trichotomous _≡_ _~_ → Total _~ᵒ_
   total compare x y with compare x y
-  ... | tri< a _      _ = inj₁ [ a ]
-  ... | tri≈ _ ≡.refl _ = inj₁ refl
-  ... | tri> _ _      c = inj₂ [ c ]
+  ... | tri< a _   _ = inj₁ [ a ]
+  ... | tri≈ _ x≡y _ = inj₁ (reflexive x≡y)
+  ... | tri> _ _   c = inj₂ [ c ]
 
   dec : DecidableEquality A → Decidable _~_ → Decidable _~ᵒ_
   dec ≡? ~? a b = Dec.map ⊎⇔Refl (≡? a b Dec.⊎? ~? a b)
 
   decidable : Trichotomous _≡_ _~_ → Decidable _~ᵒ_
   decidable ~-tri a b with ~-tri a b
-  ... | tri< a~b  _    _ = yes [ a~b ]
-  ... | tri≈ _  ≡.refl _ = yes refl
-  ... | tri> ¬a ¬b     _ = no λ { refl → ¬b ≡.refl ; [ p ] → ¬a p }
+  ... | tri< a~b  _  _ = yes [ a~b ]
+  ... | tri≈ _   x≡y _ = yes (reflexive x≡y)
+  ... | tri> ¬a ¬b   _ = no λ { (reflexive x≡y) → ¬b x≡y ; [ p ] → ¬a p }
 
   respˡ : ∀ {P : REL A B p} → P Respectsˡ _~_ → P Respectsˡ _~ᵒ_
   respˡ p-respˡ-~ [ x∼y ] = p-respˡ-~ x∼y
