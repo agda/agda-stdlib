@@ -561,6 +561,8 @@ Additions to existing modules
 
 * In `Data.Bool.Properties`:
   ```agda
+  not-∧ : ∀ x y → not (x ∧ y) ≡ not x ∨ not y
+  not-∨ : ∀ x y → not (x ∨ y) ≡ not x ∧ not y
   ∨-monoid : Monoid 0ℓ 0ℓ
   ∧-monoid : Monoid 0ℓ 0ℓ
 

@@ -477,6 +477,14 @@ true  <? _     = no  (λ())
 ∨-∧-absorptive : Absorptive _∨_ _∧_
 ∨-∧-absorptive = ∨-abs-∧ , ∧-abs-∨
 
+not-∧ : ∀ x y → not (x ∧ y) ≡ not x ∨ not y
+not-∧ false y = refl
+not-∧ true y = refl
+
+not-∨ : ∀ x y → not (x ∨ y) ≡ not x ∧ not y
+not-∨ false y = refl
+not-∨ true y = refl
+
 ∧-isMagma : IsMagma _∧_
 ∧-isMagma = record
   { isEquivalence = isEquivalence
