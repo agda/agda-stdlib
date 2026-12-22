@@ -959,6 +959,11 @@ Additions to existing modules
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
   ```
 
+* In `Relation.Binary.Construct.Closure.Reflexive.Properties.WithK`:
+  ```agda
+  acyc-irrel : Irrelevant _~_ → Acyclic _~_ → Irrelevant (ReflClosure _~_)
+  ```
+
 * In `Relation.Binary.Construct.StrictToNonStrict`:
   ```agda
   pattern ≤-strict p
