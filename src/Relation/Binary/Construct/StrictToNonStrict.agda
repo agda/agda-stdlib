@@ -27,11 +27,9 @@ open import Relation.Binary.Structures
         ; IsStrictPartialOrder; IsPartialOrder; IsDecPartialOrder
         ; IsStrictTotalOrder; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Reflexive; Irreflexive; Trans; Transitive; Symmetric; Antisymmetric
-        ; _Respects₂_; _Respectsʳ_; _Respectsˡ_
+  using (Reflexive; Irreflexive; Symmetric; Antisymmetric; Acyclic
+        ; Trans; Transitive; _Respects₂_; _Respectsʳ_; _Respectsˡ_
         ; Decidable; Total; Trichotomous; tri<; tri≈; tri>)
-  using (Trans; Transitive; Symmetric; Irreflexive; Acyclic; Antisymmetric; Decidable
-        ; Total; _Respects₂_; _Respectsʳ_; _Respectsˡ_; Trichotomous; tri<; tri≈; tri>)
 open import Relation.Nullary.Decidable.Core using (_⊎?_; yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction)
 
@@ -72,26 +70,6 @@ refl : Reflexive _≈_ → Reflexive _≤_
 refl rfl = reflexive rfl
 
 module _ (≈-trans : Transitive _≈_) where
-antisym′ : Symmetric _≈_ → Transitive _<_ → Acyclic _<_ →
-           Antisymmetric _≈_ _≤_
-antisym′ sym trans acyc = as
-  where
-  as : Antisymmetric _≈_ _≤_
-  as (inj₂ x≈y) _          = x≈y
-  as (inj₁ _)   (inj₂ y≈x) = sym y≈x
-  as (inj₁ x<y) (inj₁ y<x) = contradiction y<x (acyc ∘ trans x<y)
-
-antisym : IsEquivalence _≈_ → Transitive _<_ → Irreflexive _≈_ _<_ →
-          Antisymmetric _≈_ _≤_
-antisym eq trans irrefl = antisym′ Eq.sym trans (irrefl Eq.refl)
-  where
-  module Eq = IsEquivalence eq
-
-trans : IsEquivalence _≈_ → _<_ Respects₂ _≈_ → Transitive _<_ →
-        Transitive _≤_
-trans eq (respˡ , respʳ) <-trans = tr
-  where
-  module Eq = IsEquivalence eq
 
   ≤-respʳ-≈ : _<_ Respectsʳ _≈_ → _≤_ Respectsʳ _≈_
   ≤-respʳ-≈ respʳ y′≈y (lesseq x≤y) =
@@ -118,19 +96,22 @@ module _ (<-trans : Transitive _<_) where
   ≤-<-trans respˡ sym (lesseq x≤y) = [ <-trans , respˡ ∘ sym ] x≤y
 
   module _  (eq : IsEquivalence _≈_) where
-    private module Eq = IsEquivalence eq
+    private
+      module Eq = IsEquivalence eq
+
+      antisym′ : Acyclic _<_ → Antisymmetric _≈_ _≤′_
+      antisym′ acyc = as
+        where
+        as : Antisymmetric _≈_ _≤′_
+        as (inj₂ x≈y) _          = x≈y
+        as (inj₁ _)   (inj₂ y≈x) = Eq.sym y≈x
+        as (inj₁ x<y) (inj₁ y<x) = contradiction y<x (acyc ∘ <-trans x<y)
 
     antisym : Irreflexive _≈_ _<_ → Antisymmetric _≈_ _≤_
-    antisym irrefl (lesseq x≤y) (lesseq y≤x) = as x≤y y≤x
-      where
-      as : Antisymmetric _≈_ _≤′_
-      as (inj₂ x≈y) _          = x≈y
-      as (inj₁ _)   (inj₂ y≈x) = Eq.sym y≈x
-      as (inj₁ x<y) (inj₁ y<x) =
-        contradiction y<x (irrefl Eq.refl ∘ <-trans x<y)
+    antisym irrefl (lesseq x≤y) (lesseq y≤x) = antisym′ (irrefl Eq.refl) x≤y y≤x
 
     trans : _<_ Respects₂ _≈_ → Transitive _≤_
-    trans (respˡ , respʳ) (lesseq x≤y) (lesseq y≤x) = lesseq $ tr x≤y y≤x
+    trans (respˡ , respʳ) (lesseq x≤y) (lesseq y≤z) = lesseq $ tr x≤y y≤z
       where
       <-≤-≤-trans : Trans _<_ _≤′_ _≤′_
       <-≤-≤-trans x<y = inj₁ ∘ <-≤′-trans respʳ x<y
@@ -189,7 +170,7 @@ isDecPreorder DPO = record
 isPartialOrder : IsStrictPartialOrder _≈_ _<_ → IsPartialOrder _≈_ _≤_
 isPartialOrder SPO = record
   { isPreorder = isPreorder₂ SPO
-  ; antisym    = antisym′ S.Eq.sym S.trans S.acyclic
+  ; antisym    = antisym S.trans S.isEquivalence S.irrefl
   }
   where module S = IsStrictPartialOrder SPO
 
