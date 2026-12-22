@@ -362,7 +362,7 @@ toℕ-isMonomorphism-< = record
 <-acyclic (odd<odd x<x)   =  <-acyclic x<x
 
 <-irrefl : Irreflexive _≡_ _<_
-<-irrefl = acyclic⇒irrefl-≡ <-acyclic
+<-irrefl = acyclic⇒irrefl-≡ _ <-acyclic
 
 <-trans : Transitive _<_
 <-trans {zero} {_}      {2[1+ _ ]} _  _  =  0<even
