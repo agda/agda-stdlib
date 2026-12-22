@@ -30,6 +30,8 @@ open import Relation.Binary.Definitions
   using (Reflexive; Irreflexive; Trans; Transitive; Symmetric; Antisymmetric
         ; _Respects₂_; _Respectsʳ_; _Respectsˡ_
         ; Decidable; Total; Trichotomous; tri<; tri≈; tri>)
+  using (Trans; Transitive; Symmetric; Irreflexive; Acyclic; Antisymmetric; Decidable
+        ; Total; _Respects₂_; _Respectsʳ_; _Respectsˡ_; Trichotomous; tri<; tri≈; tri>)
 open import Relation.Nullary.Decidable.Core using (_⊎?_; yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction)
 
@@ -70,6 +72,26 @@ refl : Reflexive _≈_ → Reflexive _≤_
 refl rfl = reflexive rfl
 
 module _ (≈-trans : Transitive _≈_) where
+antisym′ : Symmetric _≈_ → Transitive _<_ → Acyclic _<_ →
+           Antisymmetric _≈_ _≤_
+antisym′ sym trans acyc = as
+  where
+  as : Antisymmetric _≈_ _≤_
+  as (inj₂ x≈y) _          = x≈y
+  as (inj₁ _)   (inj₂ y≈x) = sym y≈x
+  as (inj₁ x<y) (inj₁ y<x) = contradiction y<x (acyc ∘ trans x<y)
+
+antisym : IsEquivalence _≈_ → Transitive _<_ → Irreflexive _≈_ _<_ →
+          Antisymmetric _≈_ _≤_
+antisym eq trans irrefl = antisym′ Eq.sym trans (irrefl Eq.refl)
+  where
+  module Eq = IsEquivalence eq
+
+trans : IsEquivalence _≈_ → _<_ Respects₂ _≈_ → Transitive _<_ →
+        Transitive _≤_
+trans eq (respˡ , respʳ) <-trans = tr
+  where
+  module Eq = IsEquivalence eq
 
   ≤-respʳ-≈ : _<_ Respectsʳ _≈_ → _≤_ Respectsʳ _≈_
   ≤-respʳ-≈ respʳ y′≈y (lesseq x≤y) =
@@ -167,7 +189,7 @@ isDecPreorder DPO = record
 isPartialOrder : IsStrictPartialOrder _≈_ _<_ → IsPartialOrder _≈_ _≤_
 isPartialOrder SPO = record
   { isPreorder = isPreorder₂ SPO
-  ; antisym    = antisym S.trans S.isEquivalence S.irrefl
+  ; antisym    = antisym′ S.Eq.sym S.trans S.acyclic
   }
   where module S = IsStrictPartialOrder SPO
 
