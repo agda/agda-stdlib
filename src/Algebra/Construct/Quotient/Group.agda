@@ -113,7 +113,7 @@ _/_ = quotientGroup
       { isRelHomomorphism = record
         { cong = ≈⇒≋
         }
-      ; homo = λ _ _ → ≋-refl
+      ; ∙-homo = λ _ _ → ≋-refl
       }
     ; ε-homo = ≋-refl
     }
