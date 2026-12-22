@@ -957,8 +957,11 @@ Additions to existing modules
 
 * In `Relation.Binary.Construct.StrictToNonStrict`:
   ```agda
-  pattern ≤-strict p = wrap (inj₁ p)
-  pattern ≤-reflexive q = wrap (inj₂ q)
+  pattern ≤-strict p = lesseq (inj₁ p)
+  pattern ≤-reflexive q = lesseq (inj₂ q)
+
+  refl : Reflexive _≈_ → Reflexive _≤_
+
   isDecPreorder : IsDecPreorder _≈_ _<_ → IsDecPreorder _≈_ _≤_
   ```
 
