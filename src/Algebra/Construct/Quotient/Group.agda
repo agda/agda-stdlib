@@ -4,7 +4,7 @@
 -- Quotient groups
 ------------------------------------------------------------------------
 
-{-# OPTIONS --safe --cubical-compatible #-}
+{-# OPTIONS --safe --without-K #-}
 
 open import Algebra.Bundles using (Group)
 open import Algebra.NormalSubgroup using (NormalSubgroup)
