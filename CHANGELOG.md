@@ -651,6 +651,11 @@ Additions to existing modules
   pattern odd≡even x≡y = odd≤even (inj₂ x≡y)
   ```
 
+* In `Data.Nat.Binary.Properties`:
+  ```agda
+  <-acyclic : Acyclic _<_
+  ```
+
 * In `Data.Nat.DivMod`:
   ```agda
   m<suc[m/n]*n : ∀ m n → m < suc (m / n) * n

@@ -40,7 +40,7 @@ open import Relation.Binary.PropositionalEquality.Algebra
   using (magma; isMagma)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym; subst₂;
-        subst; resp₂)
+        subst; resp₂; acyclic⇒irrefl-≡)
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence; setoid; decSetoid; module ≡-Reasoning;
          isEquivalence)
@@ -357,9 +357,12 @@ toℕ-isMonomorphism-< = record
 ------------------------------------------------------------------------
 -- Relational properties of _<_
 
+<-acyclic : Acyclic _<_
+<-acyclic (even<even x<x) =  <-acyclic x<x
+<-acyclic (odd<odd x<x)   =  <-acyclic x<x
+
 <-irrefl : Irreflexive _≡_ _<_
-<-irrefl refl (even<even x<x) =  <-irrefl refl x<x
-<-irrefl refl (odd<odd x<x)   =  <-irrefl refl x<x
+<-irrefl = acyclic⇒irrefl-≡ <-acyclic
 
 <-trans : Transitive _<_
 <-trans {zero} {_}      {2[1+ _ ]} _  _  =  0<even
