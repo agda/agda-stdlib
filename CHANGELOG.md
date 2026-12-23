@@ -244,7 +244,7 @@ Non-backwards compatible changes
 
 * The definition of `Relation.Binary.Construct.StrictToNonStrict` has been
   refactored to wrap the `Union` of the two relations as a `record` (with
-  constructor `lesseq`), and now re-exports the wrapped constructors of
+  constructor `≤′⇒≤`), and now re-exports the wrapped constructors of
   that union. Moreover, all of the proofs of the properties of the wrapped
   relation have been extensively refactored, with slight, but breaking, changes
   to argument order.
@@ -957,8 +957,8 @@ Additions to existing modules
 
 * In `Relation.Binary.Construct.StrictToNonStrict`:
   ```agda
-  pattern ≤-strict p = lesseq (inj₁ p)
-  pattern ≤-reflexive q = lesseq (inj₂ q)
+  pattern ≤-strict p = ≤′⇒≤ (inj₁ p)
+  pattern ≤-reflexive q = ≤′⇒≤ (inj₂ q)
 
   refl : Reflexive _≈_ → Reflexive _≤_
 
