@@ -960,7 +960,7 @@ Additions to existing modules
   pattern ≤-strict p = ≤′⇒≤ (inj₁ p)
   pattern ≤-reflexive q = ≤′⇒≤ (inj₂ q)
 
-  refl : Reflexive _≈_ → Reflexive _≤_
+  ≤-refl : Reflexive _≈_ → Reflexive _≤_
 
   isDecPreorder : IsDecPreorder _≈_ _<_ → IsDecPreorder _≈_ _≤_
   ```
