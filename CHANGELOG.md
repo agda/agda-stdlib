@@ -242,6 +242,13 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* The definition of `Relation.Binary.Construct.StrictToNonStrict` has been
+  refactored to wrap the `Union` of the two relations as a `record` (with
+  constructor `≤′⇒≤`), and now re-exports the wrapped constructors of
+  that union. Moreover, all of the proofs of the properties of the wrapped
+  relation have been extensively refactored, with slight, but breaking, changes
+  to argument order.
+
 Minor improvements
 ------------------
 
@@ -954,6 +961,16 @@ Additions to existing modules
 * In `Relation.Binary.Construct.Add.Supremum.NonStrict`:
   ```agda
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
+  ```
+
+* In `Relation.Binary.Construct.StrictToNonStrict`:
+  ```agda
+  pattern ≤-strict p = ≤′⇒≤ (inj₁ p)
+  pattern ≤-reflexive q = ≤′⇒≤ (inj₂ q)
+
+  ≤-refl : Reflexive _≈_ → Reflexive _≤_
+
+  isDecPreorder : IsDecPreorder _≈_ _<_ → IsDecPreorder _≈_ _≤_
   ```
 
 * In `Relation.Binary.Definitions`:

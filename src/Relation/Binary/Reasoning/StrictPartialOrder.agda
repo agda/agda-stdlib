@@ -58,6 +58,6 @@ open import Relation.Binary.Reasoning.Base.Triple
   <-resp-≈
   NonStrict.<⇒≤
   (NonStrict.<-≤-trans trans <-respʳ-≈)
-  (NonStrict.≤-<-trans Eq.sym trans <-respˡ-≈)
+  (NonStrict.≤-<-trans trans <-respˡ-≈ Eq.sym)
   public
 

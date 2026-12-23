@@ -39,8 +39,8 @@ import Relation.Binary.Morphism.OrderMonomorphism as OrderMonomorphism
 open import Relation.Binary.PropositionalEquality.Algebra
   using (magma; isMagma)
 open import Relation.Binary.PropositionalEquality.Core
-  using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym; subst₂;
-        subst; resp₂)
+  using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym
+        ; resp; respˡ; respʳ; resp₂; subst₂)
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence; setoid; decSetoid; module ≡-Reasoning;
          isEquivalence)
@@ -53,8 +53,6 @@ open import Algebra.Structures {A = ℕᵇ} _≡_
 import Algebra.Properties.CommutativeSemigroup as CommSemigProp
 import Algebra.Properties.CommutativeSemigroup ℕ.+-commutativeSemigroup
   as ℕ-+-semigroupProperties
-import Relation.Binary.Construct.StrictToNonStrict _≡_ _<_
-  as StrictToNonStrict
 open +-*-Solver
 
 private
@@ -378,7 +376,7 @@ toℕ-isMonomorphism-< = record
 <-trans (odd<odd x<y) (odd<odd y<z)            =  odd<odd (<-trans x<y y<z)
 
 <-asym : Asymmetric _<_
-<-asym {x} {y} = trans∧irr⇒asym refl <-trans <-irrefl {x} {y}
+<-asym x<y = <-irrefl refl ∘ <-trans x<y
 
 -- Should not be implemented via the morphism `toℕ` in order to
 -- preserve O(log n) time requirement.
@@ -395,7 +393,7 @@ toℕ-isMonomorphism-< = record
 ... | tri< x<y _    _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = even<odd x<y
 ... | tri≈ _   refl _ =  tri> (>⇒≮ gt) (>⇒≢ gt) gt
   where
-  gt = subst (_< 2[1+ x ]) refl (1+[2x]<2[1+x] x)
+  gt = resp (_< 2[1+ x ]) refl (1+[2x]<2[1+x] x)
 ... | tri> _ _ y<x =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = odd<even (inj₁ y<x)
 <-cmp 1+[2 _ ] zero =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = 0<odd
 <-cmp 1+[2 x ] 2[1+ y ]  with <-cmp x y
@@ -531,7 +529,10 @@ toℕ-isMonomorphism-≤ = record
 ≤-reflexive {x} {_} refl =  ≤-refl {x}
 
 ≤-trans : Transitive _≤_
-≤-trans = StrictToNonStrict.trans isEquivalence (resp₂ _<_) <-trans
+≤-trans (inj₁ x<y) (inj₁ y<z) = inj₁ $ <-trans x<y y<z
+≤-trans (inj₁ x<y) (inj₂ y≡z) = inj₁ $ respʳ _<_ y≡z x<y
+≤-trans (inj₂ x≡y) (inj₁ y<z) = inj₁ $ respˡ _<_ (sym x≡y) y<z
+≤-trans (inj₂ x≡y) (inj₂ y≡z) = inj₂ $ trans x≡y y≡z
 
 <-≤-trans : ∀ {x y z} → x < y → y ≤ z → x < z
 <-≤-trans x<y (inj₁ y<z)  =  <-trans x<y y<z
@@ -542,7 +543,9 @@ toℕ-isMonomorphism-≤ = record
 ≤-<-trans (inj₂ refl) y<z =  y<z
 
 ≤-antisym : Antisymmetric _≡_ _≤_
-≤-antisym = StrictToNonStrict.antisym isEquivalence <-trans <-irrefl
+≤-antisym (inj₁ x<y) (inj₁ y<x) = contradiction x<y (<-asym y<x)
+≤-antisym (inj₁ x<y) (inj₂ y≡x) = sym y≡x
+≤-antisym (inj₂ x≡y) _   = x≡y
 
 ≤-total : Total _≤_
 ≤-total x y with <-cmp x y
@@ -965,7 +968,7 @@ toℕ-homo-* x y =  aux x y (size x ℕ.+ size y) ℕ.≤-refl
     eq : size x ℕ.+ (ℕ.suc (size y)) ≡ size y ℕ.+ (ℕ.suc (size x))
     eq = ℕ-+-semigroupProperties.x∙yz≈z∙yx (size x) 1 _
 
-    |y|+1+|x|≤cnt =  subst (ℕ._≤ cnt) eq |x|+1+|y|≤cnt
+    |y|+1+|x|≤cnt =  resp (ℕ._≤ cnt) eq |x|+1+|y|≤cnt
 
   aux 1+[2 x ] 2[1+ y ] (ℕ.suc cnt) (s≤s |x|+1+|y|≤cnt) = begin
     toℕ (1+[2 x ] * 2[1+ y ])                  ≡⟨⟩
@@ -1008,7 +1011,7 @@ toℕ-homo-* x y =  aux x y (size x ℕ.+ size y) ℕ.≤-refl
     eq : size x ℕ.+ (ℕ.suc (size y)) ≡ size y ℕ.+ (ℕ.suc (size x))
     eq = ℕ-+-semigroupProperties.x∙yz≈z∙yx (size x) 1 _
 
-    |y|+1+|x|≤cnt = subst (ℕ._≤ cnt) eq |x|+1+|y|≤cnt
+    |y|+1+|x|≤cnt = resp (ℕ._≤ cnt) eq |x|+1+|y|≤cnt
 
 
 toℕ-isMagmaHomomorphism-* : IsMagmaHomomorphism *-rawMagma ℕ.*-rawMagma toℕ
