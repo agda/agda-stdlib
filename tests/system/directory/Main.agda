@@ -10,18 +10,18 @@ import Data.String.Properties as Stringₚ
 open import IO
 open import Function.Base using (_$_)
 
-open import Relation.Binary.Bundles using (DecTotalOrder)
+open import Relation.Binary.Bundles using (DecLinearOrder)
 import Relation.Binary.Construct.On as On
 
 open import System.Directory
 open import System.FilePath.Posix
 
-decTotalOrder : DecTotalOrder _ _ _
-decTotalOrder =
-  On.decTotalOrder Stringₚ.≤-decTotalOrder-≈
+decLinearOrder : DecLinearOrder _ _ _
+decLinearOrder =
+  On.decLinearOrder Stringₚ.≤-decLinearOrder-≈
                    (getFilePath {n = Nature.relative})
 
-open Sort decTotalOrder using (sort)
+open Sort decLinearOrder using (sort)
 
 main : Main
 main = run $ do
