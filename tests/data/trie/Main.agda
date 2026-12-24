@@ -21,7 +21,7 @@ open import Relation.Nary
 open import Relation.Binary.Core using (Rel)
 open import Relation.Nullary.Decidable using (¬?)
 
-open import Data.Trie Char.<-strictTotalOrder
+open import Data.Trie Char.<-strictLinearOrder
 open import Data.Tree.AVL.Value
 
 open import IO.Base
