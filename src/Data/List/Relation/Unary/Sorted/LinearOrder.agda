@@ -6,12 +6,12 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (TotalOrder)
+open import Relation.Binary.Bundles using (LinearOrder)
 
-module Data.List.Relation.Unary.Sorted.TotalOrder
-  {a ℓ₁ ℓ₂} (totalOrder : TotalOrder a ℓ₁ ℓ₂) where
+module Data.List.Relation.Unary.Sorted.LinearOrder
+  {a ℓ₁ ℓ₂} (linearOrder : LinearOrder a ℓ₁ ℓ₂) where
 
-open TotalOrder totalOrder renaming (Carrier to A)
+open LinearOrder linearOrder renaming (Carrier to A)
 
 open import Data.List.Base using (List; []; _∷_)
 open import Data.List.Relation.Unary.Linked as Linked using (Linked)

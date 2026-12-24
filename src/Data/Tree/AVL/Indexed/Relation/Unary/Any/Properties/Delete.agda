@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.Delete
-  {a ℓ₁ ℓ₂} (sto : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (sto : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Nat.Base using (ℕ)
@@ -30,7 +30,7 @@ open import Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.Join sto
 open import Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.JoinLemmas sto
   using (joinʳ⁻-here⁺; joinʳ⁻-left⁺; joinʳ⁻-right⁺; joinˡ⁻-here⁺;
          joinˡ⁻-left⁺; joinˡ⁻-right⁺; joinʳ⁻⁻; joinˡ⁻⁻)
-open StrictTotalOrder sto
+open StrictLinearOrder sto
   using (_<_; _≈_; module Eq; compare)
   renaming (Carrier to Key; trans to <-trans)
 open Eq using (_≉_; sym; trans)

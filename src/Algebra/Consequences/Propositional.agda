@@ -14,7 +14,7 @@ open import Algebra.Core using (Op₁; Op₂)
 open import Data.Sum.Base using (inj₁; inj₂)
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.Bundles using (Setoid)
-open import Relation.Binary.Definitions using (Symmetric; Total)
+open import Relation.Binary.Definitions using (Symmetric; Linear)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; cong₂; subst)
 open import Relation.Binary.PropositionalEquality.Properties
@@ -137,7 +137,7 @@ module _ {p} {P : Pred A p} (∙-comm : Commutative _∙_) where
   subst∧comm⇒sym : Symmetric (λ a b → P (a ∙ b))
   subst∧comm⇒sym = SetoidConsequences.subst∧comm⇒sym {P = P} subst ∙-comm
 
-  wlog : ∀ {r} {_R_ : Rel _ r} → Total _R_ →
+  wlog : ∀ {r} {_R_ : Rel _ r} → Linear _R_ →
          (∀ a b → a R b → P (a ∙ b)) →
          ∀ a b → P (a ∙ b)
   wlog = SetoidConsequences.wlog {P = P} subst ∙-comm

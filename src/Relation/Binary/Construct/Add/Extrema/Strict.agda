@@ -27,7 +27,7 @@ open import Relation.Binary.Definitions
   using (Asymmetric; Transitive; Decidable; Irrelevant; Trichotomous
         ; Irreflexive; Trans; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Binary.Structures
-  using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictTotalOrder)
+  using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictLinearOrder)
 
 ------------------------------------------------------------------------
 -- Definition
@@ -127,10 +127,10 @@ module _ {e} {_≈_ : Rel A e} where
 <±-isDecStrictPartialOrder-≡ =
   Sup.<⁺-isDecStrictPartialOrder-≡ ∘′ Inf.<₋-isDecStrictPartialOrder-≡
 
-<±-isStrictTotalOrder-≡ : IsStrictTotalOrder _≡_ _<_ →
-                          IsStrictTotalOrder _≡_ _<±_
-<±-isStrictTotalOrder-≡ =
-  Sup.<⁺-isStrictTotalOrder-≡ ∘′ Inf.<₋-isStrictTotalOrder-≡
+<±-isStrictLinearOrder-≡ : IsStrictLinearOrder _≡_ _<_ →
+                          IsStrictLinearOrder _≡_ _<±_
+<±-isStrictLinearOrder-≡ =
+  Sup.<⁺-isStrictLinearOrder-≡ ∘′ Inf.<₋-isStrictLinearOrder-≡
 
 ------------------------------------------------------------------------
 -- Structures + setoid equality
@@ -149,7 +149,7 @@ module _ {e} {_≈_ : Rel A e} where
   <±-isDecStrictPartialOrder =
     Sup.<⁺-isDecStrictPartialOrder ∘′ Inf.<₋-isDecStrictPartialOrder
 
-  <±-isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_ →
-                          IsStrictTotalOrder _≈±_ _<±_
-  <±-isStrictTotalOrder =
-    Sup.<⁺-isStrictTotalOrder ∘′ Inf.<₋-isStrictTotalOrder
+  <±-isStrictLinearOrder : IsStrictLinearOrder _≈_ _<_ →
+                          IsStrictLinearOrder _≈±_ _<±_
+  <±-isStrictLinearOrder =
+    Sup.<⁺-isStrictLinearOrder ∘′ Inf.<₋-isStrictLinearOrder

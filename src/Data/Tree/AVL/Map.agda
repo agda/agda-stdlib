@@ -8,10 +8,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Map
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (Bool)
@@ -30,8 +30,8 @@ private
     W : Set w
     X : Set x
 
-import Data.Tree.AVL strictTotalOrder as AVL
-open StrictTotalOrder strictTotalOrder renaming (Carrier to Key)
+import Data.Tree.AVL strictLinearOrder as AVL
+open StrictLinearOrder strictLinearOrder renaming (Carrier to Key)
 
 ------------------------------------------------------------------------
 -- The map type

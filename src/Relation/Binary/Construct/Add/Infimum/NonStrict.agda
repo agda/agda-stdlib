@@ -24,10 +24,10 @@ import Relation.Binary.Construct.Add.Infimum.Equality as Equality
   using (_≈₋_; ⊥₋≈⊥₋; ≈₋-isEquivalence; ≈₋-isDecEquivalence; ≈₋-refl; ≈₋-dec
         ; [_])
 open import Relation.Binary.Structures
-  using (IsPreorder; IsPartialOrder; IsDecPartialOrder; IsTotalOrder
-        ; IsDecTotalOrder)
+  using (IsPreorder; IsPartialOrder; IsDecPartialOrder; IsLinearOrder
+        ; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (Minimum; Reflexive; Transitive; Total; Decidable; Irrelevant; Antisymmetric
+  using (Minimum; Reflexive; Transitive; Linear; Decidable; Irrelevant; Antisymmetric
         ; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Construct.Add.Infimum using (⊥₋; [_]; _₋; ≡-dec)
 open import Relation.Nullary.Decidable.Core using (yes; no; map′)
@@ -63,10 +63,10 @@ data _≤₋_ : Rel (A ₋) (a ⊔ ℓ) where
 ≤₋-dec _≤?_ [ k ] ⊥₋    = no (λ ())
 ≤₋-dec _≤?_ [ k ] [ l ] = Dec.map′ [_] [≤]-injective (k ≤? l)
 
-≤₋-total : Total _≤_ → Total _≤₋_
-≤₋-total ≤-total ⊥₋    l     = inj₁ (⊥₋≤ l)
-≤₋-total ≤-total k     ⊥₋    = inj₂ (⊥₋≤ k)
-≤₋-total ≤-total [ k ] [ l ] = Sum.map [_] [_] (≤-total k l)
+≤₋-linear : Linear _≤_ → Linear _≤₋_
+≤₋-linear ≤-linear ⊥₋    l     = inj₁ (⊥₋≤ l)
+≤₋-linear ≤-linear k     ⊥₋    = inj₂ (⊥₋≤ k)
+≤₋-linear ≤-linear [ k ] [ l ] = Sum.map [_] [_] (≤-linear k l)
 
 ≤₋-irrelevant : Irrelevant _≤_ → Irrelevant _≤₋_
 ≤₋-irrelevant ≤-irr (⊥₋≤ k) (⊥₋≤ k) = refl
@@ -142,18 +142,18 @@ module _ {e} {_≈_ : Rel A e} where
   ; _≤?_           = ≤₋-dec _≤?_
   } where open IsDecPartialOrder ≤-isDecPartialOrder
 
-≤₋-isTotalOrder-≡ : IsTotalOrder _≡_ _≤_ → IsTotalOrder _≡_ _≤₋_
-≤₋-isTotalOrder-≡ ≤-isTotalOrder = record
+≤₋-isLinearOrder-≡ : IsLinearOrder _≡_ _≤_ → IsLinearOrder _≡_ _≤₋_
+≤₋-isLinearOrder-≡ ≤-isLinearOrder = record
   { isPartialOrder = ≤₋-isPartialOrder-≡ isPartialOrder
-  ; total          = ≤₋-total total
-  } where open IsTotalOrder ≤-isTotalOrder
+  ; linear          = ≤₋-linear linear
+  } where open IsLinearOrder ≤-isLinearOrder
 
-≤₋-isDecTotalOrder-≡ : IsDecTotalOrder _≡_ _≤_ → IsDecTotalOrder _≡_ _≤₋_
-≤₋-isDecTotalOrder-≡ ≤-isDecTotalOrder = record
-  { isTotalOrder = ≤₋-isTotalOrder-≡ isTotalOrder
+≤₋-isDecLinearOrder-≡ : IsDecLinearOrder _≡_ _≤_ → IsDecLinearOrder _≡_ _≤₋_
+≤₋-isDecLinearOrder-≡ ≤-isDecLinearOrder = record
+  { isLinearOrder = ≤₋-isLinearOrder-≡ isLinearOrder
   ; _≈?_         = ≡-dec _≈?_
   ; _≤?_         = ≤₋-dec _≤?_
-  } where open IsDecTotalOrder ≤-isDecTotalOrder
+  } where open IsDecLinearOrder ≤-isDecLinearOrder
 
 ------------------------------------------------------------------------
 -- Structures + setoid equality
@@ -182,15 +182,15 @@ module _ {e} {_≈_ : Rel A e} where
     ; _≤?_           = ≤₋-dec _≤?_
     } where open IsDecPartialOrder ≤-isDecPartialOrder
 
-  ≤₋-isTotalOrder : IsTotalOrder _≈_ _≤_ → IsTotalOrder _≈₋_ _≤₋_
-  ≤₋-isTotalOrder ≤-isTotalOrder = record
+  ≤₋-isLinearOrder : IsLinearOrder _≈_ _≤_ → IsLinearOrder _≈₋_ _≤₋_
+  ≤₋-isLinearOrder ≤-isLinearOrder = record
     { isPartialOrder = ≤₋-isPartialOrder isPartialOrder
-    ; total          = ≤₋-total total
-    } where open IsTotalOrder ≤-isTotalOrder
+    ; linear          = ≤₋-linear linear
+    } where open IsLinearOrder ≤-isLinearOrder
 
-  ≤₋-isDecTotalOrder : IsDecTotalOrder _≈_ _≤_ → IsDecTotalOrder _≈₋_ _≤₋_
-  ≤₋-isDecTotalOrder ≤-isDecTotalOrder = record
-    { isTotalOrder = ≤₋-isTotalOrder isTotalOrder
+  ≤₋-isDecLinearOrder : IsDecLinearOrder _≈_ _≤_ → IsDecLinearOrder _≈₋_ _≤₋_
+  ≤₋-isDecLinearOrder ≤-isDecLinearOrder = record
+    { isLinearOrder = ≤₋-isLinearOrder isLinearOrder
     ; _≈?_         = ≈₋-dec _≈?_
     ; _≤?_         = ≤₋-dec _≤?_
-    } where open IsDecTotalOrder ≤-isDecTotalOrder
+    } where open IsDecLinearOrder ≤-isDecLinearOrder

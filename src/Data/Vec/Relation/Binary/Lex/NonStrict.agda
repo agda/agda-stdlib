@@ -24,14 +24,14 @@ open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (REL; Rel; _⇒_)
 open import Relation.Binary.Bundles
   using (Poset; StrictPartialOrder; DecPoset; DecStrictPartialOrder
-        ; DecTotalOrder; StrictTotalOrder; Preorder; TotalOrder)
+        ; DecLinearOrder; StrictLinearOrder; Preorder; LinearOrder)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsPartialOrder; IsStrictPartialOrder; IsDecPartialOrder
-        ; IsDecStrictPartialOrder; IsDecTotalOrder; IsStrictTotalOrder
-        ; IsPreorder; IsTotalOrder)
+        ; IsDecStrictPartialOrder; IsDecLinearOrder; IsStrictLinearOrder
+        ; IsPreorder; IsLinearOrder)
 open import Relation.Binary.Definitions
   using (Irreflexive; _Respects₂_; Antisymmetric; Asymmetric; Symmetric; Trans
-        ; Decidable; Total; Trichotomous)
+        ; Decidable; Linear; Trichotomous)
 import Relation.Binary.Construct.NonStrictToStrict as Conv
 open import Relation.Nullary.Decidable.Core using (yes; no)
 
@@ -98,10 +98,10 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
     (IsEquivalence.isPartialEquivalence ≈-equiv)
     (Conv.<-resp-≈ _ _ ≈-equiv ≼-resp-≈)
 
-  <-cmp : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ → Total _≼_ →
+  <-cmp : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ → Linear _≼_ →
           ∀ {n} → Trichotomous (_≋_ {n} {n}) _<_
-  <-cmp ≈-sym _≈?_ ≼-antisym ≼-total = Strict.<-cmp ≈-sym
-    (Conv.<-trichotomous _ _ ≈-sym _≈?_ ≼-antisym ≼-total)
+  <-cmp ≈-sym _≈?_ ≼-antisym ≼-linear = Strict.<-cmp ≈-sym
+    (Conv.<-trichotomous _ _ ≈-sym _≈?_ ≼-antisym ≼-linear)
 
   <-dec : Decidable _≈_ → Decidable _≼_ → ∀ {m n} → Decidable (_<_ {m} {n})
   <-dec _≈?_ _≼?_ = Core.decidable (no id) _≈?_
@@ -120,10 +120,10 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
   <-isDecStrictPartialOrder ≼-isDecPartialOrder {n} = Strict.<-isDecStrictPartialOrder
     (Conv.<-isDecStrictPartialOrder _ _ ≼-isDecPartialOrder)
 
-  <-isStrictTotalOrder : IsDecTotalOrder _≈_ _≼_ →
-                         ∀ {n} → IsStrictTotalOrder (_≋_ {n} {n}) _<_
-  <-isStrictTotalOrder ≼-isDecTotalOrder {n} = Strict.<-isStrictTotalOrder
-    (Conv.<-isStrictTotalOrder₂ _ _ ≼-isDecTotalOrder)
+  <-isStrictLinearOrder : IsDecLinearOrder _≈_ _≼_ →
+                         ∀ {n} → IsStrictLinearOrder (_≋_ {n} {n}) _<_
+  <-isStrictLinearOrder ≼-isDecLinearOrder {n} = Strict.<-isStrictLinearOrder
+    (Conv.<-isStrictLinearOrder₂ _ _ ≼-isDecLinearOrder)
 
 ------------------------------------------------------------------------
 -- Bundles
@@ -138,10 +138,10 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
   { isDecStrictPartialOrder = <-isDecStrictPartialOrder isDecPartialOrder {n = n}
   } where open DecPoset ≼-dpo
 
-<-strictTotalOrder : DecTotalOrder a ℓ₁ ℓ₂ → ℕ → StrictTotalOrder _ _ _
-<-strictTotalOrder ≼-dto n = record
-  { isStrictTotalOrder = <-isStrictTotalOrder isDecTotalOrder {n = n}
-  } where open DecTotalOrder ≼-dto
+<-strictLinearOrder : DecLinearOrder a ℓ₁ ℓ₂ → ℕ → StrictLinearOrder _ _ _
+<-strictLinearOrder ≼-dto n = record
+  { isStrictLinearOrder = <-isStrictLinearOrder isDecLinearOrder {n = n}
+  } where open DecLinearOrder ≼-dto
 
 ------------------------------------------------------------------------
 -- Properties of Lex-≤
@@ -184,10 +184,10 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
   <-transˡ : IsPartialOrder _≈_ _≼_ → ∀ {m n o} → Trans (_<_ {m} {n}) (_≤_ {n} {o}) _<_
   <-transˡ ≼-po xs<ys ys≤zs = Core.map-P proj₁ (trans ≼-po xs<ys ys≤zs)
 
-  ≤-total : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ → Total _≼_ →
-            ∀ {n} → Total (_≤_ {n})
-  ≤-total ≈-sym _≈?_ ≼-antisym ≼-total = Strict.≤-total ≈-sym
-    (Conv.<-trichotomous _ _ ≈-sym _≈?_ ≼-antisym ≼-total)
+  ≤-linear : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ → Linear _≼_ →
+            ∀ {n} → Linear (_≤_ {n})
+  ≤-linear ≈-sym _≈?_ ≼-antisym ≼-linear = Strict.≤-linear ≈-sym
+    (Conv.<-trichotomous _ _ ≈-sym _≈?_ ≼-antisym ≼-linear)
 
   ≤-dec : Decidable _≈_ → Decidable _≼_ →
           ∀ {m n} → Decidable (_≤_ {m} {n})
@@ -216,13 +216,13 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
                         ∀ {n} → IsDecPartialOrder (_≋_ {n} {n}) _≤_
   ≤-isDecPartialOrder ≼-dpo = Strict.≤-isDecPartialOrder (Conv.<-isDecStrictPartialOrder _ _ ≼-dpo)
 
-  ≤-isTotalOrder : Decidable _≈_ → IsTotalOrder _≈_ _≼_ →
-                   ∀ {n} → IsTotalOrder (_≋_ {n} {n}) _≤_
-  ≤-isTotalOrder _≈?_ ≼-isTotalOrder = Strict.≤-isTotalOrder (Conv.<-isStrictTotalOrder₁ _ _ _≈?_ ≼-isTotalOrder)
+  ≤-isLinearOrder : Decidable _≈_ → IsLinearOrder _≈_ _≼_ →
+                   ∀ {n} → IsLinearOrder (_≋_ {n} {n}) _≤_
+  ≤-isLinearOrder _≈?_ ≼-isLinearOrder = Strict.≤-isLinearOrder (Conv.<-isStrictLinearOrder₁ _ _ _≈?_ ≼-isLinearOrder)
 
-  ≤-isDecTotalOrder : IsDecTotalOrder _≈_ _≼_ →
-                      ∀ {n} → IsDecTotalOrder (_≋_ {n} {n}) _≤_
-  ≤-isDecTotalOrder ≼-isDecTotalOrder  = Strict.≤-isDecTotalOrder (Conv.<-isStrictTotalOrder₂ _ _ ≼-isDecTotalOrder)
+  ≤-isDecLinearOrder : IsDecLinearOrder _≈_ _≼_ →
+                      ∀ {n} → IsDecLinearOrder (_≋_ {n} {n}) _≤_
+  ≤-isDecLinearOrder ≼-isDecLinearOrder  = Strict.≤-isDecLinearOrder (Conv.<-isStrictLinearOrder₂ _ _ ≼-isDecLinearOrder)
 
 ------------------------------------------------------------------------
 -- Bundles
@@ -242,15 +242,15 @@ module _ {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂} where
   { isDecPartialOrder = ≤-isDecPartialOrder isDecPartialOrder {n = n}
   } where open DecPoset ≼-dpo
 
-≤-totalOrder : (≼-dto : TotalOrder a ℓ₁ ℓ₂) → Decidable (TotalOrder._≈_ ≼-dto) → ℕ → TotalOrder _ _ _
-≤-totalOrder ≼-dto _≈?_ n = record
-  { isTotalOrder = ≤-isTotalOrder _≈?_ isTotalOrder {n = n}
-  } where open TotalOrder ≼-dto
+≤-linearOrder : (≼-dto : LinearOrder a ℓ₁ ℓ₂) → Decidable (LinearOrder._≈_ ≼-dto) → ℕ → LinearOrder _ _ _
+≤-linearOrder ≼-dto _≈?_ n = record
+  { isLinearOrder = ≤-isLinearOrder _≈?_ isLinearOrder {n = n}
+  } where open LinearOrder ≼-dto
 
-≤-decTotalOrder : DecTotalOrder a ℓ₁ ℓ₂ → ℕ → DecTotalOrder _ _ _
-≤-decTotalOrder ≼-dto n = record
-  { isDecTotalOrder = ≤-isDecTotalOrder isDecTotalOrder {n = n}
-  } where open DecTotalOrder ≼-dto
+≤-decLinearOrder : DecLinearOrder a ℓ₁ ℓ₂ → ℕ → DecLinearOrder _ _ _
+≤-decLinearOrder ≼-dto n = record
+  { isDecLinearOrder = ≤-isDecLinearOrder isDecLinearOrder {n = n}
+  } where open DecLinearOrder ≼-dto
 
 ------------------------------------------------------------------------
 -- Reasoning

@@ -12,8 +12,8 @@ open import Data.Bool.Base using (Bool)
 open import Data.Char.Base as Char using (Char; _≈_; _≉_; _<_; _≤_; toℕ)
 import Data.Nat.Base as ℕ using (ℕ; _<_; _≤_)
 import Data.Nat.Properties as ℕ
-  using (_<?_; <-cmp; <-isStrictPartialOrder; <-isStrictTotalOrder
-        ; <-strictPartialOrder; <-strictTotalOrder; <-irrefl; <-trans; <-asym
+  using (_<?_; <-cmp; <-isStrictPartialOrder; <-isStrictLinearOrder
+        ; <-strictPartialOrder; <-strictLinearOrder; <-irrefl; <-trans; <-asym
         ; _≡?_)
 open import Data.Product.Base using (_,_)
 open import Function.Base using (const; _∘′_)
@@ -21,10 +21,10 @@ open import Relation.Nullary using (¬_; yes; no)
 open import Relation.Nullary.Decidable using (map′; isYes)
 open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; StrictPartialOrder; StrictTotalOrder; Preorder
+  using (Setoid; DecSetoid; StrictPartialOrder; StrictLinearOrder; Preorder
         ; Poset; DecPoset)
 open import Relation.Binary.Structures
-  using (IsDecEquivalence; IsStrictPartialOrder; IsStrictTotalOrder
+  using (IsDecEquivalence; IsStrictPartialOrder; IsStrictLinearOrder
         ; IsPreorder; IsPartialOrder; IsDecPartialOrder; IsEquivalence)
 open import Relation.Binary.Definitions
   using (Decidable; DecidableEquality; Trichotomous; Irreflexive
@@ -33,7 +33,7 @@ open import Relation.Binary.Definitions
 import Relation.Binary.Construct.On as On
   using (setoid; decSetoid
         ; decidable; transitive; asymmetric; isStrictPartialOrder
-        ; isStrictTotalOrder; strictPartialOrder; strictTotalOrder)
+        ; isStrictLinearOrder; strictPartialOrder; strictLinearOrder)
 import Relation.Binary.Construct.Closure.Reflexive as Refl
   using (reflexive)
 import Relation.Binary.Construct.Closure.Reflexive.Properties as Refl
@@ -146,8 +146,8 @@ _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
                   , (λ {c} → ≡.subst (c <_))
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
-<-isStrictTotalOrder = record
+<-isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_
+<-isStrictLinearOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
   ; compare              = <-cmp
   }
@@ -157,9 +157,9 @@ _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
-<-strictTotalOrder : StrictTotalOrder _ _ _
-<-strictTotalOrder = record
-  { isStrictTotalOrder = <-isStrictTotalOrder
+<-strictLinearOrder : StrictLinearOrder _ _ _
+<-strictLinearOrder = record
+  { isStrictLinearOrder = <-isStrictLinearOrder
   }
 
 ------------------------------------------------------------------------

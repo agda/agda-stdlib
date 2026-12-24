@@ -9,7 +9,7 @@
 open import Data.Product.Base
   using (map₁; map₂; ∃; _×_; Σ-syntax; proj₁; _,_; -,_)
 open import Relation.Binary.Core using (Rel)
-open import Relation.Binary.Structures using (IsStrictTotalOrder)
+open import Relation.Binary.Structures using (IsStrictLinearOrder)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_; cong; subst)
 import Data.Tree.AVL.Value
 
@@ -17,7 +17,7 @@ module Data.Tree.AVL.IndexedMap
   {i k v ℓ}
   {Index : Set i} {Key : Index → Set k}  (Value : Index → Set v)
   {_<_ : Rel (∃ Key) ℓ}
-  (isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_)
+  (isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_)
   where
 
 import Data.Tree.AVL
@@ -52,7 +52,7 @@ private
 
 private
   open module AVL =
-    Data.Tree.AVL (record { isStrictTotalOrder = isStrictTotalOrder })
+    Data.Tree.AVL (record { isStrictLinearOrder = isStrictLinearOrder })
     using () renaming (Tree to Map′)
 
 Map = Map′ (AVL.MkValue (Value ∘ proj₁) (subst Value ∘′ cong proj₁))

@@ -584,8 +584,8 @@ private
 ≤-antisym : Antisymmetric _≡_ _≤_
 ≤-antisym (*≤* le₁) (*≤* le₂) = ≃⇒≡ (*≡* (ℤ.≤-antisym le₁ le₂))
 
-≤-total : Total _≤_
-≤-total p q = [ inj₁ ∘ *≤* , inj₂ ∘ *≤* ]′ (ℤ.≤-total (↥ p ℤ.* ↧ q) (↥ q ℤ.* ↧ p))
+≤-linear : Linear _≤_
+≤-linear p q = [ inj₁ ∘ *≤* , inj₂ ∘ *≤* ]′ (ℤ.≤-linear (↥ p ℤ.* ↧ q) (↥ q ℤ.* ↧ p))
 
 infix 4 _≤?_ _≥?_
 
@@ -608,10 +608,10 @@ _≥?_ = flip _≤?_
   ; trans         = ≤-trans
   }
 
-≤-isTotalPreorder : IsTotalPreorder _≡_ _≤_
-≤-isTotalPreorder = record
+≤-isLinearPreorder : IsLinearPreorder _≡_ _≤_
+≤-isLinearPreorder = record
   { isPreorder = ≤-isPreorder
-  ; total      = ≤-total
+  ; linear      = ≤-linear
   }
 
 ≤-isPartialOrder : IsPartialOrder _≡_ _≤_
@@ -620,15 +620,15 @@ _≥?_ = flip _≤?_
   ; antisym    = ≤-antisym
   }
 
-≤-isTotalOrder : IsTotalOrder _≡_ _≤_
-≤-isTotalOrder = record
+≤-isLinearOrder : IsLinearOrder _≡_ _≤_
+≤-isLinearOrder = record
   { isPartialOrder = ≤-isPartialOrder
-  ; total          = ≤-total
+  ; linear          = ≤-linear
   }
 
-≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
-≤-isDecTotalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-isDecLinearOrder : IsDecLinearOrder _≡_ _≤_
+≤-isDecLinearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
@@ -636,17 +636,17 @@ _≥?_ = flip _≤?_
 ------------------------------------------------------------------------
 -- Bundles
 
-≤-totalPreorder : TotalPreorder 0ℓ 0ℓ 0ℓ
-≤-totalPreorder = record
-  { isTotalPreorder = ≤-isTotalPreorder
+≤-linearPreorder : LinearPreorder 0ℓ 0ℓ 0ℓ
+≤-linearPreorder = record
+  { isLinearPreorder = ≤-isLinearPreorder
   }
 
-≤-decTotalOrder : DecTotalOrder _ _ _
-≤-decTotalOrder = record
+≤-decLinearOrder : DecLinearOrder _ _ _
+≤-decLinearOrder = record
   { Carrier         = ℚ
   ; _≈_             = _≡_
   ; _≤_             = _≤_
-  ; isDecTotalOrder = ≤-isDecTotalOrder
+  ; isDecLinearOrder = ≤-isDecLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -817,15 +817,15 @@ _>?_ = flip _<?_
   ; <-resp-≈      = <-resp-≡
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
-<-isStrictTotalOrder = record
+<-isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_
+<-isStrictLinearOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
   ; compare              = <-cmp
   }
 
 <-isDenseLinearOrder : IsDenseLinearOrder _≡_ _<_
 <-isDenseLinearOrder = record
-  { isStrictTotalOrder = <-isStrictTotalOrder
+  { isStrictLinearOrder = <-isStrictLinearOrder
   ; dense              = <-dense
   }
 
@@ -837,9 +837,9 @@ _>?_ = flip _<?_
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
-<-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ
-<-strictTotalOrder = record
-  { isStrictTotalOrder = <-isStrictTotalOrder
+<-strictLinearOrder : StrictLinearOrder 0ℓ 0ℓ 0ℓ
+<-strictLinearOrder = record
+  { isStrictLinearOrder = <-isStrictLinearOrder
   }
 
 <-denseLinearOrder : DenseLinearOrder 0ℓ 0ℓ 0ℓ
@@ -1719,13 +1719,13 @@ p≥q⇒p⊓q≡q {p@record{}} {q@record{}} p≥q with p ≤ᵇ q in p≤q
 ... | true  = ≤-antisym (≤ᵇ⇒≤ (subst T (sym p≤q) _)) p≥q
 ... | false = refl
 
-⊓-operator : MinOperator ≤-totalPreorder
+⊓-operator : MinOperator ≤-linearPreorder
 ⊓-operator = record
   { x≤y⇒x⊓y≈x = p≤q⇒p⊓q≡p
   ; x≥y⇒x⊓y≈y = p≥q⇒p⊓q≡q
   }
 
-⊔-operator : MaxOperator ≤-totalPreorder
+⊔-operator : MaxOperator ≤-linearPreorder
 ⊔-operator = record
   { x≤y⇒x⊔y≈y = p≤q⇒p⊔q≡q
   ; x≥y⇒x⊔y≈x = p≥q⇒p⊔q≡p

@@ -9,8 +9,8 @@
 module Data.Fin.Instances where
 
 open import Data.Fin.Base using (Fin)
-open import Data.Fin.Properties using (≡-isDecEquivalence; ≤-isDecTotalOrder)
+open import Data.Fin.Properties using (≡-isDecEquivalence; ≤-isDecLinearOrder)
 
 instance
   Fin-≡-isDecEquivalence = ≡-isDecEquivalence
-  Fin-≤-isDecTotalOrder = ≤-isDecTotalOrder
+  Fin-≤-isDecLinearOrder = ≤-isDecLinearOrder

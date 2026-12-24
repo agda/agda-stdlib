@@ -7,10 +7,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Map.Membership.Propositional
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Product.Base using (_×_)
@@ -22,9 +22,9 @@ open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
 open import Relation.Nullary.Negation.Core using (¬_)
 
-open StrictTotalOrder strictTotalOrder using (_≈_) renaming (Carrier to Key)
-open import Data.Tree.AVL.Map strictTotalOrder using (Map)
-open import Data.Tree.AVL.Map.Relation.Unary.Any strictTotalOrder using (Any)
+open StrictLinearOrder strictLinearOrder using (_≈_) renaming (Carrier to Key)
+open import Data.Tree.AVL.Map strictLinearOrder using (Map)
+open import Data.Tree.AVL.Map.Relation.Unary.Any strictLinearOrder using (Any)
 
 
 private

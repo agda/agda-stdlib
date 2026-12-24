@@ -110,10 +110,10 @@ Dense _<_ = ∀ {x y} → x < y → ∃[ z ] x < z × z < y
 Connex : REL A B ℓ₁ → REL B A ℓ₂ → Set _
 Connex P Q = ∀ x y → P x y ⊎ Q y x
 
--- Totality.
+-- Linearity, for order relations.
 
-Total : Rel A ℓ → Set _
-Total _∼_ = Connex _∼_ _∼_
+Linear : Rel A ℓ → Set _
+Linear _∼_ = Connex _∼_ _∼_
 
 -- Generalised trichotomy - exactly one of three types has a witness.
 

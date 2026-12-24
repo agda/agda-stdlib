@@ -7,10 +7,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Map.Membership.Propositional.Properties
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (true; false)
@@ -32,19 +32,19 @@ open import Relation.Nullary.Reflects using (Reflects)
 open import Relation.Nullary.Decidable.Core using (yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction; ¬_)
 
-open StrictTotalOrder strictTotalOrder renaming (Carrier to Key) hiding (trans)
+open StrictLinearOrder strictLinearOrder renaming (Carrier to Key) hiding (trans)
 open Eq using (refl; sym; trans)
-open import Data.Tree.AVL strictTotalOrder using (tree)
-open import Data.Tree.AVL.Indexed strictTotalOrder using (key)
-import Data.Tree.AVL.Indexed.Relation.Unary.Any strictTotalOrder as IAny
-import Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties strictTotalOrder as IAnyₚ
-open import Data.Tree.AVL.Key strictTotalOrder using (⊥⁺<[_]<⊤⁺)
-open import Data.Tree.AVL.Map strictTotalOrder
+open import Data.Tree.AVL strictLinearOrder using (tree)
+open import Data.Tree.AVL.Indexed strictLinearOrder using (key)
+import Data.Tree.AVL.Indexed.Relation.Unary.Any strictLinearOrder as IAny
+import Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties strictLinearOrder as IAnyₚ
+open import Data.Tree.AVL.Key strictLinearOrder using (⊥⁺<[_]<⊤⁺)
+open import Data.Tree.AVL.Map strictLinearOrder
   using (Map; empty; insert; lookup; member; singleton)
-open import Data.Tree.AVL.Map.Relation.Unary.Any strictTotalOrder as Map
+open import Data.Tree.AVL.Map.Relation.Unary.Any strictLinearOrder as Map
   using (Any)
-open import Data.Tree.AVL.Map.Membership.Propositional strictTotalOrder
-open import Data.Tree.AVL.Relation.Unary.Any strictTotalOrder as Any
+open import Data.Tree.AVL.Map.Membership.Propositional strictLinearOrder
+open import Data.Tree.AVL.Relation.Unary.Any strictLinearOrder as Any
   using (tree)
 
 private

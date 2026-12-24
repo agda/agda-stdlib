@@ -1,19 +1,19 @@
 ------------------------------------------------------------------------
 -- The Agda standard library
 --
--- Properties of a min operator derived from a spec over a total
+-- Properties of a min operator derived from a spec over a linear
 -- preorder.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --without-K --safe #-}
 
 open import Algebra.Construct.NaturalChoice.Base using (MinOperator)
-open import Relation.Binary.Bundles using (TotalPreorder)
+open import Relation.Binary.Bundles using (LinearPreorder)
 
 module Algebra.Lattice.Construct.NaturalChoice.MinOp
-  {a ℓ₁ ℓ₂} {O : TotalPreorder a ℓ₁ ℓ₂} (minOp : MinOperator O) where
+  {a ℓ₁ ℓ₂} {O : LinearPreorder a ℓ₁ ℓ₂} (minOp : MinOperator O) where
 
-open TotalPreorder O
+open LinearPreorder O
 open MinOperator minOp
 
 open import Algebra.Construct.NaturalChoice.MinOp minOp

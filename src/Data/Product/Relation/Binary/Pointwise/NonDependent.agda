@@ -79,9 +79,9 @@ Pointwise R S (a , c) (b , d) = (R a b) × (S c d)
               (Pointwise R S) Respects₂ (Pointwise ≈₁ ≈₂)
 ×-respects₂ = Product.zip ×-respectsʳ ×-respectsˡ
 
-×-total : Symmetric R → Total R → Total S → Total (Pointwise R S)
-×-total sym₁ total₁ total₂ (x₁ , x₂) (y₁ , y₂)
-  with total₁ x₁ y₁ | total₂ x₂ y₂
+×-linear : Symmetric R → Linear R → Linear S → Linear (Pointwise R S)
+×-linear sym₁ linear₁ linear₂ (x₁ , x₂) (y₁ , y₂)
+  with linear₁ x₁ y₁ | linear₂ x₂ y₂
 ... | inj₁ x₁∼y₁ | inj₁ x₂∼y₂ = inj₁ (     x₁∼y₁ , x₂∼y₂)
 ... | inj₁ x₁∼y₁ | inj₂ y₂∼x₂ = inj₂ (sym₁ x₁∼y₁ , y₂∼x₂)
 ... | inj₂ y₁∼x₁ | inj₂ y₂∼x₂ = inj₂ (     y₁∼x₁ , y₂∼x₂)

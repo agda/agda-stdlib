@@ -38,9 +38,9 @@ open import Level using (Level)
 open import Relation.Binary.Definitions as B hiding (Decidable)
 open import Relation.Binary.Core using (_⇒_; _Preserves_⟶_)
 open import Relation.Binary.Bundles
-  using (Preorder; Setoid; DecSetoid; Poset; TotalOrder; DecTotalOrder; StrictPartialOrder; StrictTotalOrder)
+  using (Preorder; Setoid; DecSetoid; Poset; LinearOrder; DecLinearOrder; StrictPartialOrder; StrictLinearOrder)
 open import Relation.Binary.Structures
-  using (IsDecEquivalence; IsPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder; IsStrictPartialOrder; IsStrictTotalOrder)
+  using (IsDecEquivalence; IsPreorder; IsPartialOrder; IsLinearOrder; IsDecLinearOrder; IsStrictPartialOrder; IsStrictLinearOrder)
 open import Relation.Binary.PropositionalEquality.Core as ≡
   using (_≡_; _≢_; refl; sym; trans; cong; cong₂; subst; _≗_; ¬[x≢x])
 open import Relation.Binary.PropositionalEquality.Properties as ≡
@@ -317,8 +317,8 @@ cast-involutive eq₁ eq₂ k = trans (cast-trans eq₂ eq₁ k) (cast-is-id ref
 ≤-antisym : Antisymmetric _≡_ (_≤_ {n})
 ≤-antisym x≤y y≤x = toℕ-injective (ℕ.≤-antisym x≤y y≤x)
 
-≤-total : Total (_≤_ {n})
-≤-total x y = ℕ.≤-total (toℕ x) (toℕ y)
+≤-linear : Linear (_≤_ {n})
+≤-linear x y = ℕ.≤-linear (toℕ x) (toℕ y)
 
 ≤-irrelevant : Irrelevant (_≤_ {m} {n})
 ≤-irrelevant = ℕ.≤-irrelevant
@@ -347,15 +347,15 @@ m <? n = suc (toℕ m) ℕ.≤? toℕ n
   ; antisym    = ≤-antisym
   }
 
-≤-isTotalOrder : IsTotalOrder {A = Fin n} _≡_ _≤_
-≤-isTotalOrder = record
+≤-isLinearOrder : IsLinearOrder {A = Fin n} _≡_ _≤_
+≤-isLinearOrder = record
   { isPartialOrder = ≤-isPartialOrder
-  ; total          = ≤-total
+  ; linear          = ≤-linear
   }
 
-≤-isDecTotalOrder : IsDecTotalOrder {A = Fin n} _≡_ _≤_
-≤-isDecTotalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-isDecLinearOrder : IsDecLinearOrder {A = Fin n} _≡_ _≤_
+≤-isDecLinearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
@@ -373,14 +373,14 @@ m <? n = suc (toℕ m) ℕ.≤? toℕ n
   { isPartialOrder = ≤-isPartialOrder {n}
   }
 
-≤-totalOrder : ℕ → TotalOrder _ _ _
-≤-totalOrder n = record
-  { isTotalOrder = ≤-isTotalOrder {n}
+≤-linearOrder : ℕ → LinearOrder _ _ _
+≤-linearOrder n = record
+  { isLinearOrder = ≤-isLinearOrder {n}
   }
 
-≤-decTotalOrder : ℕ → DecTotalOrder _ _ _
-≤-decTotalOrder n = record
-  { isDecTotalOrder = ≤-isDecTotalOrder {n}
+≤-decLinearOrder : ℕ → DecLinearOrder _ _ _
+≤-decLinearOrder n = record
+  { isDecLinearOrder = ≤-isDecLinearOrder {n}
   }
 
 ------------------------------------------------------------------------
@@ -429,8 +429,8 @@ m <? n = suc (toℕ m) ℕ.≤? toℕ n
   ; <-resp-≈      = <-resp₂-≡
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder {A = Fin n} _≡_ _<_
-<-isStrictTotalOrder = record
+<-isStrictLinearOrder : IsStrictLinearOrder {A = Fin n} _≡_ _<_
+<-isStrictLinearOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
   ; compare              = <-cmp
   }
@@ -443,9 +443,9 @@ m <? n = suc (toℕ m) ℕ.≤? toℕ n
   { isStrictPartialOrder = <-isStrictPartialOrder {n}
   }
 
-<-strictTotalOrder : ℕ → StrictTotalOrder _ _ _
-<-strictTotalOrder n = record
-  { isStrictTotalOrder = <-isStrictTotalOrder {n}
+<-strictLinearOrder : ℕ → StrictLinearOrder _ _ _
+<-strictLinearOrder n = record
+  { isStrictLinearOrder = <-isStrictLinearOrder {n}
   }
 
 ------------------------------------------------------------------------

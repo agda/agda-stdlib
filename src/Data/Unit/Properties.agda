@@ -12,11 +12,11 @@ open import Data.Sum.Base using (inj₁)
 open import Data.Unit.Base using (⊤)
 open import Level using (0ℓ)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; Poset; DecTotalOrder)
+  using (Setoid; DecSetoid; Poset; DecLinearOrder)
 open import Relation.Binary.Structures
-  using (IsPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder)
+  using (IsPreorder; IsPartialOrder; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (DecidableEquality; Total; Antisymmetric)
+  using (DecidableEquality; Linear; Antisymmetric)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; trans)
 open import Relation.Binary.PropositionalEquality.Properties
@@ -48,8 +48,8 @@ _ ≡? _ = yes refl
 ------------------------------------------------------------------------
 -- Relational properties
 
-≡-total : Total {A = ⊤} _≡_
-≡-total _ _ = inj₁ refl
+≡-linear : Linear {A = ⊤} _≡_
+≡-linear _ _ = inj₁ refl
 
 ≡-antisym : Antisymmetric {A = ⊤} _≡_ _≡_
 ≡-antisym eq _ = eq
@@ -70,15 +70,15 @@ _ ≡? _ = yes refl
   ; antisym    = ≡-antisym
   }
 
-≡-isTotalOrder : IsTotalOrder _≡_ _≡_
-≡-isTotalOrder = record
+≡-isLinearOrder : IsLinearOrder _≡_ _≡_
+≡-isLinearOrder = record
   { isPartialOrder = ≡-isPartialOrder
-  ; total          = ≡-total
+  ; linear          = ≡-linear
   }
 
-≡-isDecTotalOrder : IsDecTotalOrder _≡_ _≡_
-≡-isDecTotalOrder = record
-  { isTotalOrder = ≡-isTotalOrder
+≡-isDecLinearOrder : IsDecLinearOrder _≡_ _≡_
+≡-isDecLinearOrder = record
+  { isLinearOrder = ≡-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≡?_
   }
@@ -91,9 +91,9 @@ _ ≡? _ = yes refl
   { isPartialOrder = ≡-isPartialOrder
   }
 
-≡-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
-≡-decTotalOrder = record
-  { isDecTotalOrder = ≡-isDecTotalOrder
+≡-decLinearOrder : DecLinearOrder 0ℓ 0ℓ 0ℓ
+≡-decLinearOrder = record
+  { isDecLinearOrder = ≡-isDecLinearOrder
   }
 
 

@@ -6,7 +6,7 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-module Data.List.Relation.Unary.Sorted.TotalOrder.Properties where
+module Data.List.Relation.Unary.Sorted.LinearOrder.Properties where
 
 open import Data.List.Base
 open import Data.List.Relation.Unary.All using (All)
@@ -20,7 +20,7 @@ import Data.List.Relation.Binary.Sublist.Setoid.Properties as SublistProperties
 import Data.List.Relation.Binary.Permutation.Setoid as Permutation
 import Data.List.Relation.Binary.Permutation.Setoid.Properties as PermutationProperties
 import Data.List.Relation.Binary.Pointwise as Pointwise
-open import Data.List.Relation.Unary.Sorted.TotalOrder as Sorted hiding (head)
+open import Data.List.Relation.Unary.Sorted.LinearOrder as Sorted hiding (head)
 
 open import Data.Fin.Base as Fin hiding (_<_; _≤_)
 import Data.Fin.Properties as Fin
@@ -35,8 +35,8 @@ open import Function.Bundles using (Inverse)
 open import Function.Consequences.Propositional using (inverseʳ⇒injective)
 open import Level using (Level)
 open import Relation.Binary.Core using (_Preserves_⟶_; Rel)
-open import Relation.Binary.Bundles using (TotalOrder; DecTotalOrder; Preorder)
-import Relation.Binary.Properties.TotalOrder as TotalOrderProperties
+open import Relation.Binary.Bundles using (LinearOrder; DecLinearOrder; Preorder)
+import Relation.Binary.Properties.LinearOrder as LinearOrderProperties
 import Relation.Binary.Reasoning.PartialOrder as PosetReasoning
 open import Relation.Unary using (Pred; Decidable)
 open import Relation.Nullary using (contradiction)
@@ -51,8 +51,8 @@ private
 -- Relationship to other predicates
 ------------------------------------------------------------------------
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) where
+  open LinearOrder O
 
   AllPairs⇒Sorted : ∀ {xs} → AllPairs _≤_ xs → Sorted O xs
   AllPairs⇒Sorted = Linked.AllPairs⇒Linked
@@ -65,10 +65,10 @@ module _ (O : TotalOrder a ℓ₁ ℓ₂) where
 ------------------------------------------------------------------------
 -- map
 
-module _ (O₁ : TotalOrder a ℓ₁ ℓ₂) (O₂ : TotalOrder a ℓ₁ ℓ₂) where
+module _ (O₁ : LinearOrder a ℓ₁ ℓ₂) (O₂ : LinearOrder a ℓ₁ ℓ₂) where
   private
-    module O₁ = TotalOrder O₁
-    module O₂ = TotalOrder O₂
+    module O₁ = LinearOrder O₁
+    module O₂ = LinearOrder O₂
 
   map⁺ : ∀ {f xs} → f Preserves O₁._≤_ ⟶ O₂._≤_ →
          Sorted O₁ xs → Sorted O₂ (map f xs)
@@ -81,8 +81,8 @@ module _ (O₁ : TotalOrder a ℓ₁ ℓ₂) (O₂ : TotalOrder a ℓ₁ ℓ₂)
 ------------------------------------------------------------------------
 -- _++_
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) where
+  open LinearOrder O
 
   ++⁺ : ∀ {xs ys} → Sorted O xs → Connected _≤_ (last xs) (head ys) →
         Sorted O ys → Sorted O (xs ++ ys)
@@ -91,8 +91,8 @@ module _ (O : TotalOrder a ℓ₁ ℓ₂) where
 ------------------------------------------------------------------------
 -- applyUpTo
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) where
+  open LinearOrder O
 
   applyUpTo⁺₁ : ∀ f n → (∀ {i} → suc i ℕ.< n → f i ≤ f (suc i)) →
                 Sorted O (applyUpTo f n)
@@ -105,8 +105,8 @@ module _ (O : TotalOrder a ℓ₁ ℓ₂) where
 ------------------------------------------------------------------------
 -- applyDownFrom
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) where
+  open LinearOrder O
 
   applyDownFrom⁺₁ : ∀ f n → (∀ {i} → suc i ℕ.< n → f (suc i) ≤ f i) →
                     Sorted O (applyDownFrom f n)
@@ -120,9 +120,9 @@ module _ (O : TotalOrder a ℓ₁ ℓ₂) where
 ------------------------------------------------------------------------
 -- merge
 
-module _ (DO : DecTotalOrder a ℓ₁ ℓ₂) where
-  open DecTotalOrder DO using (_≤_; _≤?_) renaming (totalOrder to O)
-  open TotalOrderProperties O using (≰⇒≥)
+module _ (DO : DecLinearOrder a ℓ₁ ℓ₂) where
+  open DecLinearOrder DO using (_≤_; _≤?_) renaming (linearOrder to O)
+  open LinearOrderProperties O using (≰⇒≥)
 
   private
     merge-con : ∀ {v xs ys} →
@@ -146,7 +146,7 @@ module _ (DO : DecTotalOrder a ℓ₁ ℓ₂) where
 
   -- Reexport ⊆-mergeˡʳ
 
-  S = Preorder.Eq.setoid (DecTotalOrder.preorder DO)
+  S = Preorder.Eq.setoid (DecLinearOrder.preorder DO)
   open Sublist S using (_⊆_)
   module SP = SublistProperties S
 
@@ -159,8 +159,8 @@ module _ (DO : DecTotalOrder a ℓ₁ ℓ₂) where
 ------------------------------------------------------------------------
 -- filter
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) {P : Pred _ p} (P? : Decidable P) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) {P : Pred _ p} (P? : Decidable P) where
+  open LinearOrder O
 
   filter⁺ : ∀ {xs} → Sorted O xs → Sorted O (filter P? xs)
   filter⁺ = Linked.filter⁺ P? trans
@@ -168,8 +168,8 @@ module _ (O : TotalOrder a ℓ₁ ℓ₂) {P : Pred _ p} (P? : Decidable P) wher
 ------------------------------------------------------------------------
 -- lookup
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) where
+  open LinearOrder O
 
   lookup-mono-≤ : ∀ {xs} → Sorted O xs →
                   ∀ {i j} → i Fin.≤ j → lookup xs i ≤ lookup xs j
@@ -181,8 +181,8 @@ module _ (O : TotalOrder a ℓ₁ ℓ₂) where
 -- Relationship to binary relations
 ------------------------------------------------------------------------
 
-module _ (O : TotalOrder a ℓ₁ ℓ₂) where
-  open TotalOrder O
+module _ (O : LinearOrder a ℓ₁ ℓ₂) where
+  open LinearOrder O
   open Equality Eq.setoid
   open Permutation Eq.setoid hiding (refl; trans)
   open PermutationProperties Eq.setoid

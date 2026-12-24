@@ -30,12 +30,12 @@ open import Level using (0ℓ)
 open import Relation.Binary.Core using (_⇒_; _Preserves_⟶_; _Preserves₂_⟶_⟶_)
 open import Relation.Binary.Definitions using (Monotonic₁; Monotonic₂; LeftMonotonic; RightMonotonic)
 open import Relation.Binary.Bundles using
-  (Setoid; DecSetoid; Preorder; TotalPreorder; Poset; TotalOrder; DecTotalOrder; StrictPartialOrder; StrictTotalOrder)
+  (Setoid; DecSetoid; Preorder; LinearPreorder; Poset; LinearOrder; DecLinearOrder; StrictPartialOrder; StrictLinearOrder)
 open import Relation.Binary.Consequences using (wlog)
 open import Relation.Binary.Structures
-  using (IsPreorder; IsTotalPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder; IsStrictPartialOrder; IsStrictTotalOrder)
+  using (IsPreorder; IsLinearPreorder; IsPartialOrder; IsLinearOrder; IsDecLinearOrder; IsStrictPartialOrder; IsStrictLinearOrder)
 open import Relation.Binary.Definitions
-  using (DecidableEquality; Reflexive; Transitive; Antisymmetric; Total; Decidable; Irrelevant; Irreflexive; Asymmetric; LeftTrans; RightTrans; Trichotomous; tri≈; tri<; tri>)
+  using (DecidableEquality; Reflexive; Transitive; Antisymmetric; Linear; Decidable; Irrelevant; Irreflexive; Asymmetric; LeftTrans; RightTrans; Trichotomous; tri≈; tri<; tri>)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; cong; cong₂; sym; _≢_; subst; subst₂; resp₂; trans)
 open import Relation.Binary.PropositionalEquality.Properties
@@ -143,11 +143,11 @@ drop‿-≤- (-≤- n≤m) = n≤m
 ≤-antisym (-≤- n≤m) (-≤- m≤n) = cong -[1+_] $ ℕ.≤-antisym m≤n n≤m
 ≤-antisym (+≤+ m≤n) (+≤+ n≤m) = cong (+_)   $ ℕ.≤-antisym m≤n n≤m
 
-≤-total : Total _≤_
-≤-total (-[1+ m ]) (-[1+ n ]) = Sum.map -≤- -≤- (ℕ.≤-total n m)
-≤-total (-[1+ m ]) (+    n  ) = inj₁ -≤+
-≤-total (+    m  ) (-[1+ n ]) = inj₂ -≤+
-≤-total (+    m  ) (+    n  ) = Sum.map +≤+ +≤+ (ℕ.≤-total m n)
+≤-linear : Linear _≤_
+≤-linear (-[1+ m ]) (-[1+ n ]) = Sum.map -≤- -≤- (ℕ.≤-linear n m)
+≤-linear (-[1+ m ]) (+    n  ) = inj₁ -≤+
+≤-linear (+    m  ) (-[1+ n ]) = inj₂ -≤+
+≤-linear (+    m  ) (+    n  ) = Sum.map +≤+ +≤+ (ℕ.≤-linear m n)
 
 infix  4 _≤?_
 _≤?_ : Decidable _≤_
@@ -171,10 +171,10 @@ _≤?_ : Decidable _≤_
   ; trans         = ≤-trans
   }
 
-≤-isTotalPreorder : IsTotalPreorder _≡_ _≤_
-≤-isTotalPreorder = record
+≤-isLinearPreorder : IsLinearPreorder _≡_ _≤_
+≤-isLinearPreorder = record
   { isPreorder = ≤-isPreorder
-  ; total      = ≤-total
+  ; linear      = ≤-linear
   }
 
 ≤-isPartialOrder : IsPartialOrder _≡_ _≤_
@@ -183,15 +183,15 @@ _≤?_ : Decidable _≤_
   ; antisym    = ≤-antisym
   }
 
-≤-isTotalOrder : IsTotalOrder _≡_ _≤_
-≤-isTotalOrder = record
+≤-isLinearOrder : IsLinearOrder _≡_ _≤_
+≤-isLinearOrder = record
   { isPartialOrder = ≤-isPartialOrder
-  ; total          = ≤-total
+  ; linear          = ≤-linear
   }
 
-≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
-≤-isDecTotalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-isDecLinearOrder : IsDecLinearOrder _≡_ _≤_
+≤-isDecLinearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
@@ -204,9 +204,9 @@ _≤?_ : Decidable _≤_
   { isPreorder = ≤-isPreorder
   }
 
-≤-totalPreorder : TotalPreorder 0ℓ 0ℓ 0ℓ
-≤-totalPreorder = record
-  { isTotalPreorder = ≤-isTotalPreorder
+≤-linearPreorder : LinearPreorder 0ℓ 0ℓ 0ℓ
+≤-linearPreorder = record
+  { isLinearPreorder = ≤-isLinearPreorder
   }
 
 ≤-poset : Poset 0ℓ 0ℓ 0ℓ
@@ -214,14 +214,14 @@ _≤?_ : Decidable _≤_
   { isPartialOrder = ≤-isPartialOrder
   }
 
-≤-totalOrder : TotalOrder 0ℓ 0ℓ 0ℓ
-≤-totalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-linearOrder : LinearOrder 0ℓ 0ℓ 0ℓ
+≤-linearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   }
 
-≤-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
-≤-decTotalOrder = record
-  { isDecTotalOrder = ≤-isDecTotalOrder
+≤-decLinearOrder : DecLinearOrder 0ℓ 0ℓ 0ℓ
+≤-decLinearOrder = record
+  { isDecLinearOrder = ≤-isDecLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -377,8 +377,8 @@ _<?_ : Decidable _<_
   ; <-resp-≈      = subst (_< _) , subst (_ <_)
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
-<-isStrictTotalOrder = record
+<-isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_
+<-isStrictLinearOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
   ; compare              = <-cmp
   }
@@ -391,9 +391,9 @@ _<?_ : Decidable _<_
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
-<-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ
-<-strictTotalOrder = record
-  { isStrictTotalOrder = <-isStrictTotalOrder
+<-strictLinearOrder : StrictLinearOrder 0ℓ 0ℓ 0ℓ
+<-strictLinearOrder = record
+  { isStrictLinearOrder = <-isStrictLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -723,7 +723,7 @@ sign-⊖-≰ = sign-⊖-< ∘ ℕ.≰⇒>
 +∣i∣≡i⊎+∣i∣≡-i (-[1+ n ]) = inj₂ refl
 
 ∣m⊝n∣≤m⊔n : ∀ m n → ∣ m ⊖ n ∣ ℕ.≤ m ℕ.⊔ n
-∣m⊝n∣≤m⊔n = wlog ℕ.≤-total
+∣m⊝n∣≤m⊔n = wlog ℕ.≤-linear
   (λ {m n} → subst₂ ℕ._≤_ (∣m⊖n∣≡∣n⊖m∣ m n) (ℕ.⊔-comm m n))
   $′ λ m n m≤n → begin
   ∣ m ⊖ n ∣          ≡⟨ cong ∣_∣ (⊖-≤ m≤n) ⟩
@@ -1887,13 +1887,13 @@ i≥j⇒i⊔j≡i (-≤- i≥j) = cong -[1+_] (ℕ.m≤n⇒m⊓n≡m i≥j)
 i≥j⇒i⊔j≡i -≤+       = refl
 i≥j⇒i⊔j≡i (+≤+ i≤j) = cong +_ (ℕ.m≥n⇒m⊔n≡m i≤j)
 
-⊓-operator : MinOperator ≤-totalPreorder
+⊓-operator : MinOperator ≤-linearPreorder
 ⊓-operator = record
   { x≤y⇒x⊓y≈x = i≤j⇒i⊓j≡i
   ; x≥y⇒x⊓y≈y = i≥j⇒i⊓j≡j
   }
 
-⊔-operator : MaxOperator ≤-totalPreorder
+⊔-operator : MaxOperator ≤-linearPreorder
 ⊔-operator = record
   { x≤y⇒x⊔y≈y = i≤j⇒i⊔j≡j
   ; x≥y⇒x⊔y≈x = i≥j⇒i⊔j≡i

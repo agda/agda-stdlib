@@ -1,17 +1,17 @@
 ------------------------------------------------------------------------
 -- The Agda standard library
 --
--- Properties of min and max operators specified over a total
+-- Properties of min and max operators specified over a linear
 -- preorder.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --without-K --safe #-}
 
 open import Algebra.Construct.NaturalChoice.Base using (MinOperator; MaxOperator)
-open import Relation.Binary.Bundles using (TotalPreorder)
+open import Relation.Binary.Bundles using (LinearPreorder)
 
 module Algebra.Construct.NaturalChoice.MinMaxOp
-  {a ℓ₁ ℓ₂} {O : TotalPreorder a ℓ₁ ℓ₂}
+  {a ℓ₁ ℓ₂} {O : LinearPreorder a ℓ₁ ℓ₂}
   (minOp : MinOperator O)
   (maxOp : MaxOperator O)
   where
@@ -21,7 +21,7 @@ open import Data.Product.Base using (_,_)
 open import Function.Base using (id; _∘_; flip)
 open import Relation.Binary.Core using (_Preserves_⟶_)
 
-open TotalPreorder O renaming
+open LinearPreorder O renaming
   ( Carrier   to A
   ; _≲_       to _≤_
   ; ≲-resp-≈  to ≤-resp-≈
@@ -46,7 +46,7 @@ open import Algebra.Construct.NaturalChoice.MaxOp maxOp public
 -- Joint algebraic structures
 
 ⊓-distribˡ-⊔ : _⊓_ DistributesOverˡ _⊔_
-⊓-distribˡ-⊔ x y z with total y z
+⊓-distribˡ-⊔ x y z with linear y z
 ... | inj₁ y≤z = begin-equality
   x ⊓ (y ⊔ z)       ≈⟨  ⊓-congˡ x (x≤y⇒x⊔y≈y y≤z) ⟩
   x ⊓ z             ≈⟨ x≤y⇒x⊔y≈y (⊓-monoʳ-≤ x y≤z) ⟨
@@ -63,7 +63,7 @@ open import Algebra.Construct.NaturalChoice.MaxOp maxOp public
 ⊓-distrib-⊔ = ⊓-distribˡ-⊔ , ⊓-distribʳ-⊔
 
 ⊔-distribˡ-⊓ : _⊔_ DistributesOverˡ _⊓_
-⊔-distribˡ-⊓ x y z with total y z
+⊔-distribˡ-⊓ x y z with linear y z
 ... | inj₁ y≤z = begin-equality
   x ⊔ (y ⊓ z)       ≈⟨  ⊔-congˡ x (x≤y⇒x⊓y≈x y≤z) ⟩
   x ⊔ y             ≈⟨ x≤y⇒x⊓y≈x (⊔-monoʳ-≤ x y≤z) ⟨
@@ -80,7 +80,7 @@ open import Algebra.Construct.NaturalChoice.MaxOp maxOp public
 ⊔-distrib-⊓ = ⊔-distribˡ-⊓ , ⊔-distribʳ-⊓
 
 ⊓-absorbs-⊔ : _⊓_ Absorbs _⊔_
-⊓-absorbs-⊔ x y with total x y
+⊓-absorbs-⊔ x y with linear x y
 ... | inj₁ x≤y = begin-equality
   x ⊓ (x ⊔ y)  ≈⟨ ⊓-congˡ x (x≤y⇒x⊔y≈y x≤y) ⟩
   x ⊓ y        ≈⟨ x≤y⇒x⊓y≈x x≤y ⟩
@@ -91,7 +91,7 @@ open import Algebra.Construct.NaturalChoice.MaxOp maxOp public
   x            ∎
 
 ⊔-absorbs-⊓ : _⊔_ Absorbs _⊓_
-⊔-absorbs-⊓ x y with total x y
+⊔-absorbs-⊓ x y with linear x y
 ... | inj₁ x≤y = begin-equality
   x ⊔ (x ⊓ y)  ≈⟨ ⊔-congˡ x (x≤y⇒x⊓y≈x x≤y) ⟩
   x ⊔ x        ≈⟨ ⊔-idem x ⟩
@@ -114,7 +114,7 @@ private _≥_ = flip _≤_
 
 antimono-≤-distrib-⊓ : ∀ {f} → f Preserves _≈_ ⟶ _≈_ → f Preserves _≤_ ⟶ _≥_ →
                        ∀ x y → f (x ⊓ y) ≈ f x ⊔ f y
-antimono-≤-distrib-⊓ {f} cong antimono x y with total x y
+antimono-≤-distrib-⊓ {f} cong antimono x y with linear x y
 ... | inj₁ x≤y = begin-equality
   f (x ⊓ y)  ≈⟨ cong (x≤y⇒x⊓y≈x x≤y) ⟩
   f x        ≈⟨ x≥y⇒x⊔y≈x (antimono x≤y) ⟨
@@ -126,7 +126,7 @@ antimono-≤-distrib-⊓ {f} cong antimono x y with total x y
 
 antimono-≤-distrib-⊔ : ∀ {f} → f Preserves _≈_ ⟶ _≈_ → f Preserves _≤_ ⟶ _≥_ →
                        ∀ x y → f (x ⊔ y) ≈ f x ⊓ f y
-antimono-≤-distrib-⊔ {f} cong antimono x y with total x y
+antimono-≤-distrib-⊔ {f} cong antimono x y with linear x y
 ... | inj₁ x≤y = begin-equality
   f (x ⊔ y)  ≈⟨ cong (x≤y⇒x⊔y≈y x≤y) ⟩
   f y        ≈⟨ x≥y⇒x⊓y≈y (antimono x≤y) ⟨

@@ -27,7 +27,7 @@ import Relation.Binary.Construct.Add.Infimum.Equality as Equality
         ; [_]; [≈]-injective)
 import Relation.Binary.Construct.Add.Infimum.NonStrict as NonStrict
 open import Relation.Binary.Structures
-  using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictTotalOrder)
+  using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictLinearOrder)
 open import Relation.Binary.Definitions
   using (Asymmetric; Transitive; Decidable; Irrelevant; Irreflexive; Trans
         ; Trichotomous; tri≈; tri<; tri>; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
@@ -170,12 +170,12 @@ module _ {e} {_≈_ : Rel A e} where
   ; _<?_                 = <₋-dec _<?_
   } where open IsDecStrictPartialOrder dectot
 
-<₋-isStrictTotalOrder-≡ : IsStrictTotalOrder _≡_ _<_ →
-                          IsStrictTotalOrder _≡_ _<₋_
-<₋-isStrictTotalOrder-≡ strictot = record
+<₋-isStrictLinearOrder-≡ : IsStrictLinearOrder _≡_ _<_ →
+                          IsStrictLinearOrder _≡_ _<₋_
+<₋-isStrictLinearOrder-≡ strictot = record
   { isStrictPartialOrder = <₋-isStrictPartialOrder-≡ isStrictPartialOrder
   ; compare              = <₋-cmp-≡ compare
-  } where open IsStrictTotalOrder strictot
+  } where open IsStrictLinearOrder strictot
 
 ------------------------------------------------------------------------
 -- Structures + setoid equality
@@ -201,9 +201,9 @@ module _ {e} {_≈_ : Rel A e} where
     ; _<?_                 = <₋-dec _<?_
     } where open IsDecStrictPartialOrder dectot
 
-  <₋-isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_ →
-                          IsStrictTotalOrder _≈₋_ _<₋_
-  <₋-isStrictTotalOrder strictot = record
+  <₋-isStrictLinearOrder : IsStrictLinearOrder _≈_ _<_ →
+                          IsStrictLinearOrder _≈₋_ _<₋_
+  <₋-isStrictLinearOrder strictot = record
     { isStrictPartialOrder = <₋-isStrictPartialOrder isStrictPartialOrder
     ; compare              = <₋-cmp compare
-    } where open IsStrictTotalOrder strictot
+    } where open IsStrictLinearOrder strictot

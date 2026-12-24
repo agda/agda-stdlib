@@ -19,7 +19,7 @@ open import Function.Definitions
 import Relation.Binary.Consequences as BinaryConsequences
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.Definitions
-  using (Substitutive; Symmetric; Total)
+  using (Substitutive; Symmetric; Linear)
 open import Relation.Binary.Reasoning.Setoid S
 open import Relation.Unary using (Pred)
 
@@ -361,10 +361,10 @@ module _ {p} {P : Pred A p}
   subst∧comm⇒sym : Symmetric (λ a b → P (a ∙ b))
   subst∧comm⇒sym = ≈-subst P (∙-comm _ _)
 
-  wlog : ∀ {r} {_R_ : Rel _ r} → Total _R_ →
+  wlog : ∀ {r} {_R_ : Rel _ r} → Linear _R_ →
          (∀ a b → a R b → P (a ∙ b)) →
          ∀ a b → P (a ∙ b)
-  wlog r-total = BinaryConsequences.wlog r-total subst∧comm⇒sym
+  wlog r-linear = BinaryConsequences.wlog r-linear subst∧comm⇒sym
 
 
 ------------------------------------------------------------------------

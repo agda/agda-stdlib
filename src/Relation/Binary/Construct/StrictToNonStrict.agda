@@ -23,10 +23,10 @@ open import Data.Empty using (⊥; ⊥-elim)
 open import Function.Base using (_∘_; flip; _$_)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsPreorder; IsStrictPartialOrder; IsPartialOrder
-        ; IsStrictTotalOrder; IsTotalOrder; IsDecTotalOrder)
+        ; IsStrictLinearOrder; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
   using (Trans; Transitive; Symmetric; Irreflexive; Acyclic; Antisymmetric; Decidable
-        ; Total; _Respects₂_; _Respectsʳ_; _Respectsˡ_; Trichotomous; tri<; tri≈; tri>)
+        ; Linear; _Respects₂_; _Respectsʳ_; _Respectsˡ_; Trichotomous; tri<; tri≈; tri>)
 open import Relation.Nullary.Decidable.Core using (_⊎?_; yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction)
 
@@ -96,8 +96,8 @@ trans eq (respˡ , respʳ) <-trans = tr
 ≤-resp-≈ eq (respˡ , respʳ) = ≤-respˡ-≈ Eq.sym Eq.trans respˡ , ≤-respʳ-≈ Eq.trans respʳ
   where module Eq = IsEquivalence eq
 
-total : Trichotomous _≈_ _<_ → Total _≤_
-total <-tri x y with <-tri x y
+linear : Trichotomous _≈_ _<_ → Linear _≤_
+linear <-tri x y with <-tri x y
 ... | tri< x<y x≉y x≯y = inj₁ (inj₁ x<y)
 ... | tri≈ x≮y x≈y x≯y = inj₁ (inj₂ x≈y)
 ... | tri> x≮y x≉y x>y = inj₂ (inj₁ x>y)
@@ -137,17 +137,17 @@ isPartialOrder SPO = record
   }
   where module S = IsStrictPartialOrder SPO
 
-isTotalOrder : IsStrictTotalOrder _≈_ _<_ → IsTotalOrder _≈_ _≤_
-isTotalOrder STO = record
+isLinearOrder : IsStrictLinearOrder _≈_ _<_ → IsLinearOrder _≈_ _≤_
+isLinearOrder STO = record
   { isPartialOrder = isPartialOrder S.isStrictPartialOrder
-  ; total          = total S.compare
+  ; linear          = linear S.compare
   }
-  where module S = IsStrictTotalOrder STO
+  where module S = IsStrictLinearOrder STO
 
-isDecTotalOrder : IsStrictTotalOrder _≈_ _<_ → IsDecTotalOrder _≈_ _≤_
-isDecTotalOrder STO = record
-  { isTotalOrder = isTotalOrder STO
+isDecLinearOrder : IsStrictLinearOrder _≈_ _<_ → IsDecLinearOrder _≈_ _≤_
+isDecLinearOrder STO = record
+  { isLinearOrder = isLinearOrder STO
   ; _≈?_         = S._≈?_
   ; _≤?_         = decidable′ S.compare
   }
-  where module S = IsStrictTotalOrder STO
+  where module S = IsStrictLinearOrder STO

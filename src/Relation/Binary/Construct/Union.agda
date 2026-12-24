@@ -14,7 +14,7 @@ open import Function.Base using (_∘_)
 open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (REL; Rel; _⇒_)
 open import Relation.Binary.Definitions
-  using (Reflexive; Total; Minimum; Maximum; Symmetric; Irreflexive; Decidable; _Respects_; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
+  using (Reflexive; Linear; Minimum; Maximum; Symmetric; Irreflexive; Decidable; _Respects_; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Decidable using (yes; no; _⊎?_)
 
 private
@@ -47,9 +47,9 @@ module _ (L : Rel A ℓ₁) (R : Rel A ℓ₂) where
              P Respects L → P Respects R → P Respects (L ∪ R)
   respects resp-L resp-R = [ resp-L , resp-R ]
 
-  total : Total L ⊎ Total R → Total (L ∪ R)
-  total (inj₁ L-total) x y = Sum.map inj₁ inj₁ (L-total x y)
-  total (inj₂ R-total) x y = Sum.map inj₂ inj₂ (R-total x y)
+  linear : Linear L ⊎ Linear R → Linear (L ∪ R)
+  linear (inj₁ L-linear) x y = Sum.map inj₁ inj₁ (L-linear x y)
+  linear (inj₂ R-linear) x y = Sum.map inj₂ inj₂ (R-linear x y)
 
   min : ∀ {⊥} → Minimum L ⊥ ⊎ Minimum R ⊥ → Minimum (L ∪ R) ⊥
   min = [ inj₁ ∘_ , inj₂ ∘_ ]
