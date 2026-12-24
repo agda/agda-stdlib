@@ -10,17 +10,17 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (DecTotalOrder)
+open import Relation.Binary.Bundles using (DecLinearOrder)
 
 module Data.List.Sort.MergeSort.Properties
-  {a ℓ₁ ℓ₂} (O : DecTotalOrder a ℓ₁ ℓ₂) where
+  {a ℓ₁ ℓ₂} (O : DecLinearOrder a ℓ₁ ℓ₂) where
 
 open import Data.Bool.Base using (true; false)
 open import Data.List.Base
   using (List; []; _∷_; merge; length; map; [_]; concat; _++_)
 open import Data.List.Properties using (length-partition; ++-assoc; concat-map-[_])
 open import Data.List.Relation.Unary.Linked using ([]; [-])
-import Data.List.Relation.Unary.Sorted.TotalOrder.Properties as Sorted
+import Data.List.Relation.Unary.Sorted.LinearOrder.Properties as Sorted
 open import Data.List.Relation.Unary.All as All using (All; []; _∷_)
 import Data.List.Relation.Unary.All.Properties as All
 open import Data.List.Relation.Binary.Permutation.Propositional
@@ -34,12 +34,12 @@ open import Function.Base using (_∘_)
 open import Relation.Nullary.Negation.Core using (¬_)
 open import Relation.Nullary.Decidable.Core using (does)
 
-open DecTotalOrder O renaming (Carrier to A)
+open DecLinearOrder O renaming (Carrier to A)
 
-open import Data.List.Sort.Base totalOrder
+open import Data.List.Sort.Base linearOrder
 open import Data.List.Sort.MergeSort.Base O
-open import Data.List.Relation.Unary.Sorted.TotalOrder totalOrder hiding (head)
-open import Relation.Binary.Properties.DecTotalOrder O using (≰⇒≥; ≰-respˡ-≈)
+open import Data.List.Relation.Unary.Sorted.LinearOrder linearOrder hiding (head)
+open import Relation.Binary.Properties.DecLinearOrder O using (≰⇒≥; ≰-respˡ-≈)
 
 open PermutationReasoning
 

@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (TotalOrder; Setoid)
+open import Relation.Binary.Bundles using (LinearOrder; Setoid)
 
 module Data.List.Extrema
-  {b ℓ₁ ℓ₂} (totalOrder : TotalOrder b ℓ₁ ℓ₂) where
+  {b ℓ₁ ℓ₂} (linearOrder : LinearOrder b ℓ₁ ℓ₂) where
 
 open import Data.List.Base using (List; foldr)
 open import Data.List.Relation.Unary.Any as Any using (Any; here; there)
@@ -32,9 +32,9 @@ open import Relation.Binary.PropositionalEquality.Core
 ------------------------------------------------------------------------
 -- Setup
 
-open TotalOrder totalOrder renaming (Carrier to B)
+open LinearOrder linearOrder renaming (Carrier to B)
 open NonStrictToStrict _≈_ _≤_ using (_<_)
-open import Data.List.Extrema.Core totalOrder
+open import Data.List.Extrema.Core linearOrder
   renaming (⊓ᴸ to ⊓-lift; ⊔ᴸ to ⊔-lift)
 
 private

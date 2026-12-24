@@ -16,8 +16,8 @@ open import Relation.Nullary.Decidable.Core using (map′; ⌊_⌋)
 open import Relation.Binary
   using ( _⇒_; Reflexive; Symmetric; Transitive; Substitutive
         ; Decidable; DecidableEquality; IsEquivalence; IsDecEquivalence
-        ; Setoid; DecSetoid; StrictTotalOrder)
-import Relation.Binary.Construct.On as On using (decidable; strictTotalOrder)
+        ; Setoid; DecSetoid; StrictLinearOrder)
+import Relation.Binary.Construct.On as On using (decidable; strictLinearOrder)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; cong; sym; trans; subst)
 open import Relation.Binary.PropositionalEquality.Properties
@@ -104,8 +104,8 @@ infix 4 _<?_
 _<?_ : Decidable _<_
 _<?_ = On.decidable toℕ ℕ._<_ ℕ._<?_
 
-<-strictTotalOrder-≈ : StrictTotalOrder _ _ _
-<-strictTotalOrder-≈ = On.strictTotalOrder ℕ.<-strictTotalOrder toℕ
+<-strictLinearOrder-≈ : StrictLinearOrder _ _ _
+<-strictLinearOrder-≈ = On.strictLinearOrder ℕ.<-strictLinearOrder toℕ
 
 ------------------------------------------------------------------------
 -- DEPRECATED NAMES

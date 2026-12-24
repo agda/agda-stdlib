@@ -6,18 +6,18 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (DecTotalOrder)
+open import Relation.Binary.Bundles using (DecLinearOrder)
 
 module Data.List.Sort.InsertionSort.Base
   {a ℓ₁ ℓ₂}
-  (O : DecTotalOrder a ℓ₁ ℓ₂)
+  (O : DecLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (if_then_else_)
 open import Data.List.Base using (List; []; _∷_)
 open import Relation.Nullary.Decidable.Core using (does)
 
-open DecTotalOrder O renaming (Carrier to A)
+open DecLinearOrder O renaming (Carrier to A)
 
 ------------------------------------------------------------------------
 -- Definitions

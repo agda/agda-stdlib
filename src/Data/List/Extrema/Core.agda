@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (TotalOrder; Setoid)
+open import Relation.Binary.Bundles using (LinearOrder; Setoid)
 
 module Data.List.Extrema.Core
-  {b ℓ₁ ℓ₂} (totalOrder : TotalOrder b ℓ₁ ℓ₂) where
+  {b ℓ₁ ℓ₂} (linearOrder : LinearOrder b ℓ₁ ℓ₂) where
 
 open import Algebra.Construct.LiftedChoice
   using (Lift; sel-≡; preservesᵒ; preservesᵇ ; forcesᵇ)
@@ -26,17 +26,17 @@ open import Relation.Binary.PropositionalEquality.Core using (_≡_)
 open import Relation.Binary.Definitions using (Trans)
 
 
-open TotalOrder totalOrder renaming (Carrier to B)
+open LinearOrder linearOrder renaming (Carrier to B)
 open import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_
   using (_<_; <-≤-trans; ≤-<-trans)
 
 ------------------------------------------------------------------------
 -- Setup
 
--- open NonStrictToStrict totalOrder using (_<_; ≤-<-trans; <-≤-trans)
+-- open NonStrictToStrict linearOrder using (_<_; ≤-<-trans; <-≤-trans)
 
-open Max totalOrder
-open Min totalOrder
+open Max linearOrder
+open Min linearOrder
 
 private
 

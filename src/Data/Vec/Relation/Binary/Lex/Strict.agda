@@ -27,14 +27,14 @@ open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (REL; Rel; _⇒_)
 open import Relation.Binary.Bundles
   using (Poset; StrictPartialOrder; DecPoset; DecStrictPartialOrder
-        ; DecTotalOrder; StrictTotalOrder; Preorder; TotalOrder)
+        ; DecLinearOrder; StrictLinearOrder; Preorder; LinearOrder)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsPartialOrder; IsStrictPartialOrder; IsDecPartialOrder
-        ; IsDecStrictPartialOrder; IsDecTotalOrder; IsStrictTotalOrder
-        ; IsPreorder; IsTotalOrder; IsPartialEquivalence)
+        ; IsDecStrictPartialOrder; IsDecLinearOrder; IsStrictLinearOrder
+        ; IsPreorder; IsLinearOrder; IsPartialEquivalence)
 open import Relation.Binary.Definitions
   using (Irreflexive; _Respects₂_; _Respectsˡ_; _Respectsʳ_; Antisymmetric
-        ; Asymmetric; Symmetric; Trans; Decidable; Total; Trichotomous
+        ; Asymmetric; Symmetric; Trans; Decidable; Linear; Trichotomous
         ; Transitive; Irrelevant; tri≈; tri>; tri<)
 open import Relation.Binary.Consequences using (asym⇒irr)
 open import Relation.Binary.Construct.On as On using (wellFounded)
@@ -171,12 +171,12 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
     ; _<?_                 = <-decidable O._≈?_ O._<?_
     } where module O = IsDecStrictPartialOrder ≺-isDecStrictPartialOrder
 
-  <-isStrictTotalOrder : IsStrictTotalOrder _≈_ _≺_ →
-                         ∀ {n} → IsStrictTotalOrder (_≋_ {n} {n}) _<_
-  <-isStrictTotalOrder ≺-isStrictTotalOrder {n} = record
+  <-isStrictLinearOrder : IsStrictLinearOrder _≈_ _≺_ →
+                         ∀ {n} → IsStrictLinearOrder (_≋_ {n} {n}) _<_
+  <-isStrictLinearOrder ≺-isStrictLinearOrder {n} = record
     { isStrictPartialOrder = <-isStrictPartialOrder O.isStrictPartialOrder
     ; compare       = <-cmp O.Eq.sym O.compare
-    } where module O = IsStrictTotalOrder ≺-isStrictTotalOrder
+    } where module O = IsStrictLinearOrder ≺-isStrictLinearOrder
 
 ------------------------------------------------------------------------
 -- Bundles for Lex-<
@@ -191,10 +191,10 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
   { isDecStrictPartialOrder = <-isDecStrictPartialOrder isDecStrictPartialOrder {n = n}
   } where open DecStrictPartialOrder ≺-dspo
 
-<-strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂ → ℕ → StrictTotalOrder _ _ _
-<-strictTotalOrder ≺-sto n = record
-  { isStrictTotalOrder = <-isStrictTotalOrder isStrictTotalOrder {n = n}
-  } where open StrictTotalOrder ≺-sto
+<-strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂ → ℕ → StrictLinearOrder _ _ _
+<-strictLinearOrder ≺-sto n = record
+  { isStrictLinearOrder = <-isStrictLinearOrder isStrictLinearOrder {n = n}
+  } where open StrictLinearOrder ≺-sto
 
 ------------------------------------------------------------------------
 -- Properties of Lex-≤
@@ -240,12 +240,12 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
 
   module _ (≈-sym : Symmetric _≈_) (≺-cmp : Trichotomous _≈_ _≺_) where
 
-    ≤-total : ∀ {n} → Total (_≤_ {n} {n})
-    ≤-total [] [] = inj₁ (base tt)
-    ≤-total (x ∷ xs) (y ∷ ys) with ≺-cmp x y
+    ≤-linear : ∀ {n} → Linear (_≤_ {n} {n})
+    ≤-linear [] [] = inj₁ (base tt)
+    ≤-linear (x ∷ xs) (y ∷ ys) with ≺-cmp x y
     ... | tri< x≺y _   _   = inj₁ (this x≺y refl)
     ... | tri> _   _   x≻y = inj₂ (this x≻y refl)
-    ... | tri≈ _   x≈y _ with ≤-total xs ys
+    ... | tri≈ _   x≈y _ with ≤-linear xs ys
     ...   | inj₁ xs<ys = inj₁ (next x≈y xs<ys)
     ...   | inj₂ xs>ys = inj₂ (next (≈-sym x≈y) xs>ys)
 
@@ -283,20 +283,20 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
     ; _≤?_           = ≤-dec _≈?_ _<?_
     } where open IsDecStrictPartialOrder ≺-isDecStrictPartialOrder
 
-  ≤-isTotalOrder : IsStrictTotalOrder _≈_ _≺_ →
-                   ∀ {n} → IsTotalOrder (_≋_ {n} {n}) _≤_
-  ≤-isTotalOrder ≺-isStrictTotalOrder = record
+  ≤-isLinearOrder : IsStrictLinearOrder _≈_ _≺_ →
+                   ∀ {n} → IsLinearOrder (_≋_ {n} {n}) _≤_
+  ≤-isLinearOrder ≺-isStrictLinearOrder = record
     { isPartialOrder = ≤-isPartialOrder isStrictPartialOrder
-    ; total          = ≤-total Eq.sym compare
-    } where open IsStrictTotalOrder ≺-isStrictTotalOrder
+    ; linear          = ≤-linear Eq.sym compare
+    } where open IsStrictLinearOrder ≺-isStrictLinearOrder
 
-  ≤-isDecTotalOrder : IsStrictTotalOrder _≈_ _≺_ →
-                      ∀ {n} → IsDecTotalOrder (_≋_ {n} {n}) _≤_
-  ≤-isDecTotalOrder ≺-isStrictTotalOrder = record
-    { isTotalOrder = ≤-isTotalOrder ≺-isStrictTotalOrder
+  ≤-isDecLinearOrder : IsStrictLinearOrder _≈_ _≺_ →
+                      ∀ {n} → IsDecLinearOrder (_≋_ {n} {n}) _≤_
+  ≤-isDecLinearOrder ≺-isStrictLinearOrder = record
+    { isLinearOrder = ≤-isLinearOrder ≺-isStrictLinearOrder
     ; _≈?_         = Pointwise.decidable _≈?_
     ; _≤?_         = ≤-dec _≈?_ _<?_
-    } where open IsStrictTotalOrder ≺-isStrictTotalOrder
+    } where open IsStrictLinearOrder ≺-isStrictLinearOrder
 
 ------------------------------------------------------------------------
 -- Bundles
@@ -316,15 +316,15 @@ module _ {_≈_ : Rel A ℓ₁} {_≺_ : Rel A ℓ₂} where
   { isDecPartialOrder = ≤-isDecPartialOrder isDecStrictPartialOrder {n = n}
   } where open DecStrictPartialOrder ≺-spo
 
-≤-totalOrder : StrictTotalOrder a ℓ₁ ℓ₂ → ℕ → TotalOrder _ _ _
-≤-totalOrder ≺-sto n = record
-  { isTotalOrder = ≤-isTotalOrder isStrictTotalOrder {n = n}
-  } where open StrictTotalOrder ≺-sto
+≤-linearOrder : StrictLinearOrder a ℓ₁ ℓ₂ → ℕ → LinearOrder _ _ _
+≤-linearOrder ≺-sto n = record
+  { isLinearOrder = ≤-isLinearOrder isStrictLinearOrder {n = n}
+  } where open StrictLinearOrder ≺-sto
 
-≤-decTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂ → ℕ → DecTotalOrder _ _ _
-≤-decTotalOrder ≺-sto n = record
-  { isDecTotalOrder = ≤-isDecTotalOrder isStrictTotalOrder {n = n}
-  } where open StrictTotalOrder ≺-sto
+≤-decLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂ → ℕ → DecLinearOrder _ _ _
+≤-decLinearOrder ≺-sto n = record
+  { isDecLinearOrder = ≤-isDecLinearOrder isStrictLinearOrder {n = n}
+  } where open StrictLinearOrder ≺-sto
 
 ------------------------------------------------------------------------
 -- Equational Reasoning

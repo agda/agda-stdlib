@@ -117,10 +117,10 @@ record IsPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   #-}
 
 
-record IsTotalPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
+record IsLinearPreorder (_≲_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
     isPreorder : IsPreorder _≲_
-    total      : Total _≲_
+    linear      : Linear _≲_
 
   open IsPreorder isPreorder public
 
@@ -236,31 +236,31 @@ record IsDecStrictPartialOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂)
 
 
 ------------------------------------------------------------------------
--- Total orders
+-- Linear orders
 ------------------------------------------------------------------------
 
-record IsTotalOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
+record IsLinearOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
     isPartialOrder : IsPartialOrder _≤_
-    total          : Total _≤_
+    linear          : Linear _≤_
 
   open IsPartialOrder isPartialOrder public
 
-  isTotalPreorder : IsTotalPreorder _≤_
-  isTotalPreorder = record
+  isLinearPreorder : IsLinearPreorder _≤_
+  isLinearPreorder = record
     { isPreorder = isPreorder
-    ; total      = total
+    ; linear      = linear
     }
 
 
-record IsDecTotalOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
+record IsDecLinearOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   infix 4 _≈?_ _≤?_
   field
-    isTotalOrder : IsTotalOrder _≤_
+    isLinearOrder : IsLinearOrder _≤_
     _≈?_         : Decidable _≈_
     _≤?_         : Decidable _≤_
 
-  open IsTotalOrder isTotalOrder public
+  open IsLinearOrder isLinearOrder public
     hiding (module Eq)
 
   isDecPartialOrder : IsDecPartialOrder _≤_
@@ -281,7 +281,7 @@ record IsDecTotalOrder (_≤_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
 -- `Relation.Binary.Structures.Biased` for ways of constructing this
 -- record without having to prove `isStrictPartialOrder`.
 
-record IsStrictTotalOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
+record IsStrictLinearOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
     isStrictPartialOrder : IsStrictPartialOrder _<_
     compare              : Trichotomous _≈_ _<_
@@ -331,10 +331,10 @@ record IsStrictTotalOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) wher
 
 record IsDenseLinearOrder (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
-    isStrictTotalOrder : IsStrictTotalOrder _<_
+    isStrictLinearOrder : IsStrictLinearOrder _<_
     dense              : Dense _<_
 
-  open IsStrictTotalOrder isStrictTotalOrder public
+  open IsStrictLinearOrder isStrictLinearOrder public
 
 
 ------------------------------------------------------------------------

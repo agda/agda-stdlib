@@ -27,7 +27,7 @@ import Data.List.Effectful as List
 open RawMonad (List.monad {Level.zero})
 
 import Data.Nat.Properties as ℕ
-open import Data.List.Extrema.Core ℕ.≤-totalOrder using (⊓ᴸ)
+open import Data.List.Extrema.Core ℕ.≤-linearOrder using (⊓ᴸ)
 
 ------------------------------------------------------------------------
 -- Internal representation of documents and rendering function

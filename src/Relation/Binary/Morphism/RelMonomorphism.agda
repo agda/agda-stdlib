@@ -21,7 +21,7 @@ module Relation.Binary.Morphism.RelMonomorphism
 open import Data.Sum.Base as Sum using (map)
 open import Function.Base using (flip; _∘_)
 open import Relation.Binary.Definitions
-  using (Reflexive; Symmetric; Transitive; Total; Asymmetric; Decidable)
+  using (Reflexive; Symmetric; Transitive; Linear; Asymmetric; Decidable)
 open import Relation.Binary.Structures using (IsEquivalence; IsDecEquivalence)
 open import Relation.Nullary.Decidable.Core using (yes; no; map′)
 
@@ -39,8 +39,8 @@ sym sym x∼y = injective (sym (cong x∼y))
 trans : Transitive _∼₂_ → Transitive _∼₁_
 trans trans x∼y y∼z = injective (trans (cong x∼y) (cong y∼z))
 
-total : Total _∼₂_ → Total _∼₁_
-total total x y = Sum.map injective injective (total ⟦ x ⟧ ⟦ y ⟧)
+linear : Linear _∼₂_ → Linear _∼₁_
+linear linear x y = Sum.map injective injective (linear ⟦ x ⟧ ⟦ y ⟧)
 
 asym : Asymmetric _∼₂_ → Asymmetric _∼₁_
 asym asym x∼y y∼x = asym (cong x∼y) (cong y∼x)

@@ -14,7 +14,7 @@ open import Function.Base using (_∘_; _$_)
 open import Data.Nat.Base as ℕ using (ℕ)
 import Data.Nat.Properties as ℕ
 open import Data.List.Base as List using (List)
-open import Data.List.Extrema ℕ.≤-totalOrder
+open import Data.List.Extrema ℕ.≤-linearOrder using (max)
 open import Data.Vec.Base as Vec using (Vec)
 open import Data.Char.Base as Char using (Char)
 import Data.Char.Properties as Char using (_≡?_)

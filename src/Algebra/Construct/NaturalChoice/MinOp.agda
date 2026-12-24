@@ -1,17 +1,17 @@
 ------------------------------------------------------------------------
 -- The Agda standard library
 --
--- Properties of a min operator derived from a spec over a total
+-- Properties of a min operator derived from a spec over a linear
 -- preorder.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (TotalPreorder)
+open import Relation.Binary.Bundles using (LinearPreorder)
 open import Algebra.Construct.NaturalChoice.Base using (MinOperator; MinOp⇒MaxOp)
 
 module Algebra.Construct.NaturalChoice.MinOp
-  {a ℓ₁ ℓ₂} {O : TotalPreorder a ℓ₁ ℓ₂} (minOp : MinOperator O) where
+  {a ℓ₁ ℓ₂} {O : LinearPreorder a ℓ₁ ℓ₂} (minOp : MinOperator O) where
 
 open import Algebra.Core using (Op₂)
 open import Algebra.Bundles
@@ -22,7 +22,7 @@ open import Function.Base using (id; _∘_)
 open import Relation.Binary.Core using (_Preserves_⟶_; _Preserves₂_⟶_⟶_)
 open import Relation.Binary.Definitions using (Maximum; Minimum)
 
-open TotalPreorder O renaming
+open LinearPreorder O renaming
   ( Carrier   to A
   ; _≲_       to _≤_
   ; ≲-resp-≈  to ≤-resp-≈
@@ -39,12 +39,12 @@ open import Relation.Binary.Reasoning.Preorder preorder
 -- Helpful properties
 
 x⊓y≤x : ∀ x y → x ⊓ y ≤ x
-x⊓y≤x x y with total x y
+x⊓y≤x x y with linear x y
 ... | inj₁ x≤y = reflexive (x≤y⇒x⊓y≈x x≤y)
 ... | inj₂ y≤x = ≤-respˡ-≈ (Eq.sym (x≥y⇒x⊓y≈y y≤x)) y≤x
 
 x⊓y≤y : ∀ x y → x ⊓ y ≤ y
-x⊓y≤y x y with total x y
+x⊓y≤y x y with linear x y
 ... | inj₁ x≤y = ≤-respˡ-≈ (Eq.sym (x≤y⇒x⊓y≈x x≤y)) x≤y
 ... | inj₂ y≤x = reflexive (x≥y⇒x⊓y≈y y≤x)
 
@@ -52,12 +52,12 @@ x⊓y≤y x y with total x y
 -- Algebraic properties
 
 ⊓-comm : Commutative _⊓_
-⊓-comm x y with total x y
+⊓-comm x y with linear x y
 ... | inj₁ x≤y = Eq.trans (x≤y⇒x⊓y≈x x≤y) (Eq.sym (x≥y⇒x⊓y≈y x≤y))
 ... | inj₂ y≤x = Eq.trans (x≥y⇒x⊓y≈y y≤x) (Eq.sym (x≤y⇒x⊓y≈x y≤x))
 
 ⊓-congˡ : ∀ x → Congruent₁ (x ⊓_)
-⊓-congˡ x {y} {r} y≈r with total x y
+⊓-congˡ x {y} {r} y≈r with linear x y
 ... | inj₁ x≤y = begin-equality
   x ⊓ y  ≈⟨  x≤y⇒x⊓y≈x x≤y ⟩
   x      ≈⟨ x≤y⇒x⊓y≈x (≤-respʳ-≈ y≈r x≤y) ⟨
@@ -79,7 +79,7 @@ x⊓y≤y x y with total x y
 ⊓-cong {x₁} {x₂} {y₁} {y₂} x₁≈x₂ y₁≈y₂ = Eq.trans (⊓-congˡ x₁ y₁≈y₂) (⊓-congʳ y₂ x₁≈x₂)
 
 ⊓-assoc : Associative _⊓_
-⊓-assoc x y r with total x y | total y r
+⊓-assoc x y r with linear x y | linear y r
 ⊓-assoc x y r | inj₁ x≤y | inj₁ y≤r = begin-equality
   (x ⊓ y) ⊓ r  ≈⟨ ⊓-congʳ r (x≤y⇒x⊓y≈x x≤y) ⟩
   x ⊓ r        ≈⟨ x≤y⇒x⊓y≈x (trans x≤y y≤r) ⟩
@@ -99,7 +99,7 @@ x⊓y≤y x y with total x y
 ⊓-idem x = x≤y⇒x⊓y≈x (refl {x})
 
 ⊓-sel : Selective _⊓_
-⊓-sel x y = Sum.map x≤y⇒x⊓y≈x x≥y⇒x⊓y≈y (total x y)
+⊓-sel x y = Sum.map x≤y⇒x⊓y≈x x≥y⇒x⊓y≈y (linear x y)
 
 ⊓-identityˡ : ∀ {⊤} → Maximum _≤_ ⊤ → LeftIdentity ⊤ _⊓_
 ⊓-identityˡ max = x≥y⇒x⊓y≈y ∘ max
@@ -201,7 +201,7 @@ x⊓y≤y x y with total x y
 -- Other properties
 
 x⊓y≈x⇒x≤y : ∀ {x y} → x ⊓ y ≈ x → x ≤ y
-x⊓y≈x⇒x≤y {x} {y} x⊓y≈x with total x y
+x⊓y≈x⇒x≤y {x} {y} x⊓y≈x with linear x y
 ... | inj₁ x≤y = x≤y
 ... | inj₂ y≤x = reflexive (Eq.trans (Eq.sym x⊓y≈x) (x≥y⇒x⊓y≈y y≤x))
 
@@ -213,7 +213,7 @@ x⊓y≈y⇒y≤x {x} {y} x⊓y≈y = x⊓y≈x⇒x≤y (begin-equality
 
 mono-≤-distrib-⊓ : ∀ {f} → f Preserves _≈_ ⟶ _≈_ → f Preserves _≤_ ⟶ _≤_ →
                    ∀ x y → f (x ⊓ y) ≈ f x ⊓ f y
-mono-≤-distrib-⊓ {f} cong mono x y with total x y
+mono-≤-distrib-⊓ {f} cong mono x y with linear x y
 ... | inj₁ x≤y = begin-equality
   f (x ⊓ y)  ≈⟨ cong (x≤y⇒x⊓y≈x x≤y) ⟩
   f x        ≈⟨ x≤y⇒x⊓y≈x (mono x≤y) ⟨

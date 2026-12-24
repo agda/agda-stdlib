@@ -515,7 +515,7 @@ module _ .{{_ : NonZero o}} where
 
   ≡[o]%⇒≅%[o] : _≡%[ o ]_ ⇒ _≅%[ o ]_
   ≡[o]%⇒≅%[o] {x = m} {y = n} eq =
-    Sum.[ fwd ∘ ≡[o]%⇒≲%[o] eq , bwd ∘ ≡[o]%⇒≲%[o] (sym eq) ]′ (≤-total m n)
+    Sum.[ fwd ∘ ≡[o]%⇒≲%[o] eq , bwd ∘ ≡[o]%⇒≲%[o] (sym eq) ]′ (≤-linear m n)
 
   ≡%-suc-injective : Injective _≡%[ o ]_ _≡%[ o ]_ suc
   ≡%-suc-injective = ≅%[o]⇒≡[o]% ∘ lemma-≅% ∘ ≡[o]%⇒≅%[o]

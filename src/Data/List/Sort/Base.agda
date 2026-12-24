@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (TotalOrder)
+open import Relation.Binary.Bundles using (LinearOrder)
 
 module Data.List.Sort.Base
-  {a ℓ₁ ℓ₂} (totalOrder : TotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (linearOrder : LinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.List.Base using (List)
@@ -18,8 +18,8 @@ open import Data.List.Relation.Binary.Permutation.Propositional
 import Data.List.Relation.Binary.Permutation.Homogeneous as Homo
 open import Level using (_⊔_)
 
-open TotalOrder totalOrder renaming (Carrier to A)
-open import Data.List.Relation.Unary.Sorted.TotalOrder totalOrder
+open LinearOrder linearOrder renaming (Carrier to A)
+open import Data.List.Relation.Unary.Sorted.LinearOrder linearOrder
 import Data.List.Relation.Binary.Permutation.Setoid Eq.setoid as S
 
 ------------------------------------------------------------------------

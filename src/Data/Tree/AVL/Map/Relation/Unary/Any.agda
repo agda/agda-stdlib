@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Map.Relation.Unary.Any
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Product.Base as Product using (_×_; ∃; _,_)
@@ -17,10 +17,10 @@ open import Function.Base using (_∘_; _∘′_; id)
 open import Level using (Level; _⊔_)
 open import Relation.Unary using (Pred; Decidable; Satisfiable; _⊆_; _∪_)
 
-open StrictTotalOrder strictTotalOrder renaming (Carrier to Key)
-open import Data.Tree.AVL.Map strictTotalOrder using (Map)
-open import Data.Tree.AVL.Indexed strictTotalOrder using (toPair)
-import Data.Tree.AVL.Relation.Unary.Any strictTotalOrder as Map
+open StrictLinearOrder strictLinearOrder renaming (Carrier to Key)
+open import Data.Tree.AVL.Map strictLinearOrder using (Map)
+open import Data.Tree.AVL.Indexed strictLinearOrder using (toPair)
+import Data.Tree.AVL.Relation.Unary.Any strictLinearOrder as Map
 
 private
   variable

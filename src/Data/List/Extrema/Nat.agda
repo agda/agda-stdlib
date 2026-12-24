@@ -33,7 +33,7 @@ private
   <×⇒< : ∀ {x y} → x ≤ y × x ≢ y → x < y
   <×⇒< (x≤y , x≢y) = ≤∧≢⇒< x≤y x≢y
 
-  module Extrema = Data.List.Extrema ℕ.≤-totalOrder
+  module Extrema = Data.List.Extrema ℕ.≤-linearOrder
 
 ------------------------------------------------------------------------
 -- Re-export the contents of Extrema

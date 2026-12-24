@@ -25,7 +25,7 @@ open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_; refl
 open import Relation.Binary.PropositionalEquality.Properties
   using (module ≡-Reasoning)
 
-open import Data.List.Extrema ℕ.≤-totalOrder
+open import Data.List.Extrema ℕ.≤-linearOrder
 
 private
   variable

@@ -19,10 +19,10 @@ open import Relation.Nullary.Decidable using (¬?; _×?_)
 open import Relation.Nullary.Negation using (contradiction)
 open import Relation.Binary.Structures
   using (IsPartialOrder; IsEquivalence; IsStrictPartialOrder; IsDecPartialOrder
-        ; IsDecStrictPartialOrder; IsTotalOrder; IsStrictTotalOrder
-        ; IsDecTotalOrder)
+        ; IsDecStrictPartialOrder; IsLinearOrder; IsStrictLinearOrder
+        ; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (Trichotomous; Antisymmetric; Symmetric; Total; Decidable; Irreflexive
+  using (Trichotomous; Antisymmetric; Symmetric; Linear; Decidable; Irreflexive
         ; Transitive; _Respectsʳ_; _Respectsˡ_; _Respects₂_; Trans; Asymmetric
         ; tri≈; tri<; tri>)
 
@@ -56,13 +56,13 @@ x < y = x ≤ y × x ≉ y
 ≤⇒≯ : Antisymmetric _≈_ _≤_ → ∀ {x y} → x ≤ y → ¬ (y < x)
 ≤⇒≯ antisym x≤y y<x = <⇒≱ antisym y<x x≤y
 
-≰⇒> : Symmetric _≈_ → (_≈_ ⇒ _≤_) → Total _≤_ →
+≰⇒> : Symmetric _≈_ → (_≈_ ⇒ _≤_) → Linear _≤_ →
       ∀ {x y} → ¬ (x ≤ y) → y < x
-≰⇒> sym refl total {x} {y} x≰y with total x y
+≰⇒> sym refl linear {x} {y} x≰y with linear x y
 ... | inj₁ x≤y = contradiction x≤y x≰y
 ... | inj₂ y≤x = y≤x , x≰y ∘ refl ∘ sym
 
-≮⇒≥ : Symmetric _≈_ → Decidable _≈_ → _≈_ ⇒ _≤_ → Total _≤_ →
+≮⇒≥ : Symmetric _≈_ → Decidable _≈_ → _≈_ ⇒ _≤_ → Linear _≤_ →
       ∀ {x y} → ¬ (x < y) → y ≤ x
 ≮⇒≥ sym _≈?_ ≤-refl _≤?_ {x} {y} x≮y with x ≈? y | y ≤? x
 ... | yes x≈y  | _        = ≤-refl (sym x≈y)
@@ -108,11 +108,11 @@ x < y = x ≤ y × x ≉ y
   where open IsEquivalence eq
 
 <-trichotomous : Symmetric _≈_ → Decidable _≈_ →
-                 Antisymmetric _≈_ _≤_ → Total _≤_ →
+                 Antisymmetric _≈_ _≤_ → Linear _≤_ →
                  Trichotomous _≈_ _<_
-<-trichotomous ≈-sym _≈?_ antisym total x y with x ≈? y
+<-trichotomous ≈-sym _≈?_ antisym linear x y with x ≈? y
 ... | yes x≈y = tri≈ (<-irrefl x≈y) x≈y (<-irrefl (≈-sym x≈y))
-... | no  x≉y with total x y
+... | no  x≉y with linear x y
 ...   | inj₁ x≤y = tri< (x≤y , x≉y) x≉y (x≉y ∘ antisym x≤y ∘ proj₁)
 ...   | inj₂ y≤x = tri> (x≉y ∘ flip antisym y≤x ∘ proj₁) x≉y (y≤x , x≉y ∘ ≈-sym)
 
@@ -139,14 +139,14 @@ x < y = x ≤ y × x ≉ y
   ; _<?_ = <-decidable _≈?_ _≤?_
   } where open IsDecPartialOrder dpo
 
-<-isStrictTotalOrder₁ : Decidable _≈_ → IsTotalOrder _≈_ _≤_ →
-                        IsStrictTotalOrder _≈_ _<_
-<-isStrictTotalOrder₁ ≈? tot = record
+<-isStrictLinearOrder₁ : Decidable _≈_ → IsLinearOrder _≈_ _≤_ →
+                        IsStrictLinearOrder _≈_ _<_
+<-isStrictLinearOrder₁ ≈? tot = record
   { isStrictPartialOrder = <-isStrictPartialOrder isPartialOrder
-  ; compare              = <-trichotomous Eq.sym ≈? antisym total
-  } where open IsTotalOrder tot
+  ; compare              = <-trichotomous Eq.sym ≈? antisym linear
+  } where open IsLinearOrder tot
 
-<-isStrictTotalOrder₂ : IsDecTotalOrder _≈_ _≤_ →
-                        IsStrictTotalOrder _≈_ _<_
-<-isStrictTotalOrder₂ dtot = <-isStrictTotalOrder₁ _≈?_ isTotalOrder
-  where open IsDecTotalOrder dtot
+<-isStrictLinearOrder₂ : IsDecLinearOrder _≈_ _≤_ →
+                        IsStrictLinearOrder _≈_ _<_
+<-isStrictLinearOrder₂ dtot = <-isStrictLinearOrder₁ _≈?_ isLinearOrder
+  where open IsDecLinearOrder dtot

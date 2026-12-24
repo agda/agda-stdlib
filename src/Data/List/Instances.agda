@@ -21,14 +21,14 @@ open import Data.List.Literals
 open import Data.List.Relation.Binary.Pointwise
   using (Pointwise)
 open import Data.List.Relation.Binary.Lex.NonStrict
-  using (Lex-≤; ≤-isDecTotalOrder)
+  using (Lex-≤; ≤-isDecLinearOrder)
 open import Level using (Level)
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence)
 open import Relation.Binary.TypeClasses
-  using (IsDecTotalOrder; IsDecEquivalence; _≈?_)
+  using (IsDecLinearOrder; IsDecEquivalence; _≈?_)
 
 private
   variable
@@ -54,7 +54,7 @@ instance
   List-≡-isDecEquivalence : {{IsDecEquivalence {A = A} _≡_}} → IsDecEquivalence {A = List A} _≡_
   List-≡-isDecEquivalence = isDecEquivalence (≡-dec _≈?_)
 
-  List-Lex-≤-isDecTotalOrder : {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂}
-                             → {{IsDecTotalOrder _≈_ _≼_}}
-                             → IsDecTotalOrder (Pointwise _≈_) (Lex-≤ _≈_ _≼_)
-  List-Lex-≤-isDecTotalOrder {{≼-isDecTotalOrder}} = ≤-isDecTotalOrder ≼-isDecTotalOrder
+  List-Lex-≤-isDecLinearOrder : {_≈_ : Rel A ℓ₁} {_≼_ : Rel A ℓ₂}
+                             → {{IsDecLinearOrder _≈_ _≼_}}
+                             → IsDecLinearOrder (Pointwise _≈_) (Lex-≤ _≈_ _≼_)
+  List-Lex-≤-isDecLinearOrder {{≼-isDecLinearOrder}} = ≤-isDecLinearOrder ≼-isDecLinearOrder

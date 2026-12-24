@@ -110,16 +110,16 @@ record Preorder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
   #-}
 
 
-record TotalPreorder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
+record LinearPreorder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
   infix 4 _≈_ _≲_
   field
     Carrier         : Set c
     _≈_             : Rel Carrier ℓ₁  -- The underlying equality.
     _≲_             : Rel Carrier ℓ₂  -- The relation.
-    isTotalPreorder : IsTotalPreorder _≈_ _≲_
+    isLinearPreorder : IsLinearPreorder _≈_ _≲_
 
-  open IsTotalPreorder isTotalPreorder public
-    using (total; isPreorder)
+  open IsLinearPreorder isLinearPreorder public
+    using (linear; isPreorder)
 
   preorder : Preorder c ℓ₁ ℓ₂
   preorder = record
@@ -279,19 +279,19 @@ record DecStrictPartialOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂
 
 
 ------------------------------------------------------------------------
--- Total orders
+-- Linear orders
 ------------------------------------------------------------------------
 
-record TotalOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
+record LinearOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
   infix 4 _≈_ _≤_
   field
     Carrier      : Set c
     _≈_          : Rel Carrier ℓ₁
     _≤_          : Rel Carrier ℓ₂
-    isTotalOrder : IsTotalOrder _≈_ _≤_
+    isLinearOrder : IsLinearOrder _≈_ _≤_
 
-  open IsTotalOrder isTotalOrder public
-    using (total; isPartialOrder; isTotalPreorder)
+  open IsLinearOrder isLinearOrder public
+    using (linear; isPartialOrder; isLinearPreorder)
 
   poset : Poset c ℓ₁ ℓ₂
   poset = record
@@ -301,32 +301,32 @@ record TotalOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
   open Poset poset public
     hiding (Carrier; _≈_; _≤_; isPartialOrder)
 
-  totalPreorder : TotalPreorder c ℓ₁ ℓ₂
-  totalPreorder = record
-    { isTotalPreorder = isTotalPreorder
+  linearPreorder : LinearPreorder c ℓ₁ ℓ₂
+  linearPreorder = record
+    { isLinearPreorder = isLinearPreorder
     }
 
 
-record DecTotalOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
+record DecLinearOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
   infix 4 _≈_ _≤_
   field
     Carrier         : Set c
     _≈_             : Rel Carrier ℓ₁
     _≤_             : Rel Carrier ℓ₂
-    isDecTotalOrder : IsDecTotalOrder _≈_ _≤_
+    isDecLinearOrder : IsDecLinearOrder _≈_ _≤_
 
-  private module DTO = IsDecTotalOrder isDecTotalOrder
+  private module DTO = IsDecLinearOrder isDecLinearOrder
 
   open DTO public
-    using (_≈?_; _≤?_; isTotalOrder; isDecPartialOrder)
+    using (_≈?_; _≤?_; isLinearOrder; isDecPartialOrder)
 
-  totalOrder : TotalOrder c ℓ₁ ℓ₂
-  totalOrder = record
-    { isTotalOrder = isTotalOrder
+  linearOrder : LinearOrder c ℓ₁ ℓ₂
+  linearOrder = record
+    { isLinearOrder = isLinearOrder
     }
 
-  open TotalOrder totalOrder public
-    hiding (Carrier; _≈_; _≤_; isTotalOrder; module Eq)
+  open LinearOrder linearOrder public
+    hiding (Carrier; _≈_; _≤_; isLinearOrder; module Eq)
 
   decPoset : DecPoset c ℓ₁ ℓ₂
   decPoset = record
@@ -342,15 +342,15 @@ record DecTotalOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
 -- definition capturing these three properties implies decidability
 -- as `Trichotomous` necessarily separates out the equality case.
 
-record StrictTotalOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
+record StrictLinearOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) where
   infix 4 _≈_ _<_
   field
     Carrier            : Set c
     _≈_                : Rel Carrier ℓ₁
     _<_                : Rel Carrier ℓ₂
-    isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_
+    isStrictLinearOrder : IsStrictLinearOrder _≈_ _<_
 
-  open IsStrictTotalOrder isStrictTotalOrder public
+  open IsStrictLinearOrder isStrictLinearOrder public
     using
     ( _≈?_; _<?_; compare; isStrictPartialOrder
     ; isDecStrictPartialOrder; isDecEquivalence
@@ -381,15 +381,15 @@ record DenseLinearOrder c ℓ₁ ℓ₂ : Set (suc (c ⊔ ℓ₁ ⊔ ℓ₂)) wh
     isDenseLinearOrder : IsDenseLinearOrder _≈_ _<_
 
   open IsDenseLinearOrder isDenseLinearOrder public
-    using (isStrictTotalOrder; dense)
+    using (isStrictLinearOrder; dense)
 
-  strictTotalOrder : StrictTotalOrder c ℓ₁ ℓ₂
-  strictTotalOrder = record
-    { isStrictTotalOrder = isStrictTotalOrder
+  strictLinearOrder : StrictLinearOrder c ℓ₁ ℓ₂
+  strictLinearOrder = record
+    { isStrictLinearOrder = isStrictLinearOrder
     }
 
-  open StrictTotalOrder strictTotalOrder public
-    hiding (Carrier; _≈_; _<_; isStrictTotalOrder)
+  open StrictLinearOrder strictLinearOrder public
+    hiding (Carrier; _≈_; _<_; isStrictLinearOrder)
 
 
 ------------------------------------------------------------------------

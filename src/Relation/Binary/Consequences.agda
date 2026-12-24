@@ -70,15 +70,15 @@ module _ {_≈_ : Rel A ℓ₁} {_∼_ : Rel A ℓ₂} where
 
 module _ {_≈_ : Rel A ℓ₁} {_≤_ : Rel A ℓ₂} where
 
-  total⇒refl : _≤_ Respects₂ _≈_ → Symmetric _≈_ →
-               Total _≤_ → _≈_ ⇒ _≤_
-  total⇒refl (respˡ , respʳ) sym total {x} {y} x≈y with total x y
+  linear⇒refl : _≤_ Respects₂ _≈_ → Symmetric _≈_ →
+               Linear _≤_ → _≈_ ⇒ _≤_
+  linear⇒refl (respˡ , respʳ) sym linear {x} {y} x≈y with linear x y
   ... | inj₁ x∼y = x∼y
   ... | inj₂ y∼x = respʳ x≈y (respˡ (sym x≈y) y∼x)
 
-  total∧dec⇒dec : _≈_ ⇒ _≤_ → Antisymmetric _≈_ _≤_ →
-                  Total _≤_ → Decidable _≈_ → Decidable _≤_
-  total∧dec⇒dec refl antisym total _≈?_ x y with total x y
+  linear∧dec⇒dec : _≈_ ⇒ _≤_ → Antisymmetric _≈_ _≤_ →
+                  Linear _≤_ → Decidable _≈_ → Decidable _≤_
+  linear∧dec⇒dec refl antisym linear _≈?_ x y with linear x y
   ... | inj₁ x≤y = yes x≤y
   ... | inj₂ y≤x = map′ refl (flip antisym y≤x) (x ≈? y)
 
@@ -198,10 +198,10 @@ module _ {_≈_ : Rel A ℓ₁} {_<_ : Rel A ℓ₂} where
 
 module _  {_R_ : Rel A ℓ₁} {Q : Rel A ℓ₂} where
 
-  wlog : Total _R_ → Symmetric Q →
+  wlog : Linear _R_ → Symmetric Q →
          (∀ a b → a R b → Q a b) →
          ∀ a b → Q a b
-  wlog r-total q-sym prf a b with r-total a b
+  wlog r-linear q-sym prf a b with r-linear a b
   ... | inj₁ aRb = prf a b aRb
   ... | inj₂ bRa = q-sym (prf b a bRa)
 

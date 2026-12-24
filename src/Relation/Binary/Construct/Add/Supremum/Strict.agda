@@ -28,7 +28,7 @@ import Relation.Binary.Construct.Add.Supremum.NonStrict as NonStrict
 open import Relation.Binary.PropositionalEquality.Core using (_≡_; refl; cong; subst)
 import Relation.Binary.PropositionalEquality.Properties as ≡
 open import Relation.Binary.Structures
-  using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictTotalOrder)
+  using (IsStrictPartialOrder; IsDecStrictPartialOrder; IsStrictLinearOrder)
 open import Relation.Nullary.Negation.Core using (¬_)
 open import Relation.Nullary.Decidable.Core using (yes; no)
 import Relation.Nullary.Decidable as Dec using (map′)
@@ -154,12 +154,12 @@ module _ {e} {_≈_ : Rel A e} where
   ; _<?_                 = <⁺-dec _<?_
   } where open IsDecStrictPartialOrder dectot
 
-<⁺-isStrictTotalOrder-≡ : IsStrictTotalOrder _≡_ _<_ →
-                          IsStrictTotalOrder _≡_ _<⁺_
-<⁺-isStrictTotalOrder-≡ strictot = record
+<⁺-isStrictLinearOrder-≡ : IsStrictLinearOrder _≡_ _<_ →
+                          IsStrictLinearOrder _≡_ _<⁺_
+<⁺-isStrictLinearOrder-≡ strictot = record
   { isStrictPartialOrder = <⁺-isStrictPartialOrder-≡ isStrictPartialOrder
   ; compare              = <⁺-cmp-≡ compare
-  } where open IsStrictTotalOrder strictot
+  } where open IsStrictLinearOrder strictot
 
 ------------------------------------------------------------------------
 -- Structures + setoid equality
@@ -185,9 +185,9 @@ module _ {e} {_≈_ : Rel A e} where
     ; _<?_                 = <⁺-dec _<?_
     } where open IsDecStrictPartialOrder dectot
 
-  <⁺-isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_ →
-                          IsStrictTotalOrder _≈⁺_ _<⁺_
-  <⁺-isStrictTotalOrder strictot = record
+  <⁺-isStrictLinearOrder : IsStrictLinearOrder _≈_ _<_ →
+                          IsStrictLinearOrder _≈⁺_ _<⁺_
+  <⁺-isStrictLinearOrder strictot = record
     { isStrictPartialOrder = <⁺-isStrictPartialOrder isStrictPartialOrder
     ; compare              = <⁺-cmp compare
-    } where open IsStrictTotalOrder strictot
+    } where open IsStrictLinearOrder strictot

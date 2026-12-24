@@ -10,9 +10,9 @@
 {-# OPTIONS --without-K --sized-types #-}
 
 open import Relation.Binary.Core using (Rel)
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
-module Data.Trie {k e r} (S : StrictTotalOrder k e r) where
+module Data.Trie {k e r} (S : StrictLinearOrder k e r) where
 
 open import Level
 open import Size
@@ -24,7 +24,7 @@ open import Data.These.Base as These using (These)
 open import Function.Base using (_∘′_; const)
 open import Relation.Unary using (IUniversal; _⇒_)
 
-open StrictTotalOrder S
+open StrictLinearOrder S
   using (module Eq)
   renaming (Carrier to Key)
 

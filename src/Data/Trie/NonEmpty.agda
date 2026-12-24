@@ -6,9 +6,9 @@
 
 {-# OPTIONS --without-K --sized-types #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
-module Data.Trie.NonEmpty {k e r} (S : StrictTotalOrder k e r) where
+module Data.Trie.NonEmpty {k e r} (S : StrictLinearOrder k e r) where
 
 open import Data.Product.Base as Product using (∃; uncurry; -,_)
 open import Data.List.Base as List using (List; []; _∷_; _++_)
@@ -24,7 +24,7 @@ import Function.Identity.Effectful as Identity
 open import Relation.Unary using (_⇒_; IUniversal)
 open import Size using (Size; ↑_; ∞)
 
-open StrictTotalOrder S
+open StrictLinearOrder S
   using (module Eq)
   renaming (Carrier to Key)
 

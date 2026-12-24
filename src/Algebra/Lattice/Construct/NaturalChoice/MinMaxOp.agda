@@ -1,21 +1,21 @@
 ------------------------------------------------------------------------
 -- The Agda standard library
 --
--- Properties of min and max operators specified over a total preorder.
+-- Properties of min and max operators specified over a linear preorder.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --without-K --safe #-}
 
 open import Algebra.Construct.NaturalChoice.Base using (MinOperator; MaxOperator)
-open import Relation.Binary.Bundles using (TotalPreorder)
+open import Relation.Binary.Bundles using (LinearPreorder)
 
 module Algebra.Lattice.Construct.NaturalChoice.MinMaxOp
-  {a ℓ₁ ℓ₂} {O : TotalPreorder a ℓ₁ ℓ₂}
+  {a ℓ₁ ℓ₂} {O : LinearPreorder a ℓ₁ ℓ₂}
   (minOp : MinOperator O)
   (maxOp : MaxOperator O)
   where
 
-open TotalPreorder O
+open LinearPreorder O
 open MinOperator minOp
 open MaxOperator maxOp
 
