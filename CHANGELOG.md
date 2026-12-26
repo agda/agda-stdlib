@@ -610,6 +610,12 @@ Additions to existing modules
   viaList⁺ : (f : List A → List B) → xs ∼ dxs → f xs ∼ viaList f dxs
   ```
 
+* In `Data.Fin.Subset.Properties`
+  ```agda
+  x∈p─q⇒x∈p : x ∈ p ─ q → x ∈ p
+  x∈p─q⇒x∉q : x ∈ p ─ q → x ∉ q
+  ```
+
 * In `Data.Integer.GCD`:
   ```agda
   gcd[i,i]≡∣i∣ : ∀ i → gcd i i ≡ + ∣i∣
