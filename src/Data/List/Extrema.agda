@@ -39,7 +39,7 @@ open import Data.List.Extrema.Core totalOrder
   renaming (⊓ᴸ to ⊓-lift; ⊔ᴸ to ⊔-lift)
 
 open import Relation.Binary.Properties.TotalOrder totalOrder public
-  using (_<_; <⇒≤; <⇒≉; ≤∧≉⇒<)
+  using (_<_)
 
 private
   variable

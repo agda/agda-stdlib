@@ -12,29 +12,29 @@
 module Data.List.Extrema.Nat where
 
 open import Data.Nat.Base using (ℕ; _≤_; _<_)
-open import Data.Nat.Properties as ℕ using (≤∧≢⇒<; <⇒≤; <⇒≢)
+import Data.Nat.Properties as ℕ using (≤∧≢⇒<; <⇒≤; <⇒≢; ≤-totalOrder)
 open import Data.Sum.Base as Sum using (_⊎_)
 open import Data.List.Base using (List)
-import Data.List.Extrema
 open import Data.List.Relation.Unary.Any as Any using (Any)
 open import Data.List.Relation.Unary.All as All using (All)
 open import Data.Product.Base using (_×_; _,_; uncurry′)
 open import Level using (Level)
 open import Relation.Binary.Core using (_⇒_)
-open import Relation.Binary.PropositionalEquality.Core using (_≢_)
+
+import Data.List.Extrema ℕ.≤-totalOrder as Extrema
+import Relation.Binary.Properties.TotalOrder ℕ.≤-totalOrder as Properties
+    using (≤∧≉⇒<; <⇒≤; <⇒≉)
 
 private
   variable
     a : Level
     A : Set a
 
-  module Extrema = Data.List.Extrema ℕ.≤-totalOrder
-
   <⇒E< : _<_ ⇒ Extrema._<_
-  <⇒E< x<y = Extrema.≤∧≉⇒< (<⇒≤ x<y) (<⇒≢ x<y)
+  <⇒E< x<y = Properties.≤∧≉⇒< (ℕ.<⇒≤ x<y) (ℕ.<⇒≢ x<y)
 
   E<⇒< : Extrema._<_ ⇒ _<_
-  E<⇒< x<y = ≤∧≢⇒< (Extrema.<⇒≤ x<y) (Extrema.<⇒≉ x<y)
+  E<⇒< x<y = ℕ.≤∧≢⇒< (Properties.<⇒≤ x<y) (Properties.<⇒≉ x<y)
 
 
 ------------------------------------------------------------------------
@@ -42,7 +42,7 @@ private
 
 open Extrema public
   hiding
-  (_<_; <⇒≤; <⇒≉; ≤∧≉⇒<
+  (_<_
   ; f[argmin]<v⁺; v<f[argmin]⁺; argmin[xs]<argmin[ys]⁺
   ; f[argmax]<v⁺; v<f[argmax]⁺; argmax[xs]<argmax[ys]⁺
   ; min<v⁺; v<min⁺; min[xs]<min[ys]⁺
