@@ -20,7 +20,6 @@ import Codata.Sized.Conat.Properties as Conat using (0∸m≈0)
 open import Codata.Sized.Cowriter as Cowriter using ([_]; _∷_)
 open import Codata.Sized.Cowriter.Bisimilarity as Cowriter using ([_]; _∷_)
 open import Codata.Sized.Stream as Stream using (Stream; _∷_)
-open import Data.Vec.Bounded as Vec≤ using (Vec≤)
 open import Data.List.Base as List using (List; []; _∷_)
 open import Data.List.NonEmpty as List⁺ using (List⁺; _∷_)
 import Data.List.Scans.Base as Scans using (scanl)
@@ -28,10 +27,11 @@ open import Data.List.Relation.Binary.Equality.Propositional using (≋-refl)
 open import Data.Maybe.Base as Maybe using (Maybe; nothing; just)
 import Data.Maybe.Properties as Maybe using (map-nothing; map-just)
 open import Data.Maybe.Relation.Unary.All using (All; nothing; just)
-open import Data.Nat.Base as ℕ using (zero; suc; z≤n; s≤s)
+open import Data.Nat.Base as ℕ using (zero; suc; s≤s⁻¹)
 open import Data.Product.Base as Product using (_×_; _,_; uncurry)
 open import Data.These.Base as These using (These; this; that; these)
 open import Data.Vec.Base as Vec using (Vec; []; _∷_)
+open import Data.Vec.Bounded as Vec≤ using (Vec≤)
 open import Function.Base using (const; id; _∘_; _∘′_; flip; _on_)
 open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_)
 
@@ -222,14 +222,13 @@ drop-fromList-++-identity (a ∷ as) bs = drop-fromList-++-identity as bs
 
 drop-fromList-++-≤ : ∀ (as : List A) bs {m} → m ℕ.≤ List.length as →
                      drop m (fromList as ++ bs) ≡ fromList (List.drop m as) ++ bs
-drop-fromList-++-≤ []       bs z≤n     = ≡.refl
-drop-fromList-++-≤ (a ∷ as) bs z≤n     = ≡.refl
-drop-fromList-++-≤ (a ∷ as) bs (s≤s p) = drop-fromList-++-≤ as bs p
+drop-fromList-++-≤ as       bs {m = zero}  _ = ≡.refl
+drop-fromList-++-≤ (_ ∷ as) bs {m = suc _} p = drop-fromList-++-≤ as bs (s≤s⁻¹ p)
 
 drop-fromList-++-≥ : ∀ (as : List A) bs {m} → m ℕ.≥ List.length as →
                      drop m (fromList as ++ bs) ≡ drop (m ℕ.∸ List.length as) bs
-drop-fromList-++-≥ []       bs z≤n     = ≡.refl
-drop-fromList-++-≥ (a ∷ as) bs (s≤s p) = drop-fromList-++-≥ as bs p
+drop-fromList-++-≥ []       bs             _ = ≡.refl
+drop-fromList-++-≥ (_ ∷ as) bs {m = suc _} p = drop-fromList-++-≥ as bs (s≤s⁻¹ p)
 
 drop-⁺++-identity : ∀ (as : List⁺ A) bs →
                     drop (List⁺.length as) (as ⁺++ bs) ≡ bs .force

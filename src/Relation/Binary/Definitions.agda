@@ -17,7 +17,10 @@ open import Function.Base using (_on_; flip)
 open import Function.Core using (Fun₁; Fun₂)
 open import Level using (Level; _⊔_; suc)
 open import Relation.Binary.Core
-open import Relation.Nullary as Nullary using (¬_; Dec)
+open import Relation.Nullary.Decidable.Core using (Dec)
+open import Relation.Nullary.Negation.Core using (¬_)
+import Relation.Nullary as Nullary
+  using (Irrelevant; Recomputable; Stable; WeaklyDecidable)
 
 private
   variable
@@ -87,6 +90,11 @@ Antisymmetric _≈_ _≤_ = Antisym _≤_ _≤_ _≈_
 Irreflexive : REL A B ℓ₁ → REL A B ℓ₂ → Set _
 Irreflexive _≈_ _<_ = ∀ {x y} → x ≈ y → ¬ (x < y)
 
+-- Acyclicity - the `Reflexive` counterpart of `Irreflexive`
+
+Acyclic : Rel A ℓ₁ → Set _
+Acyclic _<_ = ∀ {x} → ¬ (x < x)
+
 -- Asymmetry.
 
 Asymmetric : Rel A ℓ → Set _
@@ -147,7 +155,7 @@ Cotransitive : Rel A ℓ → Set _
 Cotransitive _#_ = ∀ {x y} → x # y → ∀ z → (x # z) ⊎ (z # y)
 
 Tight : Rel A ℓ₁ → Rel A ℓ₂ → Set _
-Tight _≈_ _#_ = ∀ x y → (¬ x # y → x ≈ y) × (x ≈ y → ¬ x # y)
+Tight _≈_ _#_ = ∀ x y → ¬ x # y → x ≈ y
 
 -- Properties of order morphisms, aka order-preserving maps
 
@@ -175,8 +183,14 @@ AntitonicMonotonic _≤_ = Monotonic₂ (flip _≤_)
 Antitonic₂ : Rel A ℓ₁ → Rel B ℓ₂ → Rel C ℓ₃ → (A → B → C) → Set _
 Antitonic₂ _≤_ _⊑_ = Monotonic₂ (flip _≤_) (flip _⊑_)
 
+HalfLeftAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
+HalfLeftAdjoint _≤_ _⊑_ f g = ∀ {x y} → x ≤ g y → f x ⊑ y
+
+HalfRightAdjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
+HalfRightAdjoint _≤_ _⊑_ f g = ∀ {x y} → f x ⊑ y → x ≤ g y
+
 Adjoint : Rel A ℓ₁ → Rel B ℓ₂ → (A → B) → (B → A) → Set _
-Adjoint _≤_ _⊑_ f g = ∀ {x y} → (f x ⊑ y → x ≤ g y) × (x ≤ g y → f x ⊑ y)
+Adjoint _≤_ _⊑_ f g = HalfLeftAdjoint _≤_ _⊑_ f g × HalfRightAdjoint _≤_ _⊑_ f g
 
 -- Definitions for the Kleene Algebra ordering
 

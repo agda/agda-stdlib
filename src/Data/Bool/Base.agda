@@ -8,6 +8,7 @@
 
 module Data.Bool.Base where
 
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Unit.Base using (⊤)
 open import Data.Empty using (⊥)
 open import Level using (Level)
@@ -29,7 +30,9 @@ infix 4 _≤_ _<_
 
 data _≤_ : Bool → Bool → Set where
   f≤t : false ≤ true
-  b≤b : ∀ {b} → b ≤ b
+  ≤-reflexive : ∀ {b c} → b ≡ c → b ≤ c
+
+pattern b≤b {b} = ≤-reflexive {c = b} refl
 
 data _<_ : Bool → Bool → Set where
   f<t : false < true
@@ -73,3 +76,7 @@ infix 0 if_then_else_
 if_then_else_ : Bool → A → A → A
 if true  then t else f = t
 if false then t else f = f
+
+infixr 5 _⇨_
+_⇨_ : Bool → Bool → Bool
+_⇨_ = if_then_else true
