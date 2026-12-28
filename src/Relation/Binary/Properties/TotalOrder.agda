@@ -14,13 +14,13 @@ module Relation.Binary.Properties.TotalOrder
 open import Data.Product.Base using (proj₁)
 open import Data.Sum.Base using (inj₁; inj₂)
 import Relation.Binary.Construct.Flip.EqAndOrd as EqAndOrd
+open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Definitions using (Decidable)
 open import Relation.Binary.Structures using (IsTotalOrder)
 open import Relation.Binary.Consequences using (total∧dec⇒dec)
 
 open TotalOrder T
 
-import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as ToStrict
 import Relation.Binary.Properties.Poset poset as PosetProperties
 
 ------------------------------------------------------------------------
@@ -80,6 +80,7 @@ open PosetProperties public
   ; <-isStrictPartialOrder
   ; <-strictPartialOrder
   ; <⇒≉
+  ; <⇒≤
   ; ≤∧≉⇒<
   ; <⇒≱
   ; ≤⇒≯
@@ -90,12 +91,13 @@ open PosetProperties public
 
 open PosetProperties public
   using
-  ( ≰-respʳ-≈
+  ( _>_
+  ; ≰-respʳ-≈
   ; ≰-respˡ-≈
   )
 
-≰⇒> : ∀ {x y} → x ≰ y → y < x
-≰⇒> = ToStrict.≰⇒> Eq.sym reflexive total
+≰⇒> : _≰_ ⇒ _>_
+≰⇒> = PosetProperties.≰⇒> total
 
-≰⇒≥ : ∀ {x y} → x ≰ y → y ≤ x
-≰⇒≥ x≰y = proj₁ (≰⇒> x≰y)
+≰⇒≥ : _≰_ ⇒ _≥_
+≰⇒≥ = PosetProperties.≰⇒≥ total

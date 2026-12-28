@@ -13,6 +13,8 @@ module Relation.Binary.Properties.DecTotalOrder
 
 import Relation.Binary.Construct.Flip.EqAndOrd as EqAndOrd
   using (isDecTotalOrder)
+open import Relation.Binary.Core
+  using (_⇒_)
 open import Relation.Binary.Structures
   using (IsDecTotalOrder; IsStrictTotalOrder)
 open import Relation.Nullary.Negation.Core using (¬_)
@@ -20,7 +22,7 @@ open import Relation.Nullary.Negation.Core using (¬_)
 open DecTotalOrder DTO hiding (trans)
 
 import Relation.Binary.Properties.TotalOrder totalOrder as TotalOrderProperties
-import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as ToStrict
+import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as NonStrictToStrict
 
 ------------------------------------------------------------------------
 -- _≥_ - the flipped relation is also a total order
@@ -72,7 +74,7 @@ open TotalOrderProperties public
   )
 
 <-isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_
-<-isStrictTotalOrder = ToStrict.<-isStrictTotalOrder₂ isDecTotalOrder
+<-isStrictTotalOrder = NonStrictToStrict.<-isStrictTotalOrder₂ isDecTotalOrder
 
 <-strictTotalOrder : StrictTotalOrder _ _ _
 <-strictTotalOrder = record
@@ -93,6 +95,6 @@ open TotalOrderProperties public
   ; ≰⇒≥
   )
 
-≮⇒≥ : ∀ {x y} → x ≮ y → y ≤ x
-≮⇒≥ = ToStrict.≮⇒≥ Eq.sym _≈?_ reflexive total
+≮⇒≥ : _≮_ ⇒ _≥_
+≮⇒≥ = NonStrictToStrict.≮⇒≥ Eq.sym reflexive total _≈?_
 

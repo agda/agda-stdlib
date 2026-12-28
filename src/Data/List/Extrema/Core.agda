@@ -23,17 +23,14 @@ open import Data.Product.Base using (_×_; _,_)
 open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
 open import Level using (Level)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
-open import Relation.Binary.Definitions using (Trans)
+import Relation.Binary.Properties.Poset as PosetProperties
 
 
 open TotalOrder totalOrder renaming (Carrier to B)
-open import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_
-  using (_<_; <-≤-trans; ≤-<-trans)
+open PosetProperties poset using (_<_)
 
 ------------------------------------------------------------------------
 -- Setup
-
--- open NonStrictToStrict totalOrder using (_<_; ≤-<-trans; <-≤-trans)
 
 open Max totalOrder
 open Min totalOrder
@@ -44,11 +41,8 @@ private
     a : Level
     A : Set a
 
-  <-transʳ : Trans _≤_ _<_ _<_
-  <-transʳ = ≤-<-trans trans antisym ≤-respˡ-≈
-
-  <-transˡ : Trans _<_ _≤_ _<_
-  <-transˡ = <-≤-trans Eq.sym trans antisym ≤-respʳ-≈
+  open PosetProperties poset
+    using (<-≤-trans; ≤-<-trans)
 
   module _ (f : A → B) where
 
@@ -59,10 +53,10 @@ private
     lemma₂ fy≤v fx⊓fy≈fx = trans (x⊓y≈x⇒x≤y fx⊓fy≈fx) fy≤v
 
     lemma₃ : ∀ {x y v} → f x < v → f x ⊓ f y ≈ f y → f y < v
-    lemma₃ fx<v fx⊓fy≈fy = <-transʳ (x⊓y≈y⇒y≤x fx⊓fy≈fy) fx<v
+    lemma₃ fx<v fx⊓fy≈fy = ≤-<-trans (x⊓y≈y⇒y≤x fx⊓fy≈fy) fx<v
 
     lemma₄ : ∀ {x y v} → f y < v → f x ⊓ f y ≈ f x → f x < v
-    lemma₄ fx<v fx⊓fy≈fy = <-transʳ (x⊓y≈x⇒x≤y fx⊓fy≈fy) fx<v
+    lemma₄ fx<v fx⊓fy≈fy = ≤-<-trans (x⊓y≈x⇒x≤y fx⊓fy≈fy) fx<v
 
 ------------------------------------------------------------------------
 -- Definition of lifted max and min
@@ -109,8 +103,8 @@ private
 
 ⊔ᴸ-presᵒ-v< : ∀ f {v} (x y : A) → v < f x ⊎ v < f y → v < f (⊔ᴸ f x y)
 ⊔ᴸ-presᵒ-v< f {v} = preservesᵒ ⊔-isSelectiveMagma f
-  (λ v<fx fx⊔fy≈fy → <-transˡ v<fx (x⊔y≈y⇒x≤y fx⊔fy≈fy))
-  (λ v<fy fx⊔fy≈fx → <-transˡ v<fy (x⊔y≈x⇒y≤x fx⊔fy≈fx))
+  (λ v<fx fx⊔fy≈fy → <-≤-trans v<fx (x⊔y≈y⇒x≤y fx⊔fy≈fy))
+  (λ v<fy fx⊔fy≈fx → <-≤-trans v<fy (x⊔y≈x⇒y≤x fx⊔fy≈fx))
 
 ⊔ᴸ-presᵇ-≤v : ∀ f {v} {x y : A} → f x ≤ v → f y ≤ v → f (⊔ᴸ f x y) ≤ v
 ⊔ᴸ-presᵇ-≤v f {v} = preservesᵇ ⊔-isSelectiveMagma {P = λ x → f x ≤ v} f
