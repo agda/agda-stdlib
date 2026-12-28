@@ -90,12 +90,14 @@ module _ (sym : Symmetric _≈_) (reflexive : _≈_ ⇒ _≤_) where
     ≰⇒≥ :  ¬ (x ≤ y) → y ≤ x
     ≰⇒≥ = <⇒≤ ∘ ≰⇒>
 
-    ≮⇒≥ : Decidable _≈_ → ¬ (x < y) → y ≤ x
-    ≮⇒≥ {x} {y} _≈?_ with total y x
-    ... | inj₁ y≤x = const y≤x
-    ... | inj₂ x≤y with x ≈? y
-    ...   | yes x≈y = const (lemma x≈y)
-    ...   | no  x≉y = contradiction (x≤y , x≉y)
+    module _ (_≈?_ : Decidable _≈_) where
+
+      ≮⇒≥ : ¬ (x < y) → y ≤ x
+      ≮⇒≥ {x} {y} with total y x
+      ... | inj₁ y≤x = const y≤x
+      ... | inj₂ x≤y with x ≈? y
+      ...   | yes x≈y = const (lemma x≈y)
+      ...   | no  x≉y = contradiction (x≤y , x≉y)
 
 ------------------------------------------------------------------------
 -- Relational properties

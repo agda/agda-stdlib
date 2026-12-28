@@ -20,7 +20,8 @@ open import Relation.Binary.Definitions
   using (Asymmetric; _Respectsˡ_; _Respectsʳ_; Decidable
         ; Monotonic₁; Total; LeftTrans; RightTrans)
 open import Relation.Binary.Structures
-  using (IsPartialOrder; IsStrictPartialOrder; IsDecPartialOrder)
+  using (IsPartialOrder; IsStrictPartialOrder; IsDecPartialOrder
+        ; IsTotalOrder; IsStrictTotalOrder)
 open import Relation.Nullary.Decidable.Core using (yes; no)
 open import Relation.Nullary.Negation.Core using (¬_; contradiction)
 
@@ -76,6 +77,9 @@ open NonStrictToStrict public
 <⇒≱ : _<_ ⇒ _≱_
 <⇒≱ = NonStrictToStrict.<⇒≱ antisym
 
+<-asym : Asymmetric _<_
+<-asym = NonStrictToStrict.<-asym antisym
+
 <-isStrictPartialOrder : IsStrictPartialOrder _≈_ _<_
 <-isStrictPartialOrder = NonStrictToStrict.<-isStrictPartialOrder isPartialOrder
 
@@ -90,9 +94,6 @@ open StrictPartialOrder <-strictPartialOrder public
   ( irrefl to <-irrefl
   ; trans  to <-trans
   )
-
-<-asym : Asymmetric _<_
-<-asym = NonStrictToStrict.<-asym antisym
 
 ≤-<-trans : LeftTrans _≤_ _<_
 ≤-<-trans = NonStrictToStrict.≤-<-trans trans antisym ≤-respˡ-≈
@@ -109,21 +110,30 @@ open StrictPartialOrder <-strictPartialOrder public
 ≰⇒≥ : Total _≤_ → _≰_ ⇒ _≥_
 ≰⇒≥ = NonStrictToStrict.≰⇒≥ Eq.sym reflexive
 
+≮⇒≥ : Total _≤_ → Decidable _≈_ → _≮_ ⇒ _≥_
+≮⇒≥ = NonStrictToStrict.≮⇒≥ Eq.sym reflexive
+
 ------------------------------------------------------------------------
 -- If ≤ is decidable then so is ≈
 
-≤-dec⇒≈-dec : Decidable _≤_ → Decidable _≈_
-≤-dec⇒≈-dec _≤?_ x y with x ≤? y | y ≤? x
-... | yes x≤y | yes y≤x = yes (antisym x≤y y≤x)
-... | yes x≤y | no  y≰x = no λ x≈y → contradiction (reflexive (Eq.sym x≈y)) y≰x
-... | no  x≰y | _       = no λ x≈y → contradiction (reflexive x≈y) x≰y
+module _ (_≤?_ : Decidable _≤_) where
 
-≤-dec⇒isDecPartialOrder : Decidable _≤_ → IsDecPartialOrder _≈_ _≤_
-≤-dec⇒isDecPartialOrder _≤?_ = record
-  { isPartialOrder = isPartialOrder
-  ; _≈?_           = ≤-dec⇒≈-dec _≤?_
-  ; _≤?_           = _≤?_
-  }
+  ≤-dec⇒≈-dec : Decidable _≈_
+  ≤-dec⇒≈-dec x y with x ≤? y | y ≤? x
+  ... | yes x≤y | yes y≤x = yes (antisym x≤y y≤x)
+  ... | yes x≤y | no  y≰x = no λ x≈y → contradiction (reflexive (Eq.sym x≈y)) y≰x
+  ... | no  x≰y | _       = no λ x≈y → contradiction (reflexive x≈y) x≰y
+
+  ≤-dec⇒isDecPartialOrder : IsDecPartialOrder _≈_ _≤_
+  ≤-dec⇒isDecPartialOrder = record
+    { isPartialOrder = isPartialOrder
+    ; _≈?_           = ≤-dec⇒≈-dec
+    ; _≤?_           = _≤?_
+    }
+
+  <-isStrictTotalOrder : IsTotalOrder _≈_ _≤_ → IsStrictTotalOrder _≈_ _<_
+  <-isStrictTotalOrder = NonStrictToStrict.<-isStrictTotalOrder₁ ≤-dec⇒≈-dec
+
 
 ------------------------------------------------------------------------
 -- Other properties
