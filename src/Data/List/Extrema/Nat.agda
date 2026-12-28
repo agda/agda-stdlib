@@ -57,14 +57,14 @@ open Extrema public
 f[argmin]<v⁺ : ∀ {f : A → ℕ} {v} ⊤ xs →
               (f ⊤ < v) ⊎ (Any (λ x → f x < v) xs) →
               f (argmin f ⊤ xs) < v
-f[argmin]<v⁺ {f = f} ⊤ xs arg =
-  E<⇒< (Extrema.f[argmin]<v⁺ {f = f} ⊤ xs (Sum.map <⇒E< (Any.map <⇒E<) arg))
+f[argmin]<v⁺ ⊤ xs arg =
+  E<⇒< (Extrema.f[argmin]<v⁺ ⊤ xs (Sum.map <⇒E< (Any.map <⇒E<) arg))
 
 v<f[argmin]⁺ : ∀ {f : A → ℕ} {v ⊤ xs} →
               v < f ⊤ → All (λ x → v < f x) xs →
               v < f (argmin f ⊤ xs)
-v<f[argmin]⁺ {f = f} v<f⊤ v<fxs =
-  E<⇒< (Extrema.v<f[argmin]⁺ {f = f} (<⇒E< v<f⊤) (All.map <⇒E< v<fxs))
+v<f[argmin]⁺ v<f⊤ v<fxs =
+  E<⇒< (Extrema.v<f[argmin]⁺ (<⇒E< v<f⊤) (All.map <⇒E< v<fxs))
 
 argmin[xs]<argmin[ys]⁺ : ∀ {f g : A → ℕ} ⊤₁ {⊤₂} xs {ys} →
                         (f ⊤₁ < g ⊤₂) ⊎ Any (λ x → f x < g ⊤₂) xs →
@@ -77,13 +77,13 @@ argmin[xs]<argmin[ys]⁺ ⊤₁ xs xs<⊤₂ xs<ys =
 
 v<f[argmax]⁺ : ∀ {f : A → ℕ} {v} ⊥ xs → (v < f ⊥) ⊎ (Any (λ x → v < f x) xs) →
               v < f (argmax f ⊥ xs)
-v<f[argmax]⁺ {f = f} ⊥ xs arg =
-  E<⇒< (Extrema.v<f[argmax]⁺ {f = f} ⊥ xs (Sum.map <⇒E< (Any.map <⇒E<) arg))
+v<f[argmax]⁺ ⊥ xs arg =
+  E<⇒< (Extrema.v<f[argmax]⁺ ⊥ xs (Sum.map <⇒E< (Any.map <⇒E<) arg))
 
 f[argmax]<v⁺ : ∀ {f : A → ℕ} {v ⊥ xs} → f ⊥ < v → All (λ x → f x < v) xs →
               f (argmax f ⊥ xs) < v
-f[argmax]<v⁺ {f = f} ⊥<v xs<v =
-  E<⇒< (Extrema.f[argmax]<v⁺ {f = f} (<⇒E< ⊥<v) (All.map <⇒E< xs<v))
+f[argmax]<v⁺ ⊥<v xs<v =
+  E<⇒< (Extrema.f[argmax]<v⁺ (<⇒E< ⊥<v) (All.map <⇒E< xs<v))
 
 argmax[xs]<argmax[ys]⁺ : ∀ {f g : A → ℕ} {⊥₁} ⊥₂ {xs} ys →
                          (f ⊥₁ < g ⊥₂) ⊎ Any (λ y → f ⊥₁ < g y) ys →

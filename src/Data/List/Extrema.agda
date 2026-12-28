@@ -34,11 +34,12 @@ open import Relation.Binary.PropositionalEquality.Core
 open TotalOrder totalOrder
   using (_≈_; refl; _≤_; antisym)
   renaming (Carrier to B)
-open import Relation.Binary.Properties.TotalOrder totalOrder public
-  using (_<_; <⇒≤; <⇒≉; ≤∧≉⇒<)
 
 open import Data.List.Extrema.Core totalOrder
   renaming (⊓ᴸ to ⊓-lift; ⊔ᴸ to ⊔-lift)
+
+open import Relation.Binary.Properties.TotalOrder totalOrder public
+  using (_<_; <⇒≤; <⇒≉; ≤∧≉⇒<)
 
 private
   variable

@@ -26,11 +26,10 @@ open import Relation.Binary.PropositionalEquality.Core using (_≡_)
 import Relation.Binary.Properties.Poset as PosetProperties
 
 
-open TotalOrder totalOrder renaming (Carrier to B)
-open PosetProperties poset using (_<_)
-
 ------------------------------------------------------------------------
 -- Setup
+
+open TotalOrder totalOrder renaming (Carrier to B)
 
 open Max totalOrder
 open Min totalOrder
@@ -42,7 +41,7 @@ private
     A : Set a
 
   open PosetProperties poset
-    using (<-≤-trans; ≤-<-trans)
+    using (_<_; <-≤-trans; ≤-<-trans)
 
   module _ (f : A → B) where
 
