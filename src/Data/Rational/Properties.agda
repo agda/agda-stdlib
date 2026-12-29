@@ -1579,14 +1579,14 @@ module _ where
      p*r≢0 : ℕ.NonZero (p ℕ.* r)
      p*r≢0 = ℕ.m*n≢0 p r
 
-n/d≡[n/a]*[a/d] : ∀ n d a .{{_ : ℕ.NonZero d}} .{{_ : ℕ.NonZero a}} →
-                  n / d ≡ (n / a) * (+ a / d)
-n/d≡[n/a]*[a/d] n d a = toℚᵘ-injective (begin-equality
-  toℚᵘ (n / d)                   ≃⟨ toℚᵘ-/ᵘ-≃ n d ⟩
-  n /ᵘ d                         ≃⟨ ℚᵘ.n/d≃[n/a]*[a/d] n d a ⟩
-  (n /ᵘ a) *ᵘ (+ a /ᵘ d)         ≃⟨ ℚᵘ.*-cong (toℚᵘ-/ᵘ-≃ n a) (toℚᵘ-/ᵘ-≃ (+ a) d) ⟨
-  toℚᵘ (n / a) *ᵘ toℚᵘ (+ a / d) ≃⟨ toℚᵘ-homo-* (n / a) (+ a / d) ⟨
-  toℚᵘ ((n / a) * (+ a / d))     ∎)
+[m/n]*[n/o]≡m/o : ∀ m n o .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero o}} →
+                  (m / n) * (+ n / o) ≡ m / o
+[m/n]*[n/o]≡m/o m n o = let +n = ℤ.+ n in toℚᵘ-injective $ begin-equality
+  toℚᵘ ((m / n) * (+n / o))     ≃⟨ toℚᵘ-homo-* (m / n) (+n / o) ⟩
+  toℚᵘ (m / n) *ᵘ toℚᵘ (+n / o) ≃⟨ ℚᵘ.*-cong (toℚᵘ-/ᵘ-≃ m n) (toℚᵘ-/ᵘ-≃ +n o) ⟩
+  (m /ᵘ n) *ᵘ (+n /ᵘ o)         ≃⟨ ℚᵘ.[m/n]*[n/o]≃m/o m n o ⟩
+  m /ᵘ o                        ≃⟨ toℚᵘ-/ᵘ-≃ m o ⟨
+  toℚᵘ (m / o)                  ∎
   where open ℚᵘ.≤-Reasoning
 
 ------------------------------------------------------------------------

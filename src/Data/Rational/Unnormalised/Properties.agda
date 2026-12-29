@@ -1627,29 +1627,29 @@ p>1⇒1/p<1 {p} p>1 = lemma′ p (p>1⇒p≢0 p>1) p>1
 ------------------------------------------------------------------------
 -- Properties of _/_
 
-n/d≡[n/1]*[1/d] : ∀ n d .{{_ : ℕ.NonZero d}} → n / d ≡ (n / 1) * (1ℤ / d)
-n/d≡[n/1]*[1/d] n d@(suc _) = sym (/-cong (ℤ.*-identityʳ n) (ℕ.*-identityˡ d))
+[n/1]*[1/d]≡n/d : ∀ n d .{{_ : ℕ.NonZero d}} → (n / 1) * (1ℤ / d) ≡ n / d
+[n/1]*[1/d]≡n/d n d@(suc _) = /-cong (ℤ.*-identityʳ n) (ℕ.*-identityˡ d)
 
-n/d≃[n/a]*[a/d] : ∀ n d a .{{_ : ℕ.NonZero d}} .{{_ : ℕ.NonZero a}} →
-                  n / d ≃ (n / a) * (ℤ.+ a / d)
-n/d≃[n/a]*[a/d] n d a = let +a = ℤ.+ a in ≃-sym (begin-equality
-  n / a * (+a / d)
-        ≡⟨ *-eta (n / a) (+a / d) ⟩
-  (↥ (n / a) ℤ.* ↥ (+a / d)) / (↧ₙ (n / a) ℕ.* ↧ₙ (+a / d))
-        ≡⟨ /-cong {{_}} {{a*d≢0}}
-                  (cong₂ ℤ._*_ (↥[n/d]≡n n a) (↥[n/d]≡n +a d))
-                  (cong₂ ℕ._*_ (↧ₙ[n/d]≡d n a) (↧ₙ[n/d]≡d +a d)) ⟩
-  ((n ℤ.* +a) / (a ℕ.* d)) {{a*d≢0}}
-        ≡⟨ /-cong {{_}} {{a*d≢0}} (ℤ.*-comm n +a) refl ⟩
-  ((+a ℤ.* n) / (a ℕ.* d)) {{a*d≢0}}
-        ≃⟨ *-cancelˡ-/ a {{_}} {{a*d≢0}} ⟩
-  n / d ∎)
+[m/n]*[n/o]≃m/o : ∀ m n o .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero o}} →
+                  (m / n) * (ℤ.+ n / o) ≃ m / o
+[m/n]*[n/o]≃m/o m n o = let +n = ℤ.+ n in begin-equality
+  m / n * (+n / o)
+        ≡⟨ *-eta (m / n) (+n / o) ⟩
+  (↥ (m / n) ℤ.* ↥ (+n / o)) / (↧ₙ (m / n) ℕ.* ↧ₙ (+n / o) )
+        ≡⟨ /-cong (cong₂ ℤ._*_ (↥[n/d]≡n m n) (↥[n/d]≡n +n o))
+                  (cong₂ ℕ._*_ (↧ₙ[n/d]≡d m n) (↧ₙ[n/d]≡d +n o)) ⟩
+  (m ℤ.* +n) / (n ℕ.* o)
+        ≡⟨ /-cong (ℤ.*-comm m +n) refl ⟩
+  ((+n ℤ.* m) / (n ℕ.* o))
+        ≃⟨ *-cancelˡ-/ n ⟩
+  m / o ∎
   where
   open ≤-Reasoning
   *-eta : ∀ p q → p * q ≡ (↥ p ℤ.* ↥ q) / (↧ₙ p ℕ.* ↧ₙ q)
   *-eta p@record{} q@record{} = refl
-  a*d≢0 : ℕ.NonZero (a ℕ.* d)
-  a*d≢0 = ℕ.m*n≢0 a d
+  instance
+    n*o≢0 : ℕ.NonZero (n ℕ.* o)
+    n*o≢0 = ℕ.m*n≢0 n o
 
 ------------------------------------------------------------------------
 -- Properties of _/_ and _+_
@@ -1666,13 +1666,13 @@ private
 /-distribʳ-+ : ∀ d i j .{{_ : ℕ.NonZero d}} → (i ℤ.+ j) / d ≃ i / d + j / d
 /-distribʳ-+ d i j = begin
   (i ℤ.+ j) / d
-      ≡⟨ n/d≡[n/1]*[1/d] (i ℤ.+ j) d ⟩
+      ≡⟨ [n/1]*[1/d]≡n/d (i ℤ.+ j) d ⟨
   (i ℤ.+ j) / 1 * (1ℤ / d)
       ≡⟨ cong (_* (1ℤ / d)) ([i+j]/1≡i/1+j/1 i j) ⟩
   (i / 1 + j / 1) * (1ℤ / d)
       ≈⟨ *-distribʳ-+ (1ℤ / d) (i / 1) (j / 1) ⟩
   i / 1 * (1ℤ / d) + j / 1 * (1ℤ / d)
-      ≡⟨ cong₂ _+_ (n/d≡[n/1]*[1/d] i d) (n/d≡[n/1]*[1/d] j d) ⟨
+      ≡⟨ cong₂ _+_ ([n/1]*[1/d]≡n/d i d) ([n/1]*[1/d]≡n/d j d) ⟩
   i / d + j / d ∎
   where open ≃-Reasoning
 

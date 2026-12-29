@@ -666,6 +666,7 @@ Additions to existing modules
   negative-irrelevant : Irrelevant Negative
   nonNegative? : Decidable NonNegative
   nonNegative-irrelevant : Irrelevant NonNegative
+  i≤∣i∣ : ∀ i → i ≤ + ∣ i ∣
   ```
 
 * In `Data.List.Base`:
@@ -800,8 +801,25 @@ Additions to existing modules
                 (+ p ℤ.* q) / (p ℕ.* r) ≡ q / r
   *-cancelʳ-/ : ∀ p {q r} .{{_ : ℕ.NonZero r}} .{{_ : ℕ.NonZero (r ℕ.* p)}} →
                 (q ℤ.* + p) / (r ℕ.* p) ≡ q / r
-  i/n+j/n≡[i+j]/n : ∀ (i j : ℤ) (n : ℕ) .{{_ : ℕ.NonZero n }} →
-                    i / n + j / n ≡ (i ℤ.+ j) / n
+  toℚᵘ-/ᵘ-≡ : ∀ q → toℚᵘ q ≡ ↥ q /ᵘ ↧ₙ q
+  toℚᵘ-/ᵘ-≃ : ∀ n d .{{_ : ℕ.NonZero d}} → toℚᵘ (n / d) ≃ᵘ n /ᵘ d
+  /-distribʳ-+ : ∀ d i j .{{_ : ℕ.NonZero d}} → (i ℤ.+ j) / d ≡ i / d + j / d
+  [m/n]*[n/o]≡m/o : ∀ m n o .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero o}} →
+                    (m / n) * (+ n / o) ≡ m / o
+  /-monoˡ-< : ∀ d .{{_ : ℕ.NonZero d}} → Monotonic₁ ℤ._<_ _<_ (_/ d)
+  /-monoʳ-<-pos : ∀ n {d₁ d₂} .{{_ : ℤ.Positive n}}
+                .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                d₁ ℕ.< d₂ → n / d₂ < n / d₁
+  /-monoʳ-<-neg : ∀ n {d₁ d₂} .{{_ : ℤ.Negative n}}
+                .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                d₁ ℕ.< d₂ → n / d₁ < n / d₂
+  /-monoˡ-≤ : ∀ d .{{_ : ℕ.NonZero d}} → Monotonic₁ ℤ._≤_ _≤_ (_/ d)
+  /-monoʳ-≤-nonNeg : ∀ n {d₁ d₂} .{{_ : ℤ.NonNegative n}}
+                   .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                   d₁ ℕ.≤ d₂ → n / d₂ ≤ n / d₁
+  /-monoʳ-≤-nonPos : ∀ n {d₁ d₂} .{{_ : ℤ.NonPositive n}}
+                   .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                   d₁ ℕ.≤ d₂ → n / d₁ ≤ n / d₂
   +-stronglyCongruentˡ  : ∀ p → StronglyCongruent₁ _≢_ (p +_)
   +-stronglyCongruentʳ  : ∀ r → StronglyCongruent₁ _≢_ (_+ r)
   +-stronglyCongruent   : StronglyCongruent₂ _≢_ _+_
@@ -845,6 +863,25 @@ Additions to existing modules
   ⊔nonNeg⇒nonNeg : ∀ p q .{{_ : NonNegative q}} → NonNegative (p ⊔ q)
   nonPos⊔nonPos⇒nonPos : ∀ p .{{_ : NonPositive p}} q .{{_ : NonPositive q}} → NonPositive (p ⊔ q)
   neg⊔neg⇒neg : ∀ p .{{_ : Negative p}} q .{{_ : Negative q}} → Negative (p ⊔ q)
+  ↧ₙ[n/d]≡d : ∀ n d .{{_ : ℕ.NonZero d}} → ↧ₙ (n / d) ≡ d
+  [n/1]*[1/d]≡n/d : ∀ n d .{{_ : ℕ.NonZero d}} → (n / 1) * (1ℤ / d) ≡ n / d
+  [m/n]*[n/o]≃m/o : ∀ m n o .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero o}} →
+                    (m / n) * (ℤ.+ n / o) ≃ m / o
+  /-distribʳ-+ : ∀ d i j .{{_ : ℕ.NonZero d}} → (i ℤ.+ j) / d ≃ i / d + j / d
+  /-monoˡ-< : ∀ d .{{_ : ℕ.NonZero d}} → Monotonic₁ ℤ._<_ _<_ (_/ d)
+  /-monoʳ-<-pos : ∀ n {d₁ d₂} .{{_ : ℤ.Positive n}}
+                  .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                  d₁ ℕ.< d₂ → n / d₂ < n / d₁
+  /-monoʳ-<-neg : ∀ n {d₁ d₂} .{{_ : ℤ.Negative n}}
+                  .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                  d₁ ℕ.< d₂ → n / d₁ < n / d₂
+  /-monoˡ-≤ : ∀ d .{{_ : ℕ.NonZero d}} → Monotonic₁ ℤ._≤_ _≤_ (_/ d)
+  /-monoʳ-≤-nonNeg : ∀ n {d₁ d₂} .{{_ : ℤ.NonNegative n}}
+                     .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                     d₁ ℕ.≤ d₂ → n / d₂ ≤ n / d₁
+  /-monoʳ-≤-nonPos : ∀ n {d₁ d₂} .{{_ : ℤ.NonPositive n}}
+                   .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                   d₁ ℕ.≤ d₂ → n / d₁ ≤ n / d₂
   ```
 
 * In `Data.Sum.Relation.Binary.Pointwise`:
