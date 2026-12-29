@@ -33,10 +33,11 @@ open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Nat.Base as ℕ using (suc; pred)
 import Data.Nat.Properties as ℕ
   using (≤-refl; +-comm; +-identityʳ; +-assoc
-        ; *-identityʳ; *-comm; *-assoc; *-suc)
+        ; *-identityˡ; *-identityʳ; *-comm; *-assoc; *-suc; m*n≢0)
 open import Data.Integer.Base as ℤ using (ℤ; +0; +[1+_]; -[1+_]; 0ℤ; 1ℤ; -1ℤ)
 open import Data.Integer.Solver renaming (module +-*-Solver to ℤ-solver)
 import Data.Integer.Properties as ℤ
+import Data.Integer.DivMod as ℤ
 open import Data.Rational.Unnormalised.Base
 open import Data.Product.Base using (_,_; proj₁; proj₂)
 open import Data.Sum.Base as Sum using (_⊎_; [_,_]′; inj₁; inj₂)
@@ -95,6 +96,9 @@ private
 
 ↧[n/d]≡d : ∀ n d .{{_ : ℕ.NonZero d}} → ↧ (n / d) ≡ ℤ.+ d
 ↧[n/d]≡d n (suc d) = refl
+
+↧ₙ[n/d]≡d : ∀ n d .{{_ : ℕ.NonZero d}} → ↧ₙ (n / d) ≡ d
+↧ₙ[n/d]≡d n (suc d) = refl
 
 ------------------------------------------------------------------------
 -- Properties of _≃_
@@ -1621,6 +1625,94 @@ p>1⇒1/p<1 {p} p>1 = lemma′ p (p>1⇒p≢0 p>1) p>1
     1/q≥0 = pos⇒nonNeg 1/q {{1/pos⇒pos q}}
 
 ------------------------------------------------------------------------
+-- Properties of _/_
+
+[n/1]*[1/d]≡n/d : ∀ n d .{{_ : ℕ.NonZero d}} → (n / 1) * (1ℤ / d) ≡ n / d
+[n/1]*[1/d]≡n/d n d@(suc _) = /-cong (ℤ.*-identityʳ n) (ℕ.*-identityˡ d)
+
+[m/n]*[n/o]≃m/o : ∀ m n o .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero o}} →
+                  (m / n) * (ℤ.+ n / o) ≃ m / o
+[m/n]*[n/o]≃m/o m n o = let +n = ℤ.+ n in begin-equality
+  m / n * (+n / o)
+        ≡⟨ *-eta (m / n) (+n / o) ⟩
+  (↥ (m / n) ℤ.* ↥ (+n / o)) / (↧ₙ (m / n) ℕ.* ↧ₙ (+n / o) )
+        ≡⟨ /-cong (cong₂ ℤ._*_ (↥[n/d]≡n m n) (↥[n/d]≡n +n o))
+                  (cong₂ ℕ._*_ (↧ₙ[n/d]≡d m n) (↧ₙ[n/d]≡d +n o)) ⟩
+  (m ℤ.* +n) / (n ℕ.* o)
+        ≡⟨ /-cong (ℤ.*-comm m +n) refl ⟩
+  ((+n ℤ.* m) / (n ℕ.* o))
+        ≃⟨ *-cancelˡ-/ n ⟩
+  m / o ∎
+  where
+  open ≤-Reasoning
+  *-eta : ∀ p q → p * q ≡ (↥ p ℤ.* ↥ q) / (↧ₙ p ℕ.* ↧ₙ q)
+  *-eta p@record{} q@record{} = refl
+  instance
+    n*o≢0 : ℕ.NonZero (n ℕ.* o)
+    n*o≢0 = ℕ.m*n≢0 n o
+
+------------------------------------------------------------------------
+-- Properties of _/_ and _+_
+
+private
+  [i+j]/1≡i/1+j/1 : ∀ i j → (i ℤ.+ j) / 1 ≡ i / 1 + j / 1
+  [i+j]/1≡i/1+j/1 i j = sym (begin
+    (i ℤ.* 1ℤ ℤ.+ j ℤ.* 1ℤ) / (1 ℕ.* 1)
+       ≡⟨ /-cong (cong₂ ℤ._+_ (ℤ.*-identityʳ i) (ℤ.*-identityʳ j))
+                (ℕ.*-identityʳ 1) ⟩
+    (i ℤ.+ j) / 1 ∎)
+    where open ≡-Reasoning
+
+/-distribʳ-+ : ∀ d i j .{{_ : ℕ.NonZero d}} → (i ℤ.+ j) / d ≃ i / d + j / d
+/-distribʳ-+ d i j = begin
+  (i ℤ.+ j) / d
+      ≡⟨ [n/1]*[1/d]≡n/d (i ℤ.+ j) d ⟨
+  (i ℤ.+ j) / 1 * (1ℤ / d)
+      ≡⟨ cong (_* (1ℤ / d)) ([i+j]/1≡i/1+j/1 i j) ⟩
+  (i / 1 + j / 1) * (1ℤ / d)
+      ≈⟨ *-distribʳ-+ (1ℤ / d) (i / 1) (j / 1) ⟩
+  i / 1 * (1ℤ / d) + j / 1 * (1ℤ / d)
+      ≡⟨ cong₂ _+_ ([n/1]*[1/d]≡n/d i d) ([n/1]*[1/d]≡n/d j d) ⟩
+  i / d + j / d ∎
+  where open ≃-Reasoning
+
+------------------------------------------------------------------------
+-- Properties of _/_ and _<_
+
+/-monoˡ-< : ∀ d .{{_ : ℕ.NonZero d}} → Monotonic₁ ℤ._<_ _<_ (_/ d)
+/-monoˡ-< d@(suc _) i<j = *<* (ℤ.*-monoʳ-<-pos (ℤ.+ d) i<j)
+
+/-monoʳ-<-pos : ∀ n {d₁ d₂} .{{_ : ℤ.Positive n}}
+                .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                d₁ ℕ.< d₂ → n / d₂ < n / d₁
+/-monoʳ-<-pos n {d₁@(suc _)} {d₂@(suc _)} d₁<d₂ =
+              *<* (ℤ.*-monoˡ-<-pos n (ℤ.+<+ d₁<d₂))
+
+/-monoʳ-<-neg : ∀ n {d₁ d₂} .{{_ : ℤ.Negative n}}
+                .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                d₁ ℕ.< d₂ → n / d₁ < n / d₂
+/-monoʳ-<-neg n {d₁@(suc _)} {d₂@(suc _)} d₁<d₂ =
+              *<* (ℤ.*-monoˡ-<-neg n (ℤ.+<+ d₁<d₂))
+
+------------------------------------------------------------------------
+-- Properties of _/_ and _≤_
+
+/-monoˡ-≤ : ∀ d .{{_ : ℕ.NonZero d}} → Monotonic₁ ℤ._≤_ _≤_ (_/ d)
+/-monoˡ-≤ d@(suc _) i≤j = *≤* (ℤ.*-monoʳ-≤-nonNeg (ℤ.+ d) i≤j)
+
+/-monoʳ-≤-nonNeg : ∀ n {d₁ d₂} .{{_ : ℤ.NonNegative n}}
+                   .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                   d₁ ℕ.≤ d₂ → n / d₂ ≤ n / d₁
+/-monoʳ-≤-nonNeg n {d₁@(suc _)} {d₂@(suc _)} d₁≤d₂ =
+                 *≤* (ℤ.*-monoˡ-≤-nonNeg n (ℤ.+≤+ d₁≤d₂))
+
+/-monoʳ-≤-nonPos : ∀ n {d₁ d₂} .{{_ : ℤ.NonPositive n}}
+                   .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
+                   d₁ ℕ.≤ d₂ → n / d₁ ≤ n / d₂
+/-monoʳ-≤-nonPos n {d₁@(suc _)} {d₂@(suc _)} d₁≤d₂ =
+                 *≤* (ℤ.*-monoˡ-≤-nonPos n (ℤ.+≤+ d₁≤d₂))
+
+------------------------------------------------------------------------
 -- Properties of _⊓_ and _⊔_
 ------------------------------------------------------------------------
 -- Basic specification in terms of _≤_
@@ -1987,7 +2079,6 @@ pos⊔pos⇒pos p q = positive (⊔-mono-< (positive⁻¹ p) (positive⁻¹ q))
 ∣-∣-nonNeg (mkℚᵘ +[1+ _ ] _) = _
 ∣-∣-nonNeg (mkℚᵘ +0       _) = _
 ∣-∣-nonNeg (mkℚᵘ -[1+ _ ] _) = _
-
 
 ------------------------------------------------------------------------
 -- DEPRECATED NAMES
