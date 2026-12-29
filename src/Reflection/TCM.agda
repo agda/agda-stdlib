@@ -28,7 +28,8 @@ open Builtin public
   ; normalise; reduce
   ; catchTC; quoteTC; unquoteTC
   ; getContext; extendContext; inContext; freshName
-  ; declareDef; declarePostulate; defineFun; getType; getDefinition
+  ; declareDef; declarePostulate; declareData; defineData; defineFun
+  ; getType; getDefinition
   ; blockOnMeta; commitTC; isMacro; withNormalisation
   ; debugPrint; noConstraints; runSpeculative
   ; Blocker; blockerMeta; blockerAny; blockerAll; blockTC

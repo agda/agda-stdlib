@@ -16,7 +16,7 @@ open import Function.Base using (_∘_)
 open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (Rel; REL)
 open import Relation.Binary.Definitions
-  using (Symmetric; Transitive; Substitutive; Irreflexive
+  using (Symmetric; Transitive; Substitutive; Acyclic; Irreflexive
         ; _Respects_; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Negation.Core using (¬_; contradiction-irr)
 
@@ -99,6 +99,12 @@ respʳ _∼_ refl x∼y = x∼y
 
 resp₂ : ∀ (∼ : Rel A ℓ) → ∼ Respects₂ _≡_
 resp₂ _∼_ = respˡ _∼_ , respʳ _∼_
+
+------------------------------------------------------------------------
+-- Acyclicity
+
+acyclic⇒irrefl-≡ : ∀ (∼ : Rel A ℓ) → Acyclic ∼ → Irreflexive _≡_ ∼
+acyclic⇒irrefl-≡ _ acyclic refl = acyclic
 
 ------------------------------------------------------------------------
 -- Properties of _≢_

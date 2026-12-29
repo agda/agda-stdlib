@@ -121,12 +121,17 @@ module _ (≤₁ : Rel A ℓ₁) (≤₂ : Rel B ℓ₂) (≤₃ : Rel C ℓ₂)
 ------------------------------------------------------------------------
 -- Proofs for strict orders
 
+module _ {_<_ : Rel A ℓ₂} where
+
+  trans∧acyc⇒asym : Transitive _<_ → Acyclic _<_ → Asymmetric _<_
+  trans∧acyc⇒asym trans acyc x<y = acyc ∘ trans x<y
+
 module _ {_≈_ : Rel A ℓ₁} {_<_ : Rel A ℓ₂} where
 
   trans∧irr⇒asym : Reflexive _≈_ → Transitive _<_ →
                    Irreflexive _≈_ _<_ → Asymmetric _<_
-  trans∧irr⇒asym refl trans irrefl x<y y<x =
-    irrefl refl (trans x<y y<x)
+  trans∧irr⇒asym refl trans irrefl {x} {y} =
+    trans∧acyc⇒asym trans (irrefl refl) {x = x} {y}
 
   irr∧antisym⇒asym : Irreflexive _≈_ _<_ → Antisymmetric _≈_ _<_ →
                      Asymmetric _<_
