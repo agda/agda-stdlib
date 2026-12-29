@@ -1039,6 +1039,14 @@ Additions to existing modules
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
   ```
 
+* In `Relation.Binary.Construct.Closure.Reflexive`:
+  ```agda
+  leftTrans  : Transitive _~_ → LeftTrans _~ᵒ_ _~_
+  rightTrans : Transitive _~_ → RightTrans _~_ _~ᵒ_
+  module <ᵒ-Reasoning {_<_} (trans : Transitive _<_) (acyc : Acyclic _<_)
+  ```
+  the last item defining standard `Strict`/`Partial` order reasoning combinators.
+
 * In `Relation.Binary.Definitions`:
   ```agda
   Acyclic : Rel A ℓ₁ → Set _
