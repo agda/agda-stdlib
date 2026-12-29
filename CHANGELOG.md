@@ -641,15 +641,6 @@ The library has been tested using Agda 2.8.0 and Agda 2.9.0.
   viaList : (List A → List B) → (DiffList A → DiffList B)
   ```
 
-- In `Data.Bool.Properties`:
-
-  ```agda
-  T-to-≡     : ∀ {x} → T x       → x ≡ true
-  ≡-to-T     : ∀ {x} → x ≡ true  → T x
-  T-not-to-≡ : ∀ {x} → T (not x) → x ≡ false
-  ≡-to-T-not : ∀ {x} → x ≡ false → T (not x)
-  ```
-
 - In `Data.DifferenceList.Properties`:
 
   ```agda
@@ -1169,15 +1160,6 @@ The library has been tested using Agda 2.8.0 and Agda 2.9.0.
   ```agda
   surjective   : Surjective _≈₁_ _≈₂_ to
   isSurjection : IsSurjection to
-  ```
-
-- In `Relation.Nullary.Reflects`
-
-  ```agda
-  reflects-true   : ∀ {b} → Reflects A b → b ≡ true  → A
-  reflects-false  : ∀ {b} → Reflects A b → b ≡ false → ¬ A
-  reflects-proof  : ∀ {b} → Reflects A b → A         → b ≡ true
-  reflects-refute : ∀ {b} → Reflects A b → ¬ A       → b ≡ false
   ```
 
 - In `Function.Structures.IsRightInverse`:

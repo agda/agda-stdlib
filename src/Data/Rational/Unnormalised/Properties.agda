@@ -29,7 +29,8 @@ open import Algebra.Construct.NaturalChoice.Base
 import Algebra.Construct.NaturalChoice.MinMaxOp as MinMaxOp
 import Algebra.Lattice.Construct.NaturalChoice.MinMaxOp as LatticeMinMaxOp
 open import Data.Bool.Base using (T; true; false; not)
-open import Data.Bool.Properties using (if-cong; T-to-≡; ≡-to-T; T-not-to-≡; ≡-to-T-not)
+open import Data.Bool.Properties
+  using (if-cong; T-≡; T-not-≡; ¬T-≡)
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Nat.Base as ℕ using (suc; pred)
 import Data.Nat.Properties as ℕ
@@ -46,6 +47,7 @@ open import Data.Product.Base using (_,_; proj₁; proj₂)
 open import Data.Sum.Base as Sum using (_⊎_; [_,_]′; inj₁; inj₂)
 import Data.Sign as Sign
 open import Function.Base using (_on_; _$_; _∘_; flip)
+open import Function.Bundles using (Equivalence)
 open import Level using (0ℓ)
 open import Relation.Binary.Core using (_⇒_; _Preserves_⟶_; _Preserves₂_⟶_⟶_)
 open import Relation.Binary.Bundles
@@ -71,7 +73,7 @@ open import Relation.Nullary.Decidable.Core as Dec using (yes; no)
 open import Relation.Nullary.Negation.Core
   using (¬_; contradiction; contraposition)
 open import Relation.Nullary.Reflects
-  using (Reflects; fromEquivalence; reflects-false; reflects-refute)
+  using (Reflects; fromEquivalence; ¬-reflects)
 import Relation.Unary as U
 
 open import Algebra.Consequences.Propositional {A = ℚᵘ}
@@ -418,10 +420,13 @@ antimono⇒cong = Binary.antimono⇒cong _≃_ _≃_ ≃-sym ≤-reflexive ≤-a
 ≤ᵇ-reflects-≤ p q = fromEquivalence ≤ᵇ⇒≤ ≤⇒≤ᵇ
 
 ≰ᵇ⇒≰ : T (not (p ≤ᵇ q)) → p ≰ q
-≰ᵇ⇒≰ {p} {q} p≰ᵇq = reflects-false (≤ᵇ-reflects-≤ p q) (T-not-to-≡ p≰ᵇq)
+≰ᵇ⇒≰ p≰ᵇq =
+  λ p≤q → contradiction (≤⇒≤ᵇ p≤q) (Equivalence.from ¬T-≡
+  $ Equivalence.to T-not-≡ p≰ᵇq)
 
 ≰⇒≰ᵇ : p ≰ q → T (not (p ≤ᵇ q))
-≰⇒≰ᵇ {p} {q} p≰q = ≡-to-T-not (reflects-refute (≤ᵇ-reflects-≤ p q) p≰q)
+≰⇒≰ᵇ p≰q =
+  (Equivalence.from T-not-≡ ∘ Equivalence.to ¬T-≡) λ p≤ᵇq → contradiction (≤ᵇ⇒≤ p≤ᵇq) p≰q
 
 ------------------------------------------------------------------------
 -- Properties of _<_
@@ -444,10 +449,12 @@ drop-*<* (*<* pq<qp) = pq<qp
 <ᵇ-reflects-< p q = fromEquivalence <ᵇ⇒< <⇒<ᵇ
 
 ≮ᵇ⇒≮ : T (not (p <ᵇ q)) → p ≮ q
-≮ᵇ⇒≮ {p} {q} p≮ᵇq = reflects-false (<ᵇ-reflects-< p q) (T-not-to-≡ p≮ᵇq)
+≮ᵇ⇒≮ p≮ᵇq =
+  λ p<q → contradiction (<⇒<ᵇ p<q) (Equivalence.from ¬T-≡ $ Equivalence.to T-not-≡ p≮ᵇq)
 
 ≮⇒≮ᵇ : p ≮ q → T (not (p <ᵇ q))
-≮⇒≮ᵇ {p} {q} p≮q = ≡-to-T-not (reflects-refute (<ᵇ-reflects-< p q) p≮q)
+≮⇒≮ᵇ p≮q =
+  (Equivalence.from T-not-≡ ∘ Equivalence.to ¬T-≡) λ p<ᵇq → contradiction (<ᵇ⇒< p<ᵇq) p≮q
 
 ------------------------------------------------------------------------
 -- Relationship between other operators
@@ -2177,9 +2184,9 @@ round-cong {p@record{}} {q@record{}} eq with p ≤ᵇ 0ℚᵘ in leq
   where
     open ≡-Reasoning
     0<q : 0ℚᵘ < q
-    0<q = <-respʳ-≃ eq ((≰⇒> ∘ ≰ᵇ⇒≰ ∘ ≡-to-T-not) leq)
+    0<q = <-respʳ-≃ eq (≰⇒> ∘ ≰ᵇ⇒≰ ∘ Equivalence.from T-not-≡ $ leq)
     q≤ᵇ0≡false : (q ≤ᵇ 0ℚᵘ) ≡ false
-    q≤ᵇ0≡false = T-not-to-≡ (≰⇒≰ᵇ (<⇒≱ 0<q))
+    q≤ᵇ0≡false = Equivalence.to T-not-≡ (≰⇒≰ᵇ $ <⇒≱ 0<q)
 ... | true = begin
   ⌈ p - ½ ⌉ ≡⟨ ceiling-cong (+-congˡ (- ½) eq) ⟩
   ⌈ q - ½ ⌉ ≡⟨ if-cong q≤ᵇ0≡true ⟨
@@ -2187,9 +2194,9 @@ round-cong {p@record{}} {q@record{}} eq with p ≤ᵇ 0ℚᵘ in leq
   where
     open ≡-Reasoning
     q≤0 : q ≤ 0ℚᵘ
-    q≤0 =  ≤-respˡ-≃ eq (≤ᵇ⇒≤ (≡-to-T leq))
+    q≤0 =  ≤-respˡ-≃ eq (≤ᵇ⇒≤ $ Equivalence.from T-≡ leq)
     q≤ᵇ0≡true : (q ≤ᵇ 0ℚᵘ) ≡ true
-    q≤ᵇ0≡true = T-to-≡ (≤⇒≤ᵇ q≤0)
+    q≤ᵇ0≡true = Equivalence.to T-≡ (≤⇒≤ᵇ q≤0)
 
 ⌊i/1⌋≡i : ∀ i → ⌊ i / 1 ⌋ ≡ i
 ⌊i/1⌋≡i i = ℤ.n/1≡n i
@@ -2214,9 +2221,9 @@ private
     where
     open ≡-Reasoning
     -q≤0 : (- q ≤ᵇ 0ℚᵘ) ≡ true
-    -q≤0 = T-to-≡ (≤⇒≤ᵇ (<⇒≤ (neg-mono-< q>0)))
+    -q≤0 = Equivalence.to T-≡ (≤⇒≤ᵇ $ <⇒≤ $ neg-mono-< q>0)
     q≥0 : (q ≤ᵇ 0ℚᵘ) ≡ false
-    q≥0 = T-not-to-≡ (≰⇒≰ᵇ (<⇒≱ q>0))
+    q≥0 = Equivalence.to T-not-≡ (≰⇒≰ᵇ $ <⇒≱ q>0)
 
 round[-q]≡-round[q] : ∀ q → round (- q) ≡ ℤ.- (round q)
 round[-q]≡-round[q] q@record{} with <-cmp q 0ℚᵘ
@@ -2382,11 +2389,11 @@ q≤i⇒⌈q⌉≤i i q q≤i/1 = begin
 ... | false = ≤-trans (∣q-round[q]∣≤½ q) ½≤∣q-i∣
   where
     ½≤∣q-i∣ : ½ ≤ ∣ q - i / 1 ∣
-    ½≤∣q-i∣ = ≮⇒≥ (≮ᵇ⇒≮ (≡-to-T-not ∣q-i∣<½?))
+    ½≤∣q-i∣ = ≮⇒≥ (≮ᵇ⇒≮ $ Equivalence.from T-not-≡ ∣q-i∣<½?)
 ... | true = ≤-reflexive-≡ (cong (λ x → ∣ q - x / 1 ∣) round[q]≡i)
   where
     ∣q-i∣<½ : ∣ q - i / 1 ∣ < ½
-    ∣q-i∣<½ = <ᵇ⇒< (≡-to-T ∣q-i∣<½?)
+    ∣q-i∣<½ = <ᵇ⇒< $ Equivalence.from T-≡ ∣q-i∣<½?
     ∣round[q]-i∣<1ℚᵘ : ∣ (round q) / 1 - i / 1 ∣ < 1ℚᵘ
     ∣round[q]-i∣<1ℚᵘ = let round[q] = round q / 1 in begin-strict
       ∣ round[q] - i / 1 ∣             ≤⟨ ∣p-q∣≤∣p-r∣+∣r-q∣ (round[q]) (i / 1) q ⟩
