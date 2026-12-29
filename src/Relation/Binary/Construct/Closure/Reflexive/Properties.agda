@@ -14,17 +14,19 @@ open import Function.Bundles using (_⇔_; mk⇔)
 open import Function.Base using (id)
 open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (Rel; REL; _=[_]⇒_)
+open import Relation.Binary.Consequences using (trans∧acyc⇒asym)
 open import Relation.Binary.Structures
   using (IsPreorder; IsStrictPartialOrder; IsPartialOrder
         ; IsDecStrictPartialOrder; IsDecPartialOrder; IsStrictTotalOrder
         ; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Symmetric; Transitive; Reflexive; Asymmetric; Antisymmetric
-        ; Trichotomous; Total; Decidable; DecidableEquality; tri<; tri≈; tri>
+  using (Reflexive; Symmetric; Transitive; LeftTrans; RightTrans
+        ; Asymmetric; Antisymmetric; Acyclic; Decidable; DecidableEquality
+        ; Total; Trichotomous; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects_; _Respects₂_)
 open import Relation.Binary.Construct.Closure.Reflexive
-  using (ReflClosure; [_]; refl)
-open import Relation.Binary.PropositionalEquality.Core using (_≡_; refl)
+  using (ReflClosure; [_]; refl; reflexive)
+open import Relation.Binary.PropositionalEquality.Core as ≡ using (_≡_; refl)
 import Relation.Binary.PropositionalEquality.Properties as ≡
 open import Relation.Nullary.Negation.Core using (contradiction)
 open import Relation.Nullary.Decidable as Dec using (yes; no)
@@ -65,11 +67,21 @@ module _ {_~_ : Rel A ℓ} where
   sym ~-sym [ x∼y ] = [ ~-sym x∼y ]
   sym ~-sym refl    = refl
 
-  trans : Transitive _~_ → Transitive _~ᵒ_
-  trans ~-trans [ x∼y ] [ x∼y₁ ] = [ ~-trans x∼y x∼y₁ ]
-  trans ~-trans [ x∼y ] refl     = [ x∼y ]
-  trans ~-trans refl    [ x∼y ]  = [ x∼y ]
-  trans ~-trans refl    refl     = refl
+  module _ (~-trans : Transitive _~_) where
+
+    trans : Transitive _~ᵒ_
+    trans [ x∼y ]   [ y∼z ]   = [ ~-trans x∼y y∼z ]
+    trans p@([ _ ]) refl      = p
+    trans refl      q@([ _ ]) = q
+    trans refl      refl      = refl
+
+    leftTrans : LeftTrans _~ᵒ_ _~_
+    leftTrans refl    = id
+    leftTrans [ x∼y ] = ~-trans x∼y
+
+    rightTrans : RightTrans _~_ _~ᵒ_
+    rightTrans x∼y refl    = x∼y
+    rightTrans x∼y [ y∼z ] = ~-trans x∼y y∼z
 
   antisym : (_≈_ : Rel A p) → Reflexive _≈_ →
             Asymmetric _~_ → Antisymmetric _≈_ _~ᵒ_
@@ -121,7 +133,7 @@ module _ {_~_ : Rel A ℓ} where
   isPreorder : Transitive _~_ → IsPreorder _≡_ _~ᵒ_
   isPreorder ~-trans = record
     { isEquivalence = ≡.isEquivalence
-    ; reflexive     = λ { refl → refl }
+    ; reflexive     = reflexive
     ; trans         = trans ~-trans
     }
 
@@ -150,3 +162,20 @@ module _ {_~_ : Rel A ℓ} where
     ; _≈?_         = _≈?_
     ; _≤?_         = dec _≈?_ _<?_
     } where open IsStrictTotalOrder O
+
+------------------------------------------------------------------------
+-- Reasoning
+
+module <ᵒ-Reasoning
+  {_<_ : Rel A ℓ} (trans : Transitive _<_) (acyc : Acyclic _<_) where
+
+  open import Relation.Binary.Reasoning.Base.Triple
+    (isPreorder trans)
+    (trans∧acyc⇒asym {_<_ = _<_} trans acyc)
+    trans
+    (≡.resp₂ _<_)
+    [_]
+    (rightTrans trans)
+    (leftTrans trans)
+    public
+    hiding (step-≈; step-≈˘; step-≈-⟩; step-≈-⟨)
