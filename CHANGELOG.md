@@ -610,6 +610,14 @@ Additions to existing modules
   viaList⁺ : (f : List A → List B) → xs ∼ dxs → f xs ∼ viaList f dxs
   ```
 
+* In `Data.Integer.Base`:
+  ```agda
+  -≤-⁻¹ : ∀ {m} {n} → -[1+ m ] ≤ -[1+ n ] → n ℕ.≤ m
+  +≤+⁻¹ : ∀ {m} {n} → + m ≤ + n → m ℕ.≤ n
+  -<-⁻¹ : ∀ {m} {n} → -[1+ m ] < -[1+ n ] → n ℕ.< m
+  +<+⁻¹ : ∀ {m} {n} → + m < + n → m ℕ.< n
+  ```
+
 * In `Data.Integer.DivMod`:
   ```agda
   sn%d≡0⇒-[1+n]/ℕd≡-[1+n/d] : ∀ n d .{{_ : ℕ.NonZero d}} →
@@ -649,6 +657,22 @@ Additions to existing modules
                               .{{_ : NonPositive n}} →
                               {sign d₁ ≡ opposite (sign d₂)} →
                               d₁ ≤ d₂ → n / d₁ ≥ n / d₂
+  /ℕ-congʳ : ∀ i {m} {n} .{{_ : ℕ.NonZero m}} → .{{_ : ℕ.NonZero n}} →
+             m ≡ n → i /ℕ m ≡ i /ℕ n
+  nonNeg[i]⇒i/ℕd : ∀ i d .{{_ : ℕ.NonZero d}} .{{_ : NonNegative i}} →
+                   i /ℕ d ≡ + (∣ i ∣ ℕ./ d)
+  neg[i]∧∣i∣%d≡0⇒i/ℕd : ∀ i {d} .{{_ : ℕ.NonZero d}} .{{_ : Negative i}} →
+                        ∣ i ∣ ℕ.% d ≡ 0 → i /ℕ d ≡ - (+ (∣ i ∣ ℕ./ d))
+  neg[i]∧∣i∣%d≢0⇒i/ℕd : ∀ i d .{{_ : ℕ.NonZero d}} .{{_ : Negative i}}
+                        .{{_ : ℕ.NonZero (∣ i ∣ ℕ.% d)}} → i /ℕ d ≡ -[1+ ∣ i ∣ ℕ./ d ]
+  *-cancelˡ-/ℕ : ∀ m i n .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero (m ℕ.* n)}} →
+                 (+ m * i) /ℕ (m ℕ.* n) ≡ i /ℕ n
+  *-cancelʳ-/ℕ : ∀ i m n .{{_ : ℕ.NonZero n}} .{{_ : ℕ.NonZero (n ℕ.* m)}} →
+                 (i * + m) /ℕ (n ℕ.* m) ≡ i /ℕ n
+  *-cancelˡ-/ : ∀ i j k .{{_ : NonZero k}} .{{_ : NonZero (i * k)}} →
+                .{{_ : NonNegative i}} → (i * j) / (i * k) ≡ j / k
+  *-cancelʳ-/ : ∀ i j k .{{_ : NonZero k}} .{{_ : NonZero (k * j)}} →
+                .{{_ : NonNegative j}} → (i * j) / (k * j) ≡ i / k
   ```
 
 * In `Data.Integer.GCD`:
@@ -667,6 +691,13 @@ Additions to existing modules
   nonNegative? : Decidable NonNegative
   nonNegative-irrelevant : Irrelevant NonNegative
   i≤∣i∣ : ∀ i → i ≤ + ∣ i ∣
+  nonZero⁻¹ : ∀ i → .{{NonZero i}} → i ≢ 0ℤ
+  nonNeg∧nonZero⇒Pos : ∀ i → .{{NonNegative i}} → .{{NonZero i}} → Positive i
+  ∣i-j∣≡0⇒i≡j : ∀ {i} {j} → ∣ i - j ∣ ≡ 0 → i ≡ j
+  i*j≢0⇒i≢0 : ∀ i {j} .{{_ : NonZero (i * j)}} → NonZero i
+  i*j≢0⇒j≢0 : ∀ i {j} .{{_ : NonZero (i * j)}} → NonZero j
+  i≥0∧j≥0⇒i*j≥0 : ∀ i j → .{{NonNegative i}} → .{{NonNegative j}} → NonNegative (i * j)
+  i>0∧j<0⇒i*j<0 : ∀ i j → .{{Positive i}} → .{{Negative j}} → Negative (i * j)
   ```
 
 * In `Data.List.Base`:
@@ -720,6 +751,8 @@ Additions to existing modules
                        suc n / d ≡ suc (n / d)
   sn%d>0⇒sn/d≡n/d : ∀ n d .{{_ : NonZero d}} →
                     0 < suc n % d → suc n / d ≡ n / d
+  m*n%o≡m*n%[m*o] : ∀ m n o .{{_ : NonZero o}} .{{_ : NonZero (m * o)}} →
+                    m * (n % o) ≡ (m * n) % (m * o)
   ```
 
 * In `Data.Nat.GCD`:
@@ -753,6 +786,7 @@ Additions to existing modules
   m≢0∧n≢0⇒m+n≢0 : ∀ m .{{_ : NonZero m}} n .{{_ : NonZero n}} → NonZero (m + n)
   m+n≢0⇒m≢0∨n≢0 : ∀ m n .{{_ : NonZero (m + n)} → NonZero m ⊎ NonZero n
   *-almostCancelʳ-≡ : AlmostRightCancellative 0 _*_
+  m*n≡0⇒n≡0 : ∀ m n .{{_ : NonZero m}} → m * n ≡ 0 → n ≡ 0
   ```
 
 * In `Data.Product`:
@@ -882,6 +916,38 @@ Additions to existing modules
   /-monoʳ-≤-nonPos : ∀ n {d₁ d₂} .{{_ : ℤ.NonPositive n}}
                    .{{_ : ℕ.NonZero d₁}} .{{_ : ℕ.NonZero d₂}} →
                    d₁ ℕ.≤ d₂ → n / d₁ ≤ n / d₂
+  ≤ᵇ-reflects-≤ : ∀ p q → Reflects (p ≤ q) (p ≤ᵇ q)
+  ≰ᵇ⇒≰ : T (not (p ≤ᵇ q)) → p ≰ q
+  ≰⇒≰ᵇ : p ≰ q → T (not (p ≤ᵇ q))
+  <ᵇ-reflects-< : ∀ p q → Reflects (p < q) (p <ᵇ q)
+  ≮ᵇ⇒≮ : T (not (p <ᵇ q)) → p ≮ q
+  ≮⇒≮ᵇ : p ≮ q → T (not (p <ᵇ q))
+  neg-distrib-minus : ∀ p q → - (p - q) ≡ q - p
+  /-cancelʳ-< : ∀ {i} {j} d .{{_ : ℕ.NonZero d}} → i / d < j / d → i ℤ.< j
+  /-cancelʳ-≤ : ∀ {i} {j} d .{{_ : ℕ.NonZero d}} → i / d ≤ j / d → i ℤ.≤ j
+  ∣p-q∣≤∣p-r∣+∣r-q∣ : ∀ p q r → ∣ p - q ∣ ≤ ∣ p - r ∣ + ∣ r - q ∣
+  ∣p-q∣≡∣q-p∣ : ∀ p q → ∣ p - q ∣ ≡ ∣ q - p ∣
+  -q≤p≤q⇒∣p∣≤q : ∀ {p q} → - q ≤ p → p ≤ q → ∣ p ∣ ≤ q
+  -q<p<q⇒∣p∣<q : ∀ {p q} → - q < p → p < q → ∣ p ∣ < q
+  floor-cong : ∀ {p} {q} → p ≃ q → ⌊ p ⌋ ≡ ⌊ q ⌋
+  ceiling-cong : ∀ {p} {q} → p ≃ q → ⌈ p ⌉ ≡ ⌈ q ⌉
+  round-cong : ∀ {p} {q} → p ≃ q → round p ≡ round q
+  ⌊i/1⌋≡i : ∀ i → ⌊ i / 1 ⌋ ≡ i
+  ⌈i/1⌉≡i : ∀ i → ⌈ i / 1 ⌉ ≡ i
+  ⌊-q⌋≡-⌈q⌉ : ∀ q → ⌊ - q ⌋ ≡ ℤ.- ⌈ q ⌉
+  ⌈-q⌉≡-⌊q⌋ : ∀ q → ⌈ - q ⌉ ≡ ℤ.- ⌊ q ⌋
+  round[-q]≡-round[q] : ∀ q → round (- q) ≡ ℤ.- (round q)
+  ⌊q⌋≤q : ∀ q → ⌊ q ⌋ / 1 ≤ q
+  q<⌊q⌋+1 : ∀ q → q < ⌊ q ⌋ / 1 + 1ℚᵘ
+  q≤⌈q⌉ : ∀ q → q ≤ ⌈ q ⌉ / 1
+  ⌈q⌉-1<q : ∀ q → ⌈ q ⌉ / 1 - 1ℚᵘ < q
+  ⌈q⌉≤⌊q⌋+1 : ∀ q → ⌈ q ⌉ ℤ.≤ ⌊ q ⌋ ℤ.+ 1ℤ
+  ∣q-⌊q⌋∣<1 : ∀ q → ∣ q - ⌊ q ⌋ / 1 ∣ < 1ℚᵘ
+  ∣q-⌈q⌉∣<1 : ∀ q → ∣ q - ⌈ q ⌉ / 1 ∣ < 1ℚᵘ
+  ∣q-round[q]∣≤½ : ∀ q → ∣ q - (round q) / 1 ∣ ≤ ½
+  i≤q⇒i≤⌊q⌋ : ∀ i q → i / 1 ≤ q → i ℤ.≤ ⌊ q ⌋
+  q≤i⇒⌈q⌉≤i : ∀ i q → q ≤ i / 1 → ⌈ q ⌉ ℤ.≤ i
+  ∣q-round[q]∣≤∣q-i∣ : ∀ q i → ∣ q - (round q) / 1 ∣ ≤ ∣ q - i / 1 ∣
   ```
 
 * In `Data.Sum.Relation.Binary.Pointwise`:
