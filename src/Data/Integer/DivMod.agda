@@ -160,7 +160,8 @@ a≡a%n+[a/n]*n n d@(-[1+ _ ]) = begin-equality
 
 n/ℕ1≡n : ∀ n → n /ℕ 1 ≡ n
 n/ℕ1≡n (+ n) = cong +_ (ℕ.n/1≡n n)
-n/ℕ1≡n -[1+ n ] rewrite ℕ.n%1≡0 (ℕ.suc n) = cong (-_ ∘′ +_) (ℕ.n/1≡n (ℕ.suc n))
+n/ℕ1≡n -[1+ n ] with _ ← ℕ.n%1≡0 (ℕ.suc n) | ℕ.suc n ℕ.% 1
+... | ℕ.zero = cong (-_ ∘′ +_) (ℕ.n/1≡n (ℕ.suc n))
 
 n/1≡n : ∀ n → n / + 1 ≡ n
 n/1≡n n = trans (div-pos-is-/ℕ n 1) (n/ℕ1≡n n)
