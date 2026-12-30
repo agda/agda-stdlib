@@ -13,19 +13,21 @@ module Relation.Binary.Properties.Poset
 
 open import Data.Product.Base using (_,_)
 open import Function.Base using (flip; _∘_)
-open import Relation.Binary.Core using (Rel; _Preserves_⟶_)
+open import Relation.Binary.Core using (Rel; _⇒_)
 import Relation.Binary.Consequences as Consequences
   using (mono⇒cong; antimono⇒cong)
 open import Relation.Binary.Definitions
-  using (_Respectsˡ_; _Respectsʳ_; Decidable)
+  using (Asymmetric; _Respectsˡ_; _Respectsʳ_; Decidable
+        ; Monotonic₁; Total; LeftTrans; RightTrans)
 open import Relation.Binary.Structures
-  using (IsPartialOrder; IsStrictPartialOrder; IsDecPartialOrder)
+  using (IsPartialOrder; IsStrictPartialOrder; IsDecPartialOrder
+        ; IsTotalOrder; IsStrictTotalOrder)
 open import Relation.Nullary.Decidable.Core using (yes; no)
 open import Relation.Nullary.Negation.Core using (¬_; contradiction)
 
 open Poset P renaming (Carrier to A)
 
-import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as ToStrict
+import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as NonStrictToStrict
 import Relation.Binary.Properties.Preorder preorder as PreorderProperties
 
 
@@ -69,13 +71,17 @@ open Poset ≥-poset public
 ------------------------------------------------------------------------
 -- Partial orders can be turned into strict partial orders
 
-infix 4 _<_
+open NonStrictToStrict public
+  using (_<_; <⇒≤; <⇒≉; ≤∧≉⇒<)
 
-_<_ : Rel A _
-_<_ = ToStrict._<_
+<⇒≱ : _<_ ⇒ _≱_
+<⇒≱ = NonStrictToStrict.<⇒≱ antisym
+
+<-asym : Asymmetric _<_
+<-asym = NonStrictToStrict.<-asym antisym
 
 <-isStrictPartialOrder : IsStrictPartialOrder _≈_ _<_
-<-isStrictPartialOrder = ToStrict.<-isStrictPartialOrder isPartialOrder
+<-isStrictPartialOrder = NonStrictToStrict.<-isStrictPartialOrder isPartialOrder
 
 <-strictPartialOrder : StrictPartialOrder _ _ _
 <-strictPartialOrder = record
@@ -83,46 +89,57 @@ _<_ = ToStrict._<_
   }
 
 open StrictPartialOrder <-strictPartialOrder public
-  using (_≮_; <-resp-≈; <-respʳ-≈; <-respˡ-≈)
+  using (_>_; _≮_; _≯_; <-resp-≈; <-respʳ-≈; <-respˡ-≈)
   renaming
   ( irrefl to <-irrefl
-  ; asym   to <-asym
   ; trans  to <-trans
   )
 
-<⇒≉ : ∀ {x y} → x < y → x ≉ y
-<⇒≉ = ToStrict.<⇒≉
+≤-<-trans : LeftTrans _≤_ _<_
+≤-<-trans = NonStrictToStrict.≤-<-trans trans antisym ≤-respˡ-≈
 
-≤∧≉⇒< : ∀ {x y} → x ≤ y → x ≉ y → x < y
-≤∧≉⇒< = ToStrict.≤∧≉⇒<
+<-≤-trans : RightTrans _<_ _≤_
+<-≤-trans = NonStrictToStrict.<-≤-trans Eq.sym trans antisym ≤-respʳ-≈
 
-<⇒≱ : ∀ {x y} → x < y → y ≰ x
-<⇒≱ = ToStrict.<⇒≱ antisym
+≤⇒≯ : _≤_ ⇒ _≯_
+≤⇒≯ = NonStrictToStrict.≤⇒≯ antisym
 
-≤⇒≯ : ∀ {x y} → x ≤ y → y ≮ x
-≤⇒≯ = ToStrict.≤⇒≯ antisym
+≰⇒> : Total _≤_ → _≰_ ⇒ _>_
+≰⇒> = NonStrictToStrict.≰⇒> Eq.sym reflexive
+
+≰⇒≥ : Total _≤_ → _≰_ ⇒ _≥_
+≰⇒≥ = NonStrictToStrict.≰⇒≥ Eq.sym reflexive
+
+≮⇒≥ : Total _≤_ → Decidable _≈_ → _≮_ ⇒ _≥_
+≮⇒≥ = NonStrictToStrict.≮⇒≥ Eq.sym reflexive
 
 ------------------------------------------------------------------------
 -- If ≤ is decidable then so is ≈
 
-≤-dec⇒≈-dec : Decidable _≤_ → Decidable _≈_
-≤-dec⇒≈-dec _≤?_ x y with x ≤? y | y ≤? x
-... | yes x≤y | yes y≤x = yes (antisym x≤y y≤x)
-... | yes x≤y | no  y≰x = no λ x≈y → contradiction (reflexive (Eq.sym x≈y)) y≰x
-... | no  x≰y | _       = no λ x≈y → contradiction (reflexive x≈y) x≰y
+module _ (_≤?_ : Decidable _≤_) where
 
-≤-dec⇒isDecPartialOrder : Decidable _≤_ → IsDecPartialOrder _≈_ _≤_
-≤-dec⇒isDecPartialOrder _≤?_ = record
-  { isPartialOrder = isPartialOrder
-  ; _≈?_           = ≤-dec⇒≈-dec _≤?_
-  ; _≤?_           = _≤?_
-  }
+  ≤-dec⇒≈-dec : Decidable _≈_
+  ≤-dec⇒≈-dec x y with x ≤? y | y ≤? x
+  ... | yes x≤y | yes y≤x = yes (antisym x≤y y≤x)
+  ... | yes x≤y | no  y≰x = no λ x≈y → contradiction (reflexive (Eq.sym x≈y)) y≰x
+  ... | no  x≰y | _       = no λ x≈y → contradiction (reflexive x≈y) x≰y
+
+  ≤-dec⇒isDecPartialOrder : IsDecPartialOrder _≈_ _≤_
+  ≤-dec⇒isDecPartialOrder = record
+    { isPartialOrder = isPartialOrder
+    ; _≈?_           = ≤-dec⇒≈-dec
+    ; _≤?_           = _≤?_
+    }
+
+  <-isStrictTotalOrder : IsTotalOrder _≈_ _≤_ → IsStrictTotalOrder _≈_ _<_
+  <-isStrictTotalOrder = NonStrictToStrict.<-isStrictTotalOrder₁ ≤-dec⇒≈-dec
+
 
 ------------------------------------------------------------------------
 -- Other properties
 
-mono⇒cong : ∀ {f} → f Preserves _≤_ ⟶ _≤_ → f Preserves _≈_ ⟶ _≈_
+mono⇒cong : ∀ {f} → Monotonic₁ _≤_ _≤_ f → Monotonic₁ _≈_ _≈_ f
 mono⇒cong = Consequences.mono⇒cong _≈_ _≈_ Eq.sym reflexive antisym
 
-antimono⇒cong : ∀ {f} → f Preserves _≤_ ⟶ _≥_ → f Preserves _≈_ ⟶ _≈_
+antimono⇒cong : ∀ {f} → Monotonic₁ _≤_ _≥_ f → Monotonic₁ _≈_ _≈_ f
 antimono⇒cong = Consequences.antimono⇒cong _≈_ _≈_ Eq.sym reflexive antisym

@@ -6,7 +6,8 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (TotalOrder; DecTotalOrder)
+open import Relation.Binary.Bundles
+  using (TotalOrder; StrictTotalOrder; DecTotalOrder)
 
 module Relation.Binary.Properties.TotalOrder
   {t₁ t₂ t₃} (T : TotalOrder t₁ t₂ t₃) where
@@ -14,26 +15,30 @@ module Relation.Binary.Properties.TotalOrder
 open import Data.Product.Base using (proj₁)
 open import Data.Sum.Base using (inj₁; inj₂)
 import Relation.Binary.Construct.Flip.EqAndOrd as EqAndOrd
+open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Definitions using (Decidable)
-open import Relation.Binary.Structures using (IsTotalOrder)
+open import Relation.Binary.Structures
+  using (IsTotalOrder; IsStrictTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Consequences using (total∧dec⇒dec)
 
 open TotalOrder T
 
-import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as ToStrict
 import Relation.Binary.Properties.Poset poset as PosetProperties
 
 ------------------------------------------------------------------------
 -- Total orders are almost decidable total orders
 
-decTotalOrder : Decidable _≈_ → DecTotalOrder _ _ _
-decTotalOrder ≈? = record
-  { isDecTotalOrder = record
+module _ (≈? : Decidable _≈_) where
+
+  isDecTotalOrder : IsDecTotalOrder _≈_ _≤_
+  isDecTotalOrder  = record
     { isTotalOrder = isTotalOrder
     ; _≈?_         = ≈?
     ; _≤?_         = total∧dec⇒dec reflexive antisym total ≈?
     }
-  }
+
+  decTotalOrder : DecTotalOrder _ _ _
+  decTotalOrder = record { isDecTotalOrder = isDecTotalOrder }
 
 ------------------------------------------------------------------------
 -- _≥_ - the flipped relation is also a total order
@@ -80,22 +85,36 @@ open PosetProperties public
   ; <-isStrictPartialOrder
   ; <-strictPartialOrder
   ; <⇒≉
+  ; <⇒≤
   ; ≤∧≉⇒<
   ; <⇒≱
   ; ≤⇒≯
   )
+
+module _ (≤? : Decidable _≤_) where
+
+  <-isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_
+  <-isStrictTotalOrder =
+    PosetProperties.<-isStrictTotalOrder ≤? isTotalOrder
+
+  <-strictTotalOrder : StrictTotalOrder _ _ _
+  <-strictTotalOrder = record { isStrictTotalOrder = <-isStrictTotalOrder }
 
 ------------------------------------------------------------------------
 -- _≰_ - the negated order
 
 open PosetProperties public
   using
-  ( ≰-respʳ-≈
+  ( _>_; _≮_
+  ; ≰-respʳ-≈
   ; ≰-respˡ-≈
   )
 
-≰⇒> : ∀ {x y} → x ≰ y → y < x
-≰⇒> = ToStrict.≰⇒> Eq.sym reflexive total
+≰⇒> : _≰_ ⇒ _>_
+≰⇒> = PosetProperties.≰⇒> total
 
-≰⇒≥ : ∀ {x y} → x ≰ y → y ≤ x
-≰⇒≥ x≰y = proj₁ (≰⇒> x≰y)
+≰⇒≥ : _≰_ ⇒ _≥_
+≰⇒≥ = PosetProperties.≰⇒≥ total
+
+≮⇒≥ : Decidable _≈_ → _≮_ ⇒ _≥_
+≮⇒≥ = PosetProperties.≮⇒≥ total

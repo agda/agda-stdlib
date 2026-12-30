@@ -9,18 +9,20 @@
 open import Relation.Binary.Bundles using (DecTotalOrder; StrictTotalOrder)
 
 module Relation.Binary.Properties.DecTotalOrder
-  {d₁ d₂ d₃} (DTO : DecTotalOrder d₁ d₂ d₃) where
+  {d₁ d₂ d₃} (decTotalOrder : DecTotalOrder d₁ d₂ d₃) where
 
 import Relation.Binary.Construct.Flip.EqAndOrd as EqAndOrd
   using (isDecTotalOrder)
+open import Relation.Binary.Core
+  using (_⇒_)
 open import Relation.Binary.Structures
   using (IsDecTotalOrder; IsStrictTotalOrder)
-open import Relation.Nullary.Negation.Core using (¬_)
 
-open DecTotalOrder DTO hiding (trans)
+open DecTotalOrder decTotalOrder
+  using (_≈_; _≤_; _≥_; _≈?_; _≤?_; totalOrder; isDecTotalOrder)
 
 import Relation.Binary.Properties.TotalOrder totalOrder as TotalOrderProperties
-import Relation.Binary.Construct.NonStrictToStrict _≈_ _≤_ as ToStrict
+
 
 ------------------------------------------------------------------------
 -- _≥_ - the flipped relation is also a total order
@@ -72,7 +74,7 @@ open TotalOrderProperties public
   )
 
 <-isStrictTotalOrder : IsStrictTotalOrder _≈_ _<_
-<-isStrictTotalOrder = ToStrict.<-isStrictTotalOrder₂ isDecTotalOrder
+<-isStrictTotalOrder = TotalOrderProperties.<-isStrictTotalOrder _≤?_
 
 <-strictTotalOrder : StrictTotalOrder _ _ _
 <-strictTotalOrder = record
@@ -93,6 +95,6 @@ open TotalOrderProperties public
   ; ≰⇒≥
   )
 
-≮⇒≥ : ∀ {x y} → x ≮ y → y ≤ x
-≮⇒≥ = ToStrict.≮⇒≥ Eq.sym _≈?_ reflexive total
+≮⇒≥ : _≮_ ⇒ _≥_
+≮⇒≥ = TotalOrderProperties.≮⇒≥ _≈?_
 

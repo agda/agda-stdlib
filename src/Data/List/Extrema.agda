@@ -25,17 +25,21 @@ open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
 open import Function.Base using (id; flip; _on_; _∘_)
 open import Level using (Level)
 open import Relation.Unary using (Pred)
-import Relation.Binary.Construct.NonStrictToStrict as NonStrictToStrict
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; sym; subst) renaming (refl to ≡-refl)
 
 ------------------------------------------------------------------------
 -- Setup
 
-open TotalOrder totalOrder renaming (Carrier to B)
-open NonStrictToStrict _≈_ _≤_ using (_<_)
+open TotalOrder totalOrder
+  using (_≈_; refl; _≤_; antisym)
+  renaming (Carrier to B)
+
 open import Data.List.Extrema.Core totalOrder
   renaming (⊓ᴸ to ⊓-lift; ⊔ᴸ to ⊔-lift)
+
+open import Relation.Binary.Properties.TotalOrder totalOrder public
+  using (_<_)
 
 private
   variable

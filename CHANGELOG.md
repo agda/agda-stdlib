@@ -242,6 +242,14 @@ Non-backwards compatible changes
 * The lemma `Algebra.Morphism.Consequences.homomorphic₂-inv` has been
   simplified to remove the `Congruent` hypothesis.
 
+* [Issue #3204](https://github.com/agda/agda-stdlib/issues/3204)
+  The definition of `Relation.Binary.Construct.NonStrictToStrict` has been
+  refactored to wrap the old definition of the relation as a `record` (with
+  constructor `<′⇒<`), and now re-exports (as 'pairing' `_,_`) the wrapped
+  constructors of the old definition. Moreover, all of the proofs of the
+  properties of the wrapped relation have been extensively refactored, with
+  additional definitions throughout to streamline the dependency graph.
+
 Minor improvements
 ------------------
 
@@ -1039,6 +1047,12 @@ Additions to existing modules
   ≤⁺-refl : Reflexive _≤_ → Reflexive _≤⁺_
   ```
 
+* In `Relation.Binary.Construct.NonStrictToStrict`:
+  ```agda
+  ≰⇒≥ : Symmetric _≈_ →  (_≈_ ⇒ _≤_) → Total _≤_ →
+        ¬ (x ≤ y) → y ≤ x
+  ```
+
 * In `Relation.Binary.Definitions`:
   ```agda
   Acyclic : Rel A ℓ₁ → Set _
@@ -1069,6 +1083,29 @@ Additions to existing modules
   ≉-tight : Tight _≈_ _≉_
   ```
   has been redefined to reflect the change in the definition of `Tight`.
+
+* In `Relation.Binary.Properties.Poset`:
+  ```agda
+  ≤-<-trans : LeftTrans _≤_ _<_
+  <-≤-trans : RightTrans _<_ _≤_
+  <⇒≤ : _<_ ⇒ _≤_
+  <⇒≉ : _<_ ⇒ _≉_
+  ≤⇒≯ : _≤_ ⇒ _≯_
+  <⇒≱ : _<_ ⇒ _≱_
+  ≰⇒> : Total _≤_ → _≰_ ⇒ _>_
+  ≰⇒≥ : Total _≤_ → _≰_ ⇒ _≥_
+  ≮⇒≥ : Total _≤_ → Decidable _≈_ → _≮_ ⇒ _≥_
+  <-isStrictTotalOrder : Decidable _≤_ → IsTotalOrder _≈_ _≤_ →
+                         IsStrictTotalOrder _≈_ _<_
+  ```
+
+* In `Relation.Binary.Properties.TotalOrder`:
+  ```agda
+  <⇒≤ : _<_ ⇒ _≤_
+  ≮⇒≥ : Decidable _≈_ → _≮_ ⇒ _≥_
+  <-isStrictTotalOrder : Decidable _≤_ → IsStrictTotalOrder _≈_ _<_
+  <-strictTotalOrder   : Decidable _≤_ → StrictTotalOrder _ _ _
+  ```
 
 * In `Relation.Binary.PropositionalEquality.Core`:
   ```agda
