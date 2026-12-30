@@ -160,10 +160,10 @@ record IsHeytingAlgebra (_∨_ : Op₂ A)    -- The join operation.
     exponential      : Exponential _≤_ _∧_ _⇨_
 
   transpose-⇨ : ∀ {w x y} → (w ∧ x) ≤ y → w ≤ (x ⇨ y)
-  transpose-⇨ {w} {x} {y} = let pf , _ = exponential w x y in pf
+  transpose-⇨ {x = x} = let _ , pf = exponential x in pf
 
   transpose-∧ : ∀ {w x y} → w ≤ (x ⇨ y) → (w ∧ x) ≤ y
-  transpose-∧ {w} {x} {y} = let _ , pf = exponential w x y in pf
+  transpose-∧ {x = x} = let pf , _ = exponential x in pf
 
   open IsBoundedLattice isBoundedLattice public
 
