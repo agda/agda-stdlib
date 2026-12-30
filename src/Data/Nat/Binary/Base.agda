@@ -16,7 +16,7 @@ open import Algebra.Bundles.Raw using (RawMagma; RawMonoid)
 open import Algebra.Core using (Op₂)
 open import Data.Bool.Base using (if_then_else_)
 open import Data.Nat.Base as ℕ using (ℕ)
-open import Data.Sum.Base using (_⊎_)
+open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
 open import Function.Base using (_on_)
 open import Level using (0ℓ)
 open import Relation.Binary.Core using (Rel)
@@ -41,9 +41,13 @@ data _<_ : Rel ℕᵇ 0ℓ  where
   0<odd     : ∀ {x} → zero < 1+[2 x ]
   even<even : ∀ {x y} → x < y → 2[1+ x ] < 2[1+ y ]
   even<odd  : ∀ {x y} → x < y → 2[1+ x ] < 1+[2 y ]
-  odd<even  : ∀ {x y} → x < y ⊎ x ≡ y → 1+[2 x ] < 2[1+ y ]
+  odd≤even  : ∀ {x y} → x < y ⊎ x ≡ y → 1+[2 x ] < 2[1+ y ]
   odd<odd   : ∀ {x y} → x < y → 1+[2 x ] < 1+[2 y ]
   -- In these constructors "even" stands for nonzero even.
+
+pattern odd<even x<y = odd≤even (inj₁ x<y)
+pattern odd≡even x≡y = odd≤even (inj₂ x≡y)
+
 
 _>_ : Rel ℕᵇ 0ℓ
 x > y = y < x

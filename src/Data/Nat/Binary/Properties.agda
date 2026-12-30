@@ -40,7 +40,7 @@ open import Relation.Binary.PropositionalEquality.Algebra
   using (magma; isMagma)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; _≢_; refl; cong; cong₂; sym; _≗_; trans; ≢-sym; subst₂;
-        subst; resp₂)
+        subst; resp₂; acyclic⇒irrefl-≡)
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence; setoid; decSetoid; module ≡-Reasoning;
          isEquivalence)
@@ -264,7 +264,7 @@ x≢0⇒x>0 {2[1+ _ ]} _   =  0<even
 x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
 
 1+[2x]<2[1+x] : ∀ x → 1+[2 x ] < 2[1+ x ]
-1+[2x]<2[1+x] x =  odd<even (inj₂ refl)
+1+[2x]<2[1+x] x =  odd≡even refl
 
 <⇒≢ : _<_ ⇒ _≢_
 <⇒≢ (even<even x<x) refl = <⇒≢ x<x refl
@@ -280,12 +280,12 @@ x≢0⇒x>0 {1+[2 _ ]} _   =  0<odd
 ≡⇒≯ x≡y x>y =  >⇒≢ x>y x≡y
 
 <⇒≯ : _<_ ⇒ _≯_
-<⇒≯ (even<even x<y)        (even<even y<x)        = <⇒≯ x<y y<x
-<⇒≯ (even<odd x<y)         (odd<even (inj₁ y<x))  = <⇒≯ x<y y<x
-<⇒≯ (even<odd x<y)         (odd<even (inj₂ refl)) = <⇒≢ x<y refl
-<⇒≯ (odd<even (inj₁ x<y))  (even<odd y<x)         = <⇒≯ x<y y<x
-<⇒≯ (odd<even (inj₂ refl)) (even<odd y<x)         = <⇒≢ y<x refl
-<⇒≯ (odd<odd x<y)          (odd<odd y<x)          = <⇒≯ x<y y<x
+<⇒≯ (even<even x<y) (even<even y<x) = <⇒≯ x<y y<x
+<⇒≯ (even<odd x<y)  (odd<even y<x)  = <⇒≯ x<y y<x
+<⇒≯ (even<odd x<y)  (odd≡even refl) = <⇒≢ x<y refl
+<⇒≯ (odd<even x<y)  (even<odd y<x)  = <⇒≯ x<y y<x
+<⇒≯ (odd≡even refl) (even<odd y<x)  = <⇒≢ y<x refl
+<⇒≯ (odd<odd x<y)   (odd<odd y<x)   = <⇒≯ x<y y<x
 
 >⇒≮ : _>_ ⇒ _≮_
 >⇒≮ y<x =  <⇒≯ y<x
@@ -307,14 +307,14 @@ toℕ-mono-< {2[1+ x ]} {2[1+ y ]} (even<even x<y) =  begin
   where open ℕ.≤-Reasoning;  xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
 toℕ-mono-< {2[1+ x ]} {1+[2 y ]} (even<odd x<y) =
   ℕ.+-monoʳ-≤ 1 (ℕ.*-monoʳ-≤ 2 (toℕ-mono-< x<y))
-toℕ-mono-< {1+[2 x ]} {2[1+ y ]} (odd<even (inj₁ x<y)) =   begin
+toℕ-mono-< {1+[2 x ]} {2[1+ y ]} (odd<even x<y) =   begin
   ℕ.suc (ℕ.suc (2 ℕ.* xN))    ≡⟨⟩
   2 ℕ.+ (2 ℕ.* xN)            ≡⟨ sym (ℕ.*-distribˡ-+ 2 1 xN) ⟩
   2 ℕ.* (ℕ.suc xN)            ≤⟨ ℕ.*-monoʳ-≤ 2 xN<yN ⟩
   2 ℕ.* yN                    ≤⟨ ℕ.*-monoʳ-≤ 2 (ℕ.n≤1+n _) ⟩
   2 ℕ.* (ℕ.suc yN)            ∎
   where open ℕ.≤-Reasoning;  xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
-toℕ-mono-< {1+[2 x ]} {2[1+ .x ]} (odd<even (inj₂ refl)) =
+toℕ-mono-< {1+[2 x ]} {2[1+ .x ]} (odd≡even refl) =
   ℕ.≤-reflexive (sym (ℕ.*-distribˡ-+ 2 1 (toℕ x)))
 toℕ-mono-< {1+[2 x ]} {1+[2 y ]} (odd<odd x<y) =  ℕ.+-monoʳ-< 1 (ℕ.*-monoʳ-< 2 xN<yN)
   where xN = toℕ x;  yN = toℕ y;  xN<yN = toℕ-mono-< x<y
@@ -328,10 +328,10 @@ toℕ-cancel-< {2[1+ x ]} {1+[2 y ]} x<y
   rewrite ℕ.*-distribˡ-+ 2 1 (toℕ x) =
   even<odd (toℕ-cancel-< (ℕ.*-cancelˡ-< 2 _ _ (ℕ.≤-trans (s≤s (ℕ.n≤1+n _)) (s<s⁻¹ x<y))))
 toℕ-cancel-< {1+[2 x ]} {2[1+ y ]} x<y with toℕ x ℕ.≡? toℕ y
-... | yes x≡y = odd<even (inj₂ (toℕ-injective x≡y))
+... | yes x≡y = odd≡even (toℕ-injective x≡y)
 ... | no  x≢y
   rewrite ℕ.+-suc (toℕ y) (toℕ y ℕ.+ 0) =
-  odd<even (inj₁ (toℕ-cancel-< (ℕ.≤∧≢⇒< (ℕ.*-cancelˡ-≤ 2 (ℕ.+-cancelˡ-≤ 2 _ _ x<y)) x≢y)))
+  odd<even (toℕ-cancel-< (ℕ.≤∧≢⇒< (ℕ.*-cancelˡ-≤ 2 (ℕ.+-cancelˡ-≤ 2 _ _ x<y)) x≢y))
 toℕ-cancel-< {1+[2 x ]} {1+[2 y ]} x<y =
   odd<odd (toℕ-cancel-< (ℕ.*-cancelˡ-< 2 _ _ (s<s⁻¹ x<y)))
 
@@ -357,25 +357,28 @@ toℕ-isMonomorphism-< = record
 ------------------------------------------------------------------------
 -- Relational properties of _<_
 
+<-acyclic : Acyclic _<_
+<-acyclic (even<even x<x) =  <-acyclic x<x
+<-acyclic (odd<odd x<x)   =  <-acyclic x<x
+
 <-irrefl : Irreflexive _≡_ _<_
-<-irrefl refl (even<even x<x) =  <-irrefl refl x<x
-<-irrefl refl (odd<odd x<x)   =  <-irrefl refl x<x
+<-irrefl = acyclic⇒irrefl-≡ _<_ <-acyclic
 
 <-trans : Transitive _<_
-<-trans {zero} {_}      {2[1+ _ ]} _  _        =  0<even
-<-trans {zero} {_}      {1+[2 _ ]} _  _        =  0<odd
-<-trans (even<even x<y) (even<even y<z)        =  even<even (<-trans x<y y<z)
-<-trans (even<even x<y) (even<odd y<z)         =  even<odd (<-trans x<y y<z)
-<-trans (even<odd x<y)  (odd<even (inj₁ y<z))  =  even<even (<-trans x<y y<z)
-<-trans (even<odd x<y)  (odd<even (inj₂ refl)) =  even<even x<y
-<-trans (even<odd x<y)  (odd<odd y<z)          =  even<odd (<-trans x<y y<z)
-<-trans (odd<even (inj₁ x<y))  (even<even y<z) =  odd<even (inj₁ (<-trans x<y y<z))
-<-trans (odd<even (inj₂ refl)) (even<even x<z) =  odd<even (inj₁ x<z)
-<-trans (odd<even (inj₁ x<y))  (even<odd y<z)  =  odd<odd (<-trans x<y y<z)
-<-trans (odd<even (inj₂ refl)) (even<odd x<z)  =  odd<odd x<z
-<-trans (odd<odd x<y) (odd<even (inj₁ y<z))    =  odd<even (inj₁ (<-trans x<y y<z))
-<-trans (odd<odd x<y) (odd<even (inj₂ refl))   =  odd<even (inj₁ x<y)
-<-trans (odd<odd x<y) (odd<odd y<z)            =  odd<odd (<-trans x<y y<z)
+<-trans {zero} {_}      {2[1+ _ ]} _  _  =  0<even
+<-trans {zero} {_}      {1+[2 _ ]} _  _  =  0<odd
+<-trans (even<even x<y) (even<even y<z)  =  even<even (<-trans x<y y<z)
+<-trans (even<even x<y) (even<odd y<z)   =  even<odd (<-trans x<y y<z)
+<-trans (even<odd x<y)  (odd<even y<z)   =  even<even (<-trans x<y y<z)
+<-trans (even<odd x<y)  (odd≡even refl)  =  even<even x<y
+<-trans (even<odd x<y)  (odd<odd y<z)    =  even<odd (<-trans x<y y<z)
+<-trans (odd<even x<y)  (even<even y<z)  =  odd<even (<-trans x<y y<z)
+<-trans (odd≡even refl) (even<even x<z)  =  odd<even x<z
+<-trans (odd<even x<y)  (even<odd y<z)   =  odd<odd (<-trans x<y y<z)
+<-trans (odd≡even refl) (even<odd x<z)   =  odd<odd x<z
+<-trans (odd<odd x<y)   (odd<even y<z)   =  odd<even (<-trans x<y y<z)
+<-trans (odd<odd x<y)   (odd≡even refl)  =  odd<even x<y
+<-trans (odd<odd x<y)   (odd<odd y<z)    =  odd<odd (<-trans x<y y<z)
 
 <-asym : Asymmetric _<_
 <-asym {x} {y} = trans∧irr⇒asym refl <-trans <-irrefl {x} {y}
@@ -396,11 +399,11 @@ toℕ-isMonomorphism-< = record
 ... | tri≈ _   refl _ =  tri> (>⇒≮ gt) (>⇒≢ gt) gt
   where
   gt = subst (_< 2[1+ x ]) refl (1+[2x]<2[1+x] x)
-... | tri> _ _ y<x =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = odd<even (inj₁ y<x)
+... | tri> _ _ y<x =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = odd<even y<x
 <-cmp 1+[2 _ ] zero =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = 0<odd
 <-cmp 1+[2 x ] 2[1+ y ]  with <-cmp x y
-... | tri< x<y _ _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even (inj₁ x<y)
-... | tri≈ _ x≡y _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even (inj₂ x≡y)
+... | tri< x<y _ _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<even x<y
+... | tri≈ _ x≡y _ =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd≡even x≡y
 ... | tri> _ _ x>y =  tri> (>⇒≮ gt) (>⇒≢ gt) gt  where gt = even<odd x>y
 <-cmp 1+[2 x ] 1+[2 y ]  with <-cmp x y
 ... | tri< x<y _  _   =  tri< lt (<⇒≢ lt) (<⇒≯ lt)  where lt = odd<odd x<y
@@ -448,7 +451,7 @@ x<1+[2x] : ∀ x → x < 1+[2 x ]
 
 x<2[1+x] zero     = 0<even
 x<2[1+x] 2[1+ x ] = even<even (x<2[1+x] x)
-x<2[1+x] 1+[2 x ] = odd<even (inj₁ (x<1+[2x] x))
+x<2[1+x] 1+[2 x ] = odd<even (x<1+[2x] x)
 
 x<1+[2x] zero     = 0<odd
 x<1+[2x] 2[1+ x ] = even<odd (x<2[1+x] x)
