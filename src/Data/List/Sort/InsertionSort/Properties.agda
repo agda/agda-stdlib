@@ -6,11 +6,11 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (DecTotalOrder)
+open import Relation.Binary.Bundles using (DecLinearOrder)
 
 module Data.List.Sort.InsertionSort.Properties
   {a ℓ₁ ℓ₂}
-  (O : DecTotalOrder a ℓ₁ ℓ₂)
+  (O : DecLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (true; false; if_then_else_)
@@ -21,17 +21,17 @@ import Data.List.Relation.Binary.Permutation.Propositional.Properties as Perm
 open import Data.List.Relation.Unary.Linked using ([]; [-]; _∷_)
 open import Relation.Binary.Bundles using (Setoid)
 open import Relation.Binary.Definitions using (Decidable)
-open import Relation.Binary.Properties.DecTotalOrder O using (≰⇒≥)
+open import Relation.Binary.Properties.DecLinearOrder O using (≰⇒≥)
 open import Relation.Nullary.Decidable.Core using (does; yes; no)
 open import Relation.Nullary.Negation.Core using (contradiction)
 
-open DecTotalOrder O renaming (Carrier to A; trans to ≤-trans)
-  using (totalOrder; _≤?_; _≤_; module Eq; _≈_; ≤-respʳ-≈; ≤-respˡ-≈; antisym)
+open DecLinearOrder O renaming (Carrier to A; trans to ≤-trans)
+  using (linearOrder; _≤?_; _≤_; module Eq; _≈_; ≤-respʳ-≈; ≤-respˡ-≈; antisym)
 
 open import Data.List.Relation.Binary.Equality.Setoid Eq.setoid
   using (_≋_; ≋-refl; ≋-sym; ≋-trans)
-open import Data.List.Relation.Unary.Sorted.TotalOrder totalOrder using (Sorted)
-open import Data.List.Sort.Base totalOrder using (SortingAlgorithm)
+open import Data.List.Relation.Unary.Sorted.LinearOrder linearOrder using (Sorted)
+open import Data.List.Sort.Base linearOrder using (SortingAlgorithm)
 open import Data.List.Sort.InsertionSort.Base O
 import Relation.Binary.Reasoning.Setoid (setoid Eq.setoid) as ≋-Reasoning
 

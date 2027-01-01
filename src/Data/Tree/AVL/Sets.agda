@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Sets
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (Bool)
@@ -26,8 +26,8 @@ private
     b : Level
     B : Set b
 
-import Data.Tree.AVL.Map strictTotalOrder as AVL
-open StrictTotalOrder strictTotalOrder renaming (Carrier to A)
+import Data.Tree.AVL.Map strictLinearOrder as AVL
+open StrictLinearOrder strictLinearOrder renaming (Carrier to A)
 
 ------------------------------------------------------------------------
 -- The set type (note that Set is a reserved word)

@@ -16,16 +16,16 @@ module README.Data.Tree.AVL where
 import Data.Tree.AVL
 
 -- This module is parametrised by keys, which have to form a (strict)
--- total order, and values, which are indexed by keys. Let us use
+-- linear order, and values, which are indexed by keys. Let us use
 -- natural numbers as keys and vectors of strings as values.
 
-open import Data.Nat.Properties using (<-strictTotalOrder)
+open import Data.Nat.Properties using (<-strictLinearOrder)
 open import Data.Product.Base as Product using (_,_; _,′_)
 open import Data.String.Base using (String)
 open import Data.Vec.Base using (Vec; _∷_; [])
 open import Relation.Binary.PropositionalEquality
 
-open Data.Tree.AVL <-strictTotalOrder renaming (Tree to Tree′)
+open Data.Tree.AVL <-strictLinearOrder renaming (Tree to Tree′)
 Tree = Tree′ (MkValue (Vec String) (subst (Vec String)))
 
 -- The first argument to `MkValue` should be a function from a key

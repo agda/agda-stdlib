@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Indexed.Relation.Unary.Any
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Nat.Base using (ℕ)
@@ -20,8 +20,8 @@ open import Level using (Level; _⊔_)
 open import Relation.Nullary.Decidable.Core using (Dec; no; map′; _⊎?_)
 open import Relation.Unary using (Pred; _⊆_; Satisfiable; Decidable)
 
-open StrictTotalOrder strictTotalOrder using (_≉_) renaming (Carrier to Key)
-open import Data.Tree.AVL.Indexed strictTotalOrder
+open StrictLinearOrder strictLinearOrder using (_≉_) renaming (Carrier to Key)
+open import Data.Tree.AVL.Indexed strictLinearOrder
   using (Tree; Value; Key⁺; [_]; _<⁺_; K&_; _,_; key; _∼_⊔_; ∼0; leaf; node)
 
 

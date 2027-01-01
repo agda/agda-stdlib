@@ -2,7 +2,7 @@
 -- The Agda standard library
 --
 -- Basic definition of an operator that computes the min/max value
--- with respect to a total preorder.
+-- with respect to a linear preorder.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --without-K --safe #-}
@@ -10,23 +10,23 @@
 open import Algebra.Core using (Op₂)
 open import Level as L hiding (_⊔_)
 open import Function.Base using (flip)
-open import Relation.Binary.Bundles using (TotalPreorder)
+open import Relation.Binary.Bundles using (LinearPreorder)
 open import Relation.Binary.Construct.Flip.EqAndOrd using ()
-  renaming (totalPreorder to flipOrder)
-import Relation.Binary.Properties.TotalOrder as TotalOrderProperties
+  renaming (linearPreorder to flipOrder)
+import Relation.Binary.Properties.LinearOrder as LinearOrderProperties
 
 module Algebra.Construct.NaturalChoice.Base where
 
 private
   variable
     a ℓ₁ ℓ₂ : Level
-    O : TotalPreorder a ℓ₁ ℓ₂
+    O : LinearPreorder a ℓ₁ ℓ₂
 
 ------------------------------------------------------------------------
 -- Definition
 
-module _ (O : TotalPreorder a ℓ₁ ℓ₂) where
-  open TotalPreorder O renaming (_≲_ to _≤_)
+module _ (O : LinearPreorder a ℓ₁ ℓ₂) where
+  open LinearPreorder O renaming (_≲_ to _≤_)
   private _≥_ = flip _≤_
 
   record MinOperator : Set (a L.⊔ ℓ₁ L.⊔ ℓ₂) where

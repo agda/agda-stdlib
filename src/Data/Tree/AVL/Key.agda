@@ -8,10 +8,10 @@
 {-# OPTIONS --without-K --safe #-}
 
 open import Relation.Binary.Bundles
-  using (StrictTotalOrder; StrictPartialOrder)
+  using (StrictLinearOrder; StrictPartialOrder)
 
 module Data.Tree.AVL.Key
-  {a ℓ₁ ℓ₂} (sto : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (sto : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Level using (Level; _⊔_)
@@ -26,7 +26,7 @@ import Relation.Binary.Construct.Add.Extrema.Equality
 import Relation.Binary.Construct.Add.Extrema.Strict
   as AddExtremaToOrder
 
-open StrictTotalOrder sto renaming (Carrier to Key)
+open StrictLinearOrder sto renaming (Carrier to Key)
   using (_≈_; _<_; trans; irrefl; module Eq)
 
 ------------------------------------------------------------------------
@@ -94,9 +94,9 @@ irrefl⁺ k = AddExtremaToOrder.<±-irrefl _<_ irrefl refl⁺
 strictPartialOrder : StrictPartialOrder _ _ _
 strictPartialOrder = record
   { isStrictPartialOrder = AddExtremaToOrder.<±-isStrictPartialOrder STO._<_ STO.isStrictPartialOrder
-  } where module STO = StrictTotalOrder sto
+  } where module STO = StrictLinearOrder sto
 
-strictTotalOrder : StrictTotalOrder _ _ _
-strictTotalOrder = record
-  { isStrictTotalOrder = AddExtremaToOrder.<±-isStrictTotalOrder STO._<_ STO.isStrictTotalOrder
-  } where module STO = StrictTotalOrder sto
+strictLinearOrder : StrictLinearOrder _ _ _
+strictLinearOrder = record
+  { isStrictLinearOrder = AddExtremaToOrder.<±-isStrictLinearOrder STO._<_ STO.isStrictLinearOrder
+  } where module STO = StrictLinearOrder sto

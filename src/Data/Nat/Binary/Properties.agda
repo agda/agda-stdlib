@@ -421,8 +421,8 @@ _<?_ = tri⇒dec< <-cmp
   ; <-resp-≈      = resp₂ _<_
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
-<-isStrictTotalOrder = record
+<-isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_
+<-isStrictLinearOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
   ; compare              = <-cmp
   }
@@ -435,9 +435,9 @@ _<?_ = tri⇒dec< <-cmp
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
-<-strictTotalOrder : StrictTotalOrder _ _ _
-<-strictTotalOrder = record
-  { isStrictTotalOrder =  <-isStrictTotalOrder
+<-strictLinearOrder : StrictLinearOrder _ _ _
+<-strictLinearOrder = record
+  { isStrictLinearOrder =  <-isStrictLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -544,8 +544,8 @@ toℕ-isMonomorphism-≤ = record
 ≤-antisym : Antisymmetric _≡_ _≤_
 ≤-antisym = StrictToNonStrict.antisym isEquivalence <-trans <-irrefl
 
-≤-total : Total _≤_
-≤-total x y with <-cmp x y
+≤-linear : Linear _≤_
+≤-linear x y with <-cmp x y
 ... | tri< x<y _  _   = inj₁ (<⇒≤ x<y)
 ... | tri≈ _  x≡y _   = inj₁ (≤-reflexive x≡y)
 ... | tri> _  _   y<x = inj₂ (<⇒≤ y<x)
@@ -575,15 +575,15 @@ x ≤? y with <-cmp x y
   ; antisym    = ≤-antisym
   }
 
-≤-isTotalOrder : IsTotalOrder _≡_ _≤_
-≤-isTotalOrder = record
+≤-isLinearOrder : IsLinearOrder _≡_ _≤_
+≤-isLinearOrder = record
   { isPartialOrder = ≤-isPartialOrder
-  ; total          = ≤-total
+  ; linear          = ≤-linear
   }
 
-≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
-≤-isDecTotalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-isDecLinearOrder : IsDecLinearOrder _≡_ _≤_
+≤-isDecLinearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
@@ -601,14 +601,14 @@ x ≤? y with <-cmp x y
   { isPartialOrder = ≤-isPartialOrder
   }
 
-≤-totalOrder : TotalOrder 0ℓ 0ℓ 0ℓ
-≤-totalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-linearOrder : LinearOrder 0ℓ 0ℓ 0ℓ
+≤-linearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   }
 
-≤-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
-≤-decTotalOrder = record
-  { isDecTotalOrder = ≤-isDecTotalOrder
+≤-decLinearOrder : DecLinearOrder 0ℓ 0ℓ 0ℓ
+≤-decLinearOrder = record
+  { isDecLinearOrder = ≤-isDecLinearOrder
   }
 
 ------------------------------------------------------------------------

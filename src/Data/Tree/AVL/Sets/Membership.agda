@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Sets.Membership
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (true; false)
@@ -21,9 +21,9 @@ open import Function.Base using (_∘_; _∘′_; const)
 open import Relation.Nullary using (¬_; yes; no; Reflects)
 open import Relation.Nullary.Reflects using (fromEquivalence)
 
-open StrictTotalOrder strictTotalOrder renaming (Carrier to A)
-open import Data.Tree.AVL.Sets strictTotalOrder
-open import Data.Tree.AVL.Map.Relation.Unary.Any strictTotalOrder as Mapₚ
+open StrictLinearOrder strictLinearOrder renaming (Carrier to A)
+open import Data.Tree.AVL.Sets strictLinearOrder
+open import Data.Tree.AVL.Map.Relation.Unary.Any strictLinearOrder as Mapₚ
 
 ------------------------------------------------------------------------
 -- ∈

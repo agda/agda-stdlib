@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Indexed.Relation.Unary.Any.Properties.Lookup
-  {a ℓ₁ ℓ₂} (sto : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (sto : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Maybe.Base using (Maybe; just)
@@ -26,7 +26,7 @@ open import Relation.Unary using (Pred; _∩_)
 open import Data.Tree.AVL.Indexed sto as AVL hiding (lookup)
 open import Data.Tree.AVL.Indexed.Relation.Unary.Any sto as Any
 
-open StrictTotalOrder sto
+open StrictLinearOrder sto
   using (_<_; module Eq; compare; irrefl)
   renaming (Carrier to Key; trans to <-trans)
 open Eq using (sym; trans)

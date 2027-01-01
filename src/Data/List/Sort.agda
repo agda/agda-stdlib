@@ -9,20 +9,20 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (DecTotalOrder)
+open import Relation.Binary.Bundles using (DecLinearOrder)
 
 module Data.List.Sort
-  {a ℓ₁ ℓ₂} (O : DecTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (O : DecLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.List.Base using (List)
 
-open DecTotalOrder O renaming (Carrier to A)
+open DecLinearOrder O renaming (Carrier to A)
 
 ------------------------------------------------------------------------
 -- Re-export core definitions
 
-open import Data.List.Sort.Base totalOrder public
+open import Data.List.Sort.Base linearOrder public
   using (SortingAlgorithm)
 
 ------------------------------------------------------------------------

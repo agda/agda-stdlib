@@ -11,10 +11,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.NonEmpty
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂) where
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂) where
 
 open import Data.Bool.Base using (Bool)
 open import Data.List.NonEmpty as List⁺ using (List⁺; _∷_; _++⁺_)
@@ -25,9 +25,9 @@ open import Function.Base using (_$_; _∘′_)
 open import Level using (_⊔_)
 open import Relation.Unary using (IUniversal; _⇒_)
 
-open StrictTotalOrder strictTotalOrder renaming (Carrier to Key)
+open StrictLinearOrder strictLinearOrder renaming (Carrier to Key)
 open import Data.Tree.AVL.Value Eq.setoid
-import Data.Tree.AVL.Indexed strictTotalOrder as Indexed
+import Data.Tree.AVL.Indexed strictLinearOrder as Indexed
 open Indexed using (⊥⁺; ⊤⁺; ⊥⁺<⊤⁺; ⊥⁺<[_]<⊤⁺; ⊥⁺<[_]; [_]<⊤⁺; node; toList)
 
 ------------------------------------------------------------------------

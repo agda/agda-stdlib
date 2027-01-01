@@ -10,10 +10,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (DecTotalOrder)
+open import Relation.Binary.Bundles using (DecLinearOrder)
 
 module Data.List.Sort.MergeSort.Base
-  {a ℓ₁ ℓ₂} (O : DecTotalOrder a ℓ₁ ℓ₂) where
+  {a ℓ₁ ℓ₂} (O : DecLinearOrder a ℓ₁ ℓ₂) where
 
 open import Data.List.Base
   using (List; []; _∷_; merge; length; map; [_])
@@ -22,7 +22,7 @@ open import Data.Nat.Base using (_<_; _>_; z<s; s<s)
 open import Data.Nat.Induction
 open import Data.Nat.Properties using (m<n⇒m<1+n)
 
-open DecTotalOrder O renaming (Carrier to A)
+open DecLinearOrder O renaming (Carrier to A)
 
 ------------------------------------------------------------------------
 -- Definition

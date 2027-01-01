@@ -1,17 +1,17 @@
 ------------------------------------------------------------------------
 -- The Agda standard library
 --
--- Properties of a max operator derived from a spec over a total
+-- Properties of a max operator derived from a spec over a linear
 -- preorder.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --without-K --safe #-}
 
 open import Algebra.Construct.NaturalChoice.Base using (MaxOperator; MaxOp⇒MinOp)
-open import Relation.Binary.Bundles using (TotalPreorder)
+open import Relation.Binary.Bundles using (LinearPreorder)
 
 module Algebra.Construct.NaturalChoice.MaxOp
-  {a ℓ₁ ℓ₂} {O : TotalPreorder a ℓ₁ ℓ₂} (maxOp : MaxOperator O)
+  {a ℓ₁ ℓ₂} {O : LinearPreorder a ℓ₁ ℓ₂} (maxOp : MaxOperator O)
   where
 
 import Algebra.Construct.NaturalChoice.MinOp as MinOp
@@ -20,8 +20,8 @@ open import Function.Base using (flip)
 open MaxOperator maxOp
 open import Relation.Binary.Core using (_Preserves_⟶_)
 open import Relation.Binary.Construct.Flip.EqAndOrd using ()
-  renaming (totalPreorder to flipOrder)
-open TotalPreorder O renaming (Carrier to A; _≲_ to _≤_)
+  renaming (linearPreorder to flipOrder)
+open LinearPreorder O renaming (Carrier to A; _≲_ to _≤_)
 
 -- Max is just min with a flipped order
 

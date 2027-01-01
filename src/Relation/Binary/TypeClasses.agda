@@ -8,7 +8,7 @@
 
 module Relation.Binary.TypeClasses where
 
-open import Relation.Binary.Structures using (IsDecEquivalence; IsDecTotalOrder) public
+open import Relation.Binary.Structures using (IsDecEquivalence; IsDecLinearOrder) public
 
 open IsDecEquivalence {{...}} using (_≈?_) public
-open IsDecTotalOrder {{...}} using (_≤?_) public
+open IsDecLinearOrder {{...}} using (_≤?_) public

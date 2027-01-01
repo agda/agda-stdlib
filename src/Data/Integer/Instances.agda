@@ -8,10 +8,10 @@
 
 module Data.Integer.Instances where
 
-open import Data.Integer.Properties using (_≡?_; ≤-isDecTotalOrder)
+open import Data.Integer.Properties using (_≡?_; ≤-isDecLinearOrder)
 open import Relation.Binary.PropositionalEquality.Properties
   using (isDecEquivalence)
 
 instance
   ℤ-≡-isDecEquivalence = isDecEquivalence _≡?_
-  ℤ-≤-isDecTotalOrder = ≤-isDecTotalOrder
+  ℤ-≤-isDecLinearOrder = ≤-isDecLinearOrder

@@ -15,7 +15,7 @@ import Data.Vec.Base as Vec
 
 open import Codata.Sized.Stream using (nats; take)
 
-open Sort ℕₚ.≤-decTotalOrder
+open Sort ℕₚ.≤-decLinearOrder
 
 open import IO.Base
 open import IO.Finite

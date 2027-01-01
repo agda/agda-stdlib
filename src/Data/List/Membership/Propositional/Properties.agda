@@ -42,7 +42,7 @@ open import Relation.Binary.Definitions as Binary hiding (Decidable)
 open import Relation.Binary.PropositionalEquality.Core as ≡
   using (_≡_; _≢_; refl; sym; trans; cong; cong₂; resp; _≗_)
 open import Relation.Binary.PropositionalEquality.Properties as ≡ using (setoid)
-import Relation.Binary.Properties.DecTotalOrder as DTOProperties
+import Relation.Binary.Properties.DecLinearOrder as DTOProperties
 open import Relation.Nullary.Decidable.Core
   using (Dec; yes; no; ¬¬-excluded-middle)
 open import Relation.Nullary.Negation.Core using (¬_; contradiction)

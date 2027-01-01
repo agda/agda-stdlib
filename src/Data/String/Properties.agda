@@ -18,11 +18,11 @@ open import Relation.Nullary.Decidable using (yes; no)
 open import Relation.Nullary.Decidable using (map′; isYes)
 open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; StrictPartialOrder; StrictTotalOrder
-        ; DecTotalOrder; DecPoset)
+  using (Setoid; DecSetoid; StrictPartialOrder; StrictLinearOrder
+        ; DecLinearOrder; DecPoset)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsDecEquivalence; IsStrictPartialOrder
-        ; IsStrictTotalOrder; IsDecPartialOrder; IsDecTotalOrder)
+        ; IsStrictLinearOrder; IsDecPartialOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
   using (Reflexive; Symmetric; Transitive; Substitutive; Decidable
         ; DecidableEquality)
@@ -113,11 +113,11 @@ x <? y = StrictLex.<-decidable Char._≡?_ Char._<?_ (toList x) (toList y)
     toList
     (StrictLex.<-isStrictPartialOrder Char.<-isStrictPartialOrder)
 
-<-isStrictTotalOrder-≈ : IsStrictTotalOrder _≈_ _<_
-<-isStrictTotalOrder-≈ =
-  On.isStrictTotalOrder
+<-isStrictLinearOrder-≈ : IsStrictLinearOrder _≈_ _<_
+<-isStrictLinearOrder-≈ =
+  On.isStrictLinearOrder
     toList
-    (StrictLex.<-isStrictTotalOrder Char.<-isStrictTotalOrder)
+    (StrictLex.<-isStrictLinearOrder Char.<-isStrictLinearOrder)
 
 <-strictPartialOrder-≈ : StrictPartialOrder _ _ _
 <-strictPartialOrder-≈ =
@@ -125,34 +125,34 @@ x <? y = StrictLex.<-decidable Char._≡?_ Char._<?_ (toList x) (toList y)
     (StrictLex.<-strictPartialOrder Char.<-strictPartialOrder)
     toList
 
-<-strictTotalOrder-≈ : StrictTotalOrder _ _ _
-<-strictTotalOrder-≈ =
-  On.strictTotalOrder
-    (StrictLex.<-strictTotalOrder Char.<-strictTotalOrder)
+<-strictLinearOrder-≈ : StrictLinearOrder _ _ _
+<-strictLinearOrder-≈ =
+  On.strictLinearOrder
+    (StrictLex.<-strictLinearOrder Char.<-strictLinearOrder)
     toList
 
 ≤-isDecPartialOrder-≈ : IsDecPartialOrder _≈_ _≤_
 ≤-isDecPartialOrder-≈ =
   On.isDecPartialOrder
     toList
-    (StrictLex.≤-isDecPartialOrder Char.<-isStrictTotalOrder)
+    (StrictLex.≤-isDecPartialOrder Char.<-isStrictLinearOrder)
 
-≤-isDecTotalOrder-≈ : IsDecTotalOrder _≈_ _≤_
-≤-isDecTotalOrder-≈ =
-  On.isDecTotalOrder
+≤-isDecLinearOrder-≈ : IsDecLinearOrder _≈_ _≤_
+≤-isDecLinearOrder-≈ =
+  On.isDecLinearOrder
     toList
-    (StrictLex.≤-isDecTotalOrder Char.<-isStrictTotalOrder)
+    (StrictLex.≤-isDecLinearOrder Char.<-isStrictLinearOrder)
 
-≤-decTotalOrder-≈ :  DecTotalOrder _ _ _
-≤-decTotalOrder-≈ =
-  On.decTotalOrder
-    (StrictLex.≤-decTotalOrder Char.<-strictTotalOrder)
+≤-decLinearOrder-≈ :  DecLinearOrder _ _ _
+≤-decLinearOrder-≈ =
+  On.decLinearOrder
+    (StrictLex.≤-decLinearOrder Char.<-strictLinearOrder)
     toList
 
 ≤-decPoset-≈ : DecPoset _ _ _
 ≤-decPoset-≈ =
   On.decPoset
-    (StrictLex.≤-decPoset Char.<-strictTotalOrder)
+    (StrictLex.≤-decPoset Char.<-strictLinearOrder)
     toList
 
 ------------------------------------------------------------------------

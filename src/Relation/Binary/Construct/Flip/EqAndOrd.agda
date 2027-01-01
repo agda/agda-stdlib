@@ -15,14 +15,14 @@ open import Function.Base using (flip; _∘_)
 open import Level using (Level)
 open import Relation.Binary.Core using (Rel; REL; _⇒_)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; Preorder; Poset; TotalOrder; DecTotalOrder
-        ; StrictPartialOrder; StrictTotalOrder; TotalPreorder)
+  using (Setoid; DecSetoid; Preorder; Poset; LinearOrder; DecLinearOrder
+        ; StrictPartialOrder; StrictLinearOrder; LinearPreorder)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsDecEquivalence; IsPreorder; IsPartialOrder
-        ; IsTotalOrder; IsDecTotalOrder; IsStrictPartialOrder
-        ; IsStrictTotalOrder; IsTotalPreorder)
+        ; IsLinearOrder; IsDecLinearOrder; IsStrictPartialOrder
+        ; IsStrictLinearOrder; IsLinearPreorder)
 open import Relation.Binary.Definitions
-  using (Reflexive; Symmetric; Transitive; Asymmetric; Total; _Respects_
+  using (Reflexive; Symmetric; Transitive; Asymmetric; Linear; _Respects_
         ; _Respects₂_; Minimum; Maximum; Irreflexive; Antisymmetric
         ; Trichotomous; Decidable; tri<; tri>; tri≈)
 
@@ -49,8 +49,8 @@ module _ (∼ : Rel A ℓ) where
   asym : Asymmetric ∼ → Asymmetric (flip ∼)
   asym asym = asym
 
-  total : Total ∼ → Total (flip ∼)
-  total total x y = total y x
+  linear : Linear ∼ → Linear (flip ∼)
+  linear linear x y = linear y x
 
   resp : ∀ {p} (P : A → Set p) → Symmetric ∼ →
              P Respects ∼ → P Respects (flip ∼)
@@ -112,11 +112,11 @@ isPreorder {≈ = ≈} {∼ = ∼} O = record
   ; trans         = trans ∼ O.trans
   } where module O = IsPreorder O
 
-isTotalPreorder : IsTotalPreorder ≈ ∼ → IsTotalPreorder ≈ (flip ∼)
-isTotalPreorder O = record
+isLinearPreorder : IsLinearPreorder ≈ ∼ → IsLinearPreorder ≈ (flip ∼)
+isLinearPreorder O = record
   { isPreorder = isPreorder O.isPreorder
-  ; total      = total _ O.total
-  } where module O = IsTotalPreorder O
+  ; linear      = linear _ O.linear
+  } where module O = IsLinearPreorder O
 
 isPartialOrder : IsPartialOrder ≈ ≤ → IsPartialOrder ≈ (flip ≤)
 isPartialOrder {≤ = ≤} O = record
@@ -124,18 +124,18 @@ isPartialOrder {≤ = ≤} O = record
   ; antisym    = antisym ≤ O.antisym
   } where module O = IsPartialOrder O
 
-isTotalOrder : IsTotalOrder ≈ ≤ → IsTotalOrder ≈ (flip ≤)
-isTotalOrder O = record
+isLinearOrder : IsLinearOrder ≈ ≤ → IsLinearOrder ≈ (flip ≤)
+isLinearOrder O = record
   { isPartialOrder = isPartialOrder O.isPartialOrder
-  ; total          = total _ O.total
-  } where module O = IsTotalOrder O
+  ; linear          = linear _ O.linear
+  } where module O = IsLinearOrder O
 
-isDecTotalOrder : IsDecTotalOrder ≈ ≤ → IsDecTotalOrder ≈ (flip ≤)
-isDecTotalOrder O = record
-  { isTotalOrder = isTotalOrder O.isTotalOrder
+isDecLinearOrder : IsDecLinearOrder ≈ ≤ → IsDecLinearOrder ≈ (flip ≤)
+isDecLinearOrder O = record
+  { isLinearOrder = isLinearOrder O.isLinearOrder
   ; _≈?_         = O._≈?_
   ; _≤?_         = dec _ O._≤?_
-  } where module O = IsDecTotalOrder O
+  } where module O = IsDecLinearOrder O
 
 isStrictPartialOrder : IsStrictPartialOrder ≈ < →
                        IsStrictPartialOrder ≈ (flip <)
@@ -146,12 +146,12 @@ isStrictPartialOrder {< = <} O = record
   ; <-resp-≈      = resp₂ _ _ O.<-resp-≈
   } where module O = IsStrictPartialOrder O
 
-isStrictTotalOrder : IsStrictTotalOrder ≈ < →
-                     IsStrictTotalOrder ≈ (flip <)
-isStrictTotalOrder {< = <} O = record
+isStrictLinearOrder : IsStrictLinearOrder ≈ < →
+                     IsStrictLinearOrder ≈ (flip <)
+isStrictLinearOrder {< = <} O = record
   { isStrictPartialOrder = isStrictPartialOrder O.isStrictPartialOrder
   ; compare              = compare _ O.compare
-  } where module O = IsStrictTotalOrder O
+  } where module O = IsStrictLinearOrder O
 
 ------------------------------------------------------------------------
 -- Bundles
@@ -171,25 +171,25 @@ preorder O = record
   { isPreorder = isPreorder O.isPreorder
   } where module O = Preorder O
 
-totalPreorder : TotalPreorder a ℓ₁ ℓ₂ → TotalPreorder a ℓ₁ ℓ₂
-totalPreorder O = record
-  { isTotalPreorder = isTotalPreorder O.isTotalPreorder
-  } where module O = TotalPreorder O
+linearPreorder : LinearPreorder a ℓ₁ ℓ₂ → LinearPreorder a ℓ₁ ℓ₂
+linearPreorder O = record
+  { isLinearPreorder = isLinearPreorder O.isLinearPreorder
+  } where module O = LinearPreorder O
 
 poset : Poset a ℓ₁ ℓ₂ → Poset a ℓ₁ ℓ₂
 poset O = record
   { isPartialOrder = isPartialOrder O.isPartialOrder
   } where module O = Poset O
 
-totalOrder : TotalOrder a ℓ₁ ℓ₂ → TotalOrder a ℓ₁ ℓ₂
-totalOrder O = record
-  { isTotalOrder = isTotalOrder O.isTotalOrder
-  } where module O = TotalOrder O
+linearOrder : LinearOrder a ℓ₁ ℓ₂ → LinearOrder a ℓ₁ ℓ₂
+linearOrder O = record
+  { isLinearOrder = isLinearOrder O.isLinearOrder
+  } where module O = LinearOrder O
 
-decTotalOrder : DecTotalOrder a ℓ₁ ℓ₂ → DecTotalOrder a ℓ₁ ℓ₂
-decTotalOrder O = record
-  { isDecTotalOrder = isDecTotalOrder O.isDecTotalOrder
-  } where module O = DecTotalOrder O
+decLinearOrder : DecLinearOrder a ℓ₁ ℓ₂ → DecLinearOrder a ℓ₁ ℓ₂
+decLinearOrder O = record
+  { isDecLinearOrder = isDecLinearOrder O.isDecLinearOrder
+  } where module O = DecLinearOrder O
 
 strictPartialOrder : StrictPartialOrder a ℓ₁ ℓ₂ →
                      StrictPartialOrder a ℓ₁ ℓ₂
@@ -197,8 +197,8 @@ strictPartialOrder O = record
   { isStrictPartialOrder = isStrictPartialOrder O.isStrictPartialOrder
   } where module O = StrictPartialOrder O
 
-strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂ →
-                   StrictTotalOrder a ℓ₁ ℓ₂
-strictTotalOrder O = record
-  { isStrictTotalOrder = isStrictTotalOrder O.isStrictTotalOrder
-  } where module O = StrictTotalOrder O
+strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂ →
+                   StrictLinearOrder a ℓ₁ ℓ₂
+strictLinearOrder O = record
+  { isStrictLinearOrder = isStrictLinearOrder O.isStrictLinearOrder
+  } where module O = StrictLinearOrder O

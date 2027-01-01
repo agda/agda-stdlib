@@ -26,17 +26,17 @@ private
   variable
     ℓ₂ : Level
 
--- To construct a StrictTotalOrder you only need to prove transitivity and
+-- To construct a StrictLinearOrder you only need to prove transitivity and
 -- trichotomy as the current implementation of `Trichotomous` subsumes
 -- irreflexivity and asymmetry.
-record IsStrictTotalOrderᶜ (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
+record IsStrictLinearOrderᶜ (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) where
   field
     isEquivalence : IsEquivalence
     trans         : Transitive _<_
     compare       : Trichotomous _≈_ _<_
 
-  isStrictTotalOrderᶜ : IsStrictTotalOrder _<_
-  isStrictTotalOrderᶜ = record
+  isStrictLinearOrderᶜ : IsStrictLinearOrder _<_
+  isStrictLinearOrderᶜ = record
     { isStrictPartialOrder = record
       { isEquivalence = isEquivalence
       ; irrefl = tri⇒irr compare
@@ -46,5 +46,5 @@ record IsStrictTotalOrderᶜ (_<_ : Rel A ℓ₂) : Set (a ⊔ ℓ ⊔ ℓ₂) w
     ; compare = compare
     } where module Eq = IsEquivalence isEquivalence
 
-open IsStrictTotalOrderᶜ public
-  using (isStrictTotalOrderᶜ)
+open IsStrictLinearOrderᶜ public
+  using (isStrictLinearOrderᶜ)

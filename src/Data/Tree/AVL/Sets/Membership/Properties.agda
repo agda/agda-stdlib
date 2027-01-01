@@ -6,10 +6,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL.Sets.Membership.Properties
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (true; false)
@@ -22,12 +22,12 @@ open import Relation.Binary.PropositionalEquality.Core using (_≡_; refl)
 open import Relation.Nullary using (¬_; yes; no; Reflects)
 open import Relation.Nullary.Reflects using (fromEquivalence)
 
-open StrictTotalOrder strictTotalOrder renaming (Carrier to A)
-open import Data.Tree.AVL.Sets strictTotalOrder
-open import Data.Tree.AVL.Sets.Membership strictTotalOrder
-open import Data.Tree.AVL.Map.Membership.Propositional strictTotalOrder using (_∈ₖᵥ_)
-import Data.Tree.AVL.Map.Membership.Propositional.Properties strictTotalOrder as Map
-open import Data.Tree.AVL.Map.Relation.Unary.Any strictTotalOrder as Mapₚ
+open StrictLinearOrder strictLinearOrder renaming (Carrier to A)
+open import Data.Tree.AVL.Sets strictLinearOrder
+open import Data.Tree.AVL.Sets.Membership strictLinearOrder
+open import Data.Tree.AVL.Map.Membership.Propositional strictLinearOrder using (_∈ₖᵥ_)
+import Data.Tree.AVL.Map.Membership.Propositional.Properties strictLinearOrder as Map
+open import Data.Tree.AVL.Map.Relation.Unary.Any strictLinearOrder as Mapₚ
 
 private
   variable

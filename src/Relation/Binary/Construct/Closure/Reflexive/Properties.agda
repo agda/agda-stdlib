@@ -16,11 +16,11 @@ open import Level using (Level; _⊔_)
 open import Relation.Binary.Core using (Rel; REL; _=[_]⇒_)
 open import Relation.Binary.Structures
   using (IsPreorder; IsStrictPartialOrder; IsPartialOrder
-        ; IsDecStrictPartialOrder; IsDecPartialOrder; IsStrictTotalOrder
-        ; IsTotalOrder; IsDecTotalOrder)
+        ; IsDecStrictPartialOrder; IsDecPartialOrder; IsStrictLinearOrder
+        ; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
   using (Symmetric; Transitive; Reflexive; Asymmetric; Antisymmetric
-        ; Trichotomous; Total; Decidable; DecidableEquality; tri<; tri≈; tri>
+        ; Trichotomous; Linear; Decidable; DecidableEquality; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects_; _Respects₂_)
 open import Relation.Binary.Construct.Closure.Reflexive
   using (ReflClosure; [_]; refl)
@@ -77,8 +77,8 @@ module _ {_~_ : Rel A ℓ} where
   antisym _≈_ ref asym [ x∼y ] refl    = ref
   antisym _≈_ ref asym refl    _       = ref
 
-  total : Trichotomous _≡_ _~_ → Total _~ᵒ_
-  total compare x y with compare x y
+  linear : Trichotomous _≡_ _~_ → Linear _~ᵒ_
+  linear compare x y with compare x y
   ... | tri< a _    _ = inj₁ [ a ]
   ... | tri≈ _ refl _ = inj₁ refl
   ... | tri> _ _    c = inj₂ [ c ]
@@ -138,15 +138,15 @@ module _ {_~_ : Rel A ℓ} where
     ; _≤?_           = dec O._≈?_ O._<?_
     } where module O = IsDecStrictPartialOrder O
 
-  isTotalOrder : IsStrictTotalOrder _≡_ _~_ → IsTotalOrder _≡_ _~ᵒ_
-  isTotalOrder O = record
+  isLinearOrder : IsStrictLinearOrder _≡_ _~_ → IsLinearOrder _≡_ _~ᵒ_
+  isLinearOrder O = record
     { isPartialOrder = isPartialOrder isStrictPartialOrder
-    ; total          = total compare
-    } where open IsStrictTotalOrder O
+    ; linear          = linear compare
+    } where open IsStrictLinearOrder O
 
-  isDecTotalOrder : IsStrictTotalOrder _≡_ _~_ → IsDecTotalOrder _≡_ _~ᵒ_
-  isDecTotalOrder O = record
-    { isTotalOrder = isTotalOrder O
+  isDecLinearOrder : IsStrictLinearOrder _≡_ _~_ → IsDecLinearOrder _≡_ _~ᵒ_
+  isDecLinearOrder O = record
+    { isLinearOrder = isLinearOrder O
     ; _≈?_         = _≈?_
     ; _≤?_         = dec _≈?_ _<?_
-    } where open IsStrictTotalOrder O
+    } where open IsStrictLinearOrder O

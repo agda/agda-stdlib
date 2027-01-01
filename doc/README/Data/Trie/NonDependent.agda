@@ -66,7 +66,7 @@ open import Relation.Nary
 open import Relation.Binary.Core using (Rel)
 open import Relation.Nullary.Decidable using (¬?)
 
-open import Data.Trie Char.<-strictTotalOrder
+open import Data.Trie Char.<-strictLinearOrder
 open import Data.Tree.AVL.Value
 
 ------------------------------------------------------------------------
@@ -110,14 +110,14 @@ module _ {t} (L : Lexer t) where
    mutual
 
     -- A Trie is defined for an alphabet of strictly ordered letters (here
-    -- we have picked Char for letters and decided to use the strict total
+    -- we have picked Char for letters and decided to use the strict linear
     -- order induced by their injection into ℕ as witnessed by the statement
-    -- open import Data.Trie Char.strictTotalOrder earlier in this file).
+    -- open import Data.Trie Char.strictLinearOrder earlier in this file).
 
     -- It is parametrised by a set of Values indexed over list of letters.
     -- Because we focus on the non-dependent case, we pick the constant
     -- family of Value uniformly equal to Tok. It is trivially compatible
-    -- with the notion of equality underlying the strict total order on Chars.
+    -- with the notion of equality underlying the strict linear order on Chars.
 
     Keywords : Set _
     Keywords = Trie (const _ Tok) _

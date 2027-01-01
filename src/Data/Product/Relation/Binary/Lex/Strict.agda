@@ -20,11 +20,11 @@ open import Induction.WellFounded using (Acc; acc; WfRec; WellFounded; Acc-resp-
 open import Level using (Level)
 open import Relation.Binary.Core using (Rel; _⇒_)
 open import Relation.Binary.Bundles
-  using (Preorder; StrictPartialOrder; StrictTotalOrder)
+  using (Preorder; StrictPartialOrder; StrictLinearOrder)
 open import Relation.Binary.Structures
-  using (IsEquivalence; IsPreorder; IsStrictPartialOrder; IsStrictTotalOrder)
+  using (IsEquivalence; IsPreorder; IsStrictPartialOrder; IsStrictLinearOrder)
 open import Relation.Binary.Definitions
-  using (Transitive; Symmetric; Irreflexive; Asymmetric; Total; Decidable
+  using (Transitive; Symmetric; Irreflexive; Asymmetric; Linear; Decidable
         ; Antisymmetric; Trichotomous; _Respects₂_; _Respectsʳ_; _Respectsˡ_
         ; tri<; tri>; tri≈)
 open import Relation.Binary.Consequences using (asym⇒irr)
@@ -92,18 +92,18 @@ module _ {_≈₁_ : Rel A ℓ₁} {_<₁_ : Rel A ℓ₂} {_<₂_ : Rel B ℓ�
     asym (inj₂ x≈<y)  (inj₁ y₁<x₁) = irrefl₁ (sym₁ $ proj₁ x≈<y) y₁<x₁
     asym (inj₂ x≈<y)  (inj₂ y≈<x)  = asym₂ (proj₂ x≈<y) (proj₂ y≈<x)
 
-  ×-total₁ : Total _<₁_ → Total _<ₗₑₓ_
-  ×-total₁ total₁ x y with total₁ (proj₁ x) (proj₁ y)
+  ×-linear₁ : Linear _<₁_ → Linear _<ₗₑₓ_
+  ×-linear₁ linear₁ x y with linear₁ (proj₁ x) (proj₁ y)
   ... | inj₁ x₁<y₁ = inj₁ (inj₁ x₁<y₁)
   ... | inj₂ x₁>y₁ = inj₂ (inj₁ x₁>y₁)
 
-  ×-total₂ : Symmetric _≈₁_ →
-             Trichotomous _≈₁_ _<₁_ → Total _<₂_ →
-             Total _<ₗₑₓ_
-  ×-total₂ sym tri₁ total₂ x y with tri₁ (proj₁ x) (proj₁ y)
+  ×-linear₂ : Symmetric _≈₁_ →
+             Trichotomous _≈₁_ _<₁_ → Linear _<₂_ →
+             Linear _<ₗₑₓ_
+  ×-linear₂ sym tri₁ linear₂ x y with tri₁ (proj₁ x) (proj₁ y)
   ... | tri< x₁<y₁ _ _ = inj₁ (inj₁ x₁<y₁)
   ... | tri> _ _ y₁<x₁ = inj₂ (inj₁ y₁<x₁)
-  ... | tri≈ _ x₁≈y₁ _ with total₂ (proj₂ x) (proj₂ y)
+  ... | tri≈ _ x₁≈y₁ _ with linear₂ (proj₂ x) (proj₂ y)
   ...   | inj₁ x₂≤y₂ = inj₁ (inj₂ (x₁≈y₁     , x₂≤y₂))
   ...   | inj₂ y₂≤x₂ = inj₂ (inj₂ (sym x₁≈y₁ , y₂≤x₂))
 
@@ -266,10 +266,10 @@ module _ {_≈₁_ : Rel A ℓ₁} {_<₁_ : Rel A ℓ₂}
       }
     where open IsStrictPartialOrder
 
-  ×-isStrictTotalOrder : IsStrictTotalOrder _≈₁_ _<₁_ →
-                         IsStrictTotalOrder _≈₂_ _<₂_ →
-                         IsStrictTotalOrder _≋_ _<ₗₑₓ_
-  ×-isStrictTotalOrder spo₁ spo₂ =
+  ×-isStrictLinearOrder : IsStrictLinearOrder _≈₁_ _<₁_ →
+                         IsStrictLinearOrder _≈₂_ _<₂_ →
+                         IsStrictLinearOrder _≋_ _<ₗₑₓ_
+  ×-isStrictLinearOrder spo₁ spo₂ =
     record
       { isStrictPartialOrder = ×-isStrictPartialOrder
                                  (isStrictPartialOrder spo₁)
@@ -277,7 +277,7 @@ module _ {_≈₁_ : Rel A ℓ₁} {_<₁_ : Rel A ℓ₂}
       ; compare       = ×-compare (Eq.sym spo₁) (compare spo₁)
                                                 (compare spo₂)
       }
-    where open IsStrictTotalOrder
+    where open IsStrictLinearOrder
 
 ------------------------------------------------------------------------
 -- "Bundles" can also be combined.
@@ -297,10 +297,10 @@ module _ {_≈₁_ : Rel A ℓ₁} {_<₁_ : Rel A ℓ₂}
       (isStrictPartialOrder s₁) (isStrictPartialOrder s₂)
   } where open StrictPartialOrder
 
-×-strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂ →
-                     StrictTotalOrder b ℓ₃ ℓ₄ →
-                     StrictTotalOrder _ _ _
-×-strictTotalOrder s₁ s₂ = record
-  { isStrictTotalOrder = ×-isStrictTotalOrder
-      (isStrictTotalOrder s₁) (isStrictTotalOrder s₂)
-  } where open StrictTotalOrder
+×-strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂ →
+                     StrictLinearOrder b ℓ₃ ℓ₄ →
+                     StrictLinearOrder _ _ _
+×-strictLinearOrder s₁ s₂ = record
+  { isStrictLinearOrder = ×-isStrictLinearOrder
+      (isStrictLinearOrder s₁) (isStrictLinearOrder s₂)
+  } where open StrictLinearOrder

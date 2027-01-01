@@ -19,11 +19,11 @@ open import Level using (_⊔_)
 open import Relation.Nullary using (yes; no; ¬_)
 open import Relation.Binary.Core using (Rel; _⇒_)
 open import Relation.Binary.Bundles
-  using (StrictPartialOrder; StrictTotalOrder; Preorder; Poset; DecPoset; DecTotalOrder)
+  using (StrictPartialOrder; StrictLinearOrder; Preorder; Poset; DecPoset; DecLinearOrder)
 open import Relation.Binary.Structures
-  using (IsEquivalence; IsStrictPartialOrder; IsStrictTotalOrder; IsPreorder; IsPartialOrder; IsDecPartialOrder; IsTotalOrder; IsDecTotalOrder)
+  using (IsEquivalence; IsStrictPartialOrder; IsStrictLinearOrder; IsPreorder; IsPartialOrder; IsDecPartialOrder; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (Irreflexive; Symmetric; _Respects₂_; Total; Asymmetric; Antisymmetric; Transitive; Trichotomous; Decidable; tri≈; tri<; tri>)
+  using (Irreflexive; Symmetric; _Respects₂_; Linear; Asymmetric; Antisymmetric; Transitive; Trichotomous; Decidable; tri≈; tri<; tri>)
 open import Relation.Binary.Consequences
 open import Data.List.Relation.Binary.Pointwise as Pointwise
    using (Pointwise; []; _∷_; head; tail)
@@ -116,12 +116,12 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       ; <-resp-≈      = Core.respects₂ isEquivalence <-resp-≈
       } where open IsStrictPartialOrder spo
 
-    <-isStrictTotalOrder : IsStrictTotalOrder _≈_ _≺_ →
-                           IsStrictTotalOrder _≋_ _<_
-    <-isStrictTotalOrder sto = record
+    <-isStrictLinearOrder : IsStrictLinearOrder _≈_ _≺_ →
+                           IsStrictLinearOrder _≋_ _<_
+    <-isStrictLinearOrder sto = record
       { isStrictPartialOrder = <-isStrictPartialOrder isStrictPartialOrder
       ; compare              = <-compare Eq.sym compare
-      } where open IsStrictTotalOrder sto
+      } where open IsStrictLinearOrder sto
 
 <-strictPartialOrder : ∀ {a ℓ₁ ℓ₂} → StrictPartialOrder a ℓ₁ ℓ₂ →
                        StrictPartialOrder _ _ _
@@ -129,11 +129,11 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
   { isStrictPartialOrder = <-isStrictPartialOrder isStrictPartialOrder
   } where open StrictPartialOrder spo
 
-<-strictTotalOrder : ∀ {a ℓ₁ ℓ₂} → StrictTotalOrder a ℓ₁ ℓ₂ →
-                       StrictTotalOrder _ _ _
-<-strictTotalOrder sto = record
-  { isStrictTotalOrder = <-isStrictTotalOrder isStrictTotalOrder
-  } where open StrictTotalOrder sto
+<-strictLinearOrder : ∀ {a ℓ₁ ℓ₂} → StrictLinearOrder a ℓ₁ ℓ₂ →
+                       StrictLinearOrder _ _ _
+<-strictLinearOrder sto = record
+  { isStrictLinearOrder = <-isStrictLinearOrder isStrictLinearOrder
+  } where open StrictLinearOrder sto
 
 ------------------------------------------------------------------------
 -- Non-strict lexicographic ordering.
@@ -165,14 +165,14 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
     -- Note that trichotomy is an unnecessarily strong precondition for
     -- the following lemma.
 
-    ≤-total : Symmetric _≈_ → Trichotomous _≈_ _≺_ → Total _≤_
-    ≤-total _   _   []       []       = inj₁ (base _)
-    ≤-total _   _   []       (x ∷ xs) = inj₁ halt
-    ≤-total _   _   (x ∷ xs) []       = inj₂ halt
-    ≤-total sym tri (x ∷ xs) (y ∷ ys) with tri x y
+    ≤-linear : Symmetric _≈_ → Trichotomous _≈_ _≺_ → Linear _≤_
+    ≤-linear _   _   []       []       = inj₁ (base _)
+    ≤-linear _   _   []       (x ∷ xs) = inj₁ halt
+    ≤-linear _   _   (x ∷ xs) []       = inj₂ halt
+    ≤-linear sym tri (x ∷ xs) (y ∷ ys) with tri x y
     ... | tri< x<y _ _ = inj₁ (this x<y)
     ... | tri> _ _ y<x = inj₂ (this y<x)
-    ... | tri≈ _ x≈y _ with ≤-total sym tri xs ys
+    ... | tri≈ _ x≈y _ with ≤-linear sym tri xs ys
     ...   | inj₁ xs≲ys = inj₁ (next      x≈y  xs≲ys)
     ...   | inj₂ ys≲xs = inj₂ (next (sym x≈y) ys≲xs)
 
@@ -199,29 +199,29 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       }
       where open IsStrictPartialOrder spo
 
-    ≤-isDecPartialOrder : IsStrictTotalOrder _≈_ _≺_ →
+    ≤-isDecPartialOrder : IsStrictLinearOrder _≈_ _≺_ →
                           IsDecPartialOrder _≋_ _≤_
     ≤-isDecPartialOrder sto = record
       { isPartialOrder = ≤-isPartialOrder isStrictPartialOrder
       ; _≈?_            = Pointwise.decidable _≈?_
       ; _≤?_           = ≤-decidable _≈?_ _<?_
-      } where open IsStrictTotalOrder sto
+      } where open IsStrictLinearOrder sto
 
-    ≤-isTotalOrder : IsStrictTotalOrder _≈_ _≺_ → IsTotalOrder _≋_ _≤_
-    ≤-isTotalOrder sto = record
+    ≤-isLinearOrder : IsStrictLinearOrder _≈_ _≺_ → IsLinearOrder _≋_ _≤_
+    ≤-isLinearOrder sto = record
       { isPartialOrder = ≤-isPartialOrder isStrictPartialOrder
-      ; total          = ≤-total Eq.sym compare
+      ; linear          = ≤-linear Eq.sym compare
       }
-      where open IsStrictTotalOrder sto
+      where open IsStrictLinearOrder sto
 
-    ≤-isDecTotalOrder : IsStrictTotalOrder _≈_ _≺_ →
-                        IsDecTotalOrder _≋_ _≤_
-    ≤-isDecTotalOrder sto = record
-      { isTotalOrder = ≤-isTotalOrder sto
+    ≤-isDecLinearOrder : IsStrictLinearOrder _≈_ _≺_ →
+                        IsDecLinearOrder _≋_ _≤_
+    ≤-isDecLinearOrder sto = record
+      { isLinearOrder = ≤-isLinearOrder sto
       ; _≈?_         = Pointwise.decidable _≈?_
       ; _≤?_         = ≤-decidable _≈?_ _<?_
       }
-      where open IsStrictTotalOrder sto
+      where open IsStrictLinearOrder sto
 
 ≤-preorder : ∀ {a ℓ₁ ℓ₂} → Preorder a ℓ₁ ℓ₂ → Preorder _ _ _
 ≤-preorder pre = record
@@ -233,15 +233,15 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
   { isPartialOrder = ≤-isPartialOrder isStrictPartialOrder
   } where open StrictPartialOrder spo
 
-≤-decPoset : ∀ {a ℓ₁ ℓ₂} → StrictTotalOrder a ℓ₁ ℓ₂ →
+≤-decPoset : ∀ {a ℓ₁ ℓ₂} → StrictLinearOrder a ℓ₁ ℓ₂ →
              DecPoset _ _ _
 ≤-decPoset sto = record
-  { isDecPartialOrder = ≤-isDecPartialOrder isStrictTotalOrder
-  } where open StrictTotalOrder sto
+  { isDecPartialOrder = ≤-isDecPartialOrder isStrictLinearOrder
+  } where open StrictLinearOrder sto
 
 
-≤-decTotalOrder : ∀ {a ℓ₁ ℓ₂} → StrictTotalOrder a ℓ₁ ℓ₂ →
-                  DecTotalOrder _ _ _
-≤-decTotalOrder sto = record
-  { isDecTotalOrder = ≤-isDecTotalOrder isStrictTotalOrder
-  } where open StrictTotalOrder sto
+≤-decLinearOrder : ∀ {a ℓ₁ ℓ₂} → StrictLinearOrder a ℓ₁ ℓ₂ →
+                  DecLinearOrder _ _ _
+≤-decLinearOrder sto = record
+  { isDecLinearOrder = ≤-isDecLinearOrder isStrictLinearOrder
+  } where open StrictLinearOrder sto

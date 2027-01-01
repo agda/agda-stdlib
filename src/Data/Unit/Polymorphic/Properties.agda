@@ -17,11 +17,11 @@ open import Data.Unit.Base renaming (⊤ to ⊤*)
 open import Data.Unit.Polymorphic.Base using (⊤; tt)
 open import Relation.Nullary.Decidable using (yes)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; Preorder; Poset; TotalOrder; DecTotalOrder)
+  using (Setoid; DecSetoid; Preorder; Poset; LinearOrder; DecLinearOrder)
 open import Relation.Binary.Structures
-  using (IsPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder)
+  using (IsPreorder; IsPartialOrder; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (DecidableEquality; Antisymmetric; Total)
+  using (DecidableEquality; Antisymmetric; Linear)
 open import Relation.Binary.PropositionalEquality.Core
   using (_≡_; refl; trans)
 open import Relation.Binary.PropositionalEquality.Properties
@@ -50,8 +50,8 @@ _ ≡? _ = yes refl
 -- Ordering
 ------------------------------------------------------------------------
 
-≡-total : Total {A = ⊤ {ℓ}} _≡_
-≡-total _ _ = inj₁ refl
+≡-linear : Linear {A = ⊤ {ℓ}} _≡_
+≡-linear _ _ = inj₁ refl
 
 ≡-antisym : Antisymmetric {A = ⊤ {ℓ}} _≡_ _≡_
 ≡-antisym p _ = p
@@ -72,15 +72,15 @@ _ ≡? _ = yes refl
   ; antisym    = ≡-antisym
   }
 
-≡-isTotalOrder : ∀ ℓ → IsTotalOrder {ℓ} _≡_ _≡_
-≡-isTotalOrder ℓ = record
+≡-isLinearOrder : ∀ ℓ → IsLinearOrder {ℓ} _≡_ _≡_
+≡-isLinearOrder ℓ = record
   { isPartialOrder = ≡-isPartialOrder ℓ
-  ; total          = ≡-total
+  ; linear          = ≡-linear
   }
 
-≡-isDecTotalOrder : ∀ ℓ → IsDecTotalOrder {ℓ} _≡_ _≡_
-≡-isDecTotalOrder ℓ = record
-  { isTotalOrder = ≡-isTotalOrder ℓ
+≡-isDecLinearOrder : ∀ ℓ → IsDecLinearOrder {ℓ} _≡_ _≡_
+≡-isDecLinearOrder ℓ = record
+  { isLinearOrder = ≡-isLinearOrder ℓ
   ; _≈?_         = _≡?_
   ; _≤?_         = _≡?_
   }
@@ -98,14 +98,14 @@ _ ≡? _ = yes refl
   { isPartialOrder = ≡-isPartialOrder ℓ
   }
 
-≡-totalOrder : ∀ ℓ → TotalOrder ℓ ℓ ℓ
-≡-totalOrder ℓ = record
-  { isTotalOrder = ≡-isTotalOrder ℓ
+≡-linearOrder : ∀ ℓ → LinearOrder ℓ ℓ ℓ
+≡-linearOrder ℓ = record
+  { isLinearOrder = ≡-isLinearOrder ℓ
   }
 
-≡-decTotalOrder : ∀ ℓ → DecTotalOrder ℓ ℓ ℓ
-≡-decTotalOrder ℓ = record
-  { isDecTotalOrder = ≡-isDecTotalOrder ℓ
+≡-decLinearOrder : ∀ ℓ → DecLinearOrder ℓ ℓ ℓ
+≡-decLinearOrder ℓ = record
+  { isDecLinearOrder = ≡-isDecLinearOrder ℓ
   }
 
 ⊤↔⊤* : ⊤ {ℓ} ↔ ⊤*

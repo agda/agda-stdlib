@@ -15,14 +15,14 @@ open import Level using (Level)
 open import Relation.Binary.Core using (Rel; _⇒_)
 open import Relation.Binary.Bundles
   using (Preorder; Setoid; DecSetoid; Poset; DecPoset; StrictPartialOrder
-        ; TotalOrder; DecTotalOrder; StrictTotalOrder)
+        ; LinearOrder; DecLinearOrder; StrictLinearOrder)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsDecEquivalence; IsPreorder; IsPartialOrder
-        ; IsDecPartialOrder; IsStrictPartialOrder; IsTotalOrder
-        ; IsDecTotalOrder; IsStrictTotalOrder)
+        ; IsDecPartialOrder; IsStrictPartialOrder; IsLinearOrder
+        ; IsDecLinearOrder; IsStrictLinearOrder)
 open import Relation.Binary.Definitions
   using (Reflexive; Irreflexive; Symmetric; Transitive; Antisymmetric
-        ; Asymmetric; Decidable; Total; Trichotomous; _Respects_; _Respects₂_)
+        ; Asymmetric; Decidable; Linear; Trichotomous; _Respects_; _Respects₂_)
 
 private
   variable
@@ -70,8 +70,8 @@ module _ (f : B → A) where
   decidable : (∼ : Rel A ℓ) → Decidable ∼ → Decidable (∼ on f)
   decidable _ dec x y = dec (f x) (f y)
 
-  total : (∼ : Rel A ℓ) → Total ∼ → Total (∼ on f)
-  total _ tot x y = tot (f x) (f y)
+  linear : (∼ : Rel A ℓ) → Linear ∼ → Linear (∼ on f)
+  linear _ tot x y = tot (f x) (f y)
 
   trichotomous : (≈ : Rel A ℓ₁) (< : Rel A ℓ₂) →
                  Trichotomous ≈ < → Trichotomous (≈ on f) (< on f)
@@ -136,27 +136,27 @@ module _ (f : B → A) {≈ : Rel A ℓ₁} {∼ : Rel A ℓ₂} where
     ; <-resp-≈      = respects₂ f ∼ ≈ Spo.<-resp-≈
     } where module Spo = IsStrictPartialOrder spo
 
-  isTotalOrder : IsTotalOrder ≈ ∼ →
-                 IsTotalOrder (≈ on f) (∼ on f)
-  isTotalOrder to = record
+  isLinearOrder : IsLinearOrder ≈ ∼ →
+                 IsLinearOrder (≈ on f) (∼ on f)
+  isLinearOrder to = record
     { isPartialOrder = isPartialOrder To.isPartialOrder
-    ; total          = total f ∼ To.total
-    } where module To = IsTotalOrder to
+    ; linear          = linear f ∼ To.linear
+    } where module To = IsLinearOrder to
 
-  isDecTotalOrder : IsDecTotalOrder ≈ ∼ →
-                    IsDecTotalOrder (≈ on f) (∼ on f)
-  isDecTotalOrder dec = record
-    { isTotalOrder = isTotalOrder Dec.isTotalOrder
+  isDecLinearOrder : IsDecLinearOrder ≈ ∼ →
+                    IsDecLinearOrder (≈ on f) (∼ on f)
+  isDecLinearOrder dec = record
+    { isLinearOrder = isLinearOrder Dec.isLinearOrder
     ; _≈?_         = decidable f ≈ Dec._≈?_
     ; _≤?_         = decidable f ∼ Dec._≤?_
-    } where module Dec = IsDecTotalOrder dec
+    } where module Dec = IsDecLinearOrder dec
 
-  isStrictTotalOrder : IsStrictTotalOrder ≈ ∼ →
-                       IsStrictTotalOrder (≈ on f) (∼ on f)
-  isStrictTotalOrder sto = record
+  isStrictLinearOrder : IsStrictLinearOrder ≈ ∼ →
+                       IsStrictLinearOrder (≈ on f) (∼ on f)
+  isStrictLinearOrder sto = record
     { isStrictPartialOrder = isStrictPartialOrder Sto.isStrictPartialOrder
     ; compare              = trichotomous _ _ _ Sto.compare
-    } where module Sto = IsStrictTotalOrder sto
+    } where module Sto = IsStrictLinearOrder sto
 
 ------------------------------------------------------------------------
 -- Bundles
@@ -205,24 +205,24 @@ strictPartialOrder S f = record
       isStrictPartialOrder f (StrictPartialOrder.isStrictPartialOrder S)
   }
 
-totalOrder : (T : TotalOrder a ℓ₁ ℓ₂) →
-             (B → TotalOrder.Carrier T) →
-             TotalOrder _ _ _
-totalOrder T f = record
-  { isTotalOrder = isTotalOrder f (TotalOrder.isTotalOrder T)
+linearOrder : (T : LinearOrder a ℓ₁ ℓ₂) →
+             (B → LinearOrder.Carrier T) →
+             LinearOrder _ _ _
+linearOrder T f = record
+  { isLinearOrder = isLinearOrder f (LinearOrder.isLinearOrder T)
   }
 
-decTotalOrder : (D : DecTotalOrder a ℓ₁ ℓ₂) →
-                (B → DecTotalOrder.Carrier D) →
-                DecTotalOrder _ _ _
-decTotalOrder D f = record
-  { isDecTotalOrder = isDecTotalOrder f (DecTotalOrder.isDecTotalOrder D)
+decLinearOrder : (D : DecLinearOrder a ℓ₁ ℓ₂) →
+                (B → DecLinearOrder.Carrier D) →
+                DecLinearOrder _ _ _
+decLinearOrder D f = record
+  { isDecLinearOrder = isDecLinearOrder f (DecLinearOrder.isDecLinearOrder D)
   }
 
-strictTotalOrder : (S : StrictTotalOrder a ℓ₁ ℓ₂) →
-                   (B → StrictTotalOrder.Carrier S) →
-                   StrictTotalOrder _ _ _
-strictTotalOrder S f = record
-  { isStrictTotalOrder =
-      isStrictTotalOrder f (StrictTotalOrder.isStrictTotalOrder S)
+strictLinearOrder : (S : StrictLinearOrder a ℓ₁ ℓ₂) →
+                   (B → StrictLinearOrder.Carrier S) →
+                   StrictLinearOrder _ _ _
+strictLinearOrder S f = record
+  { isStrictLinearOrder =
+      isStrictLinearOrder f (StrictLinearOrder.isStrictLinearOrder S)
   }

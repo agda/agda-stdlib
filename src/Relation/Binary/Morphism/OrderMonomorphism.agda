@@ -26,10 +26,10 @@ open import Relation.Binary.Definitions
   using (Irreflexive; Antisymmetric; Trichotomous; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 import Relation.Binary.Morphism.RelMonomorphism as RawRelation
-  using (isEquivalence; trans; total; dec)
+  using (isEquivalence; trans; linear; dec)
 open import Relation.Binary.Structures
-  using (IsPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder
-        ; IsStrictPartialOrder; IsStrictTotalOrder)
+  using (IsPreorder; IsPartialOrder; IsLinearOrder; IsDecLinearOrder
+        ; IsStrictPartialOrder; IsStrictLinearOrder)
 
 open IsOrderMonomorphism isOrderMonomorphism
 
@@ -83,18 +83,18 @@ isPartialOrder O = record
   ; antisym    = antisym O.antisym
   } where module O = IsPartialOrder O
 
-isTotalOrder : IsTotalOrder _≈₂_ _≲₂_ → IsTotalOrder _≈₁_ _≲₁_
-isTotalOrder O = record
+isLinearOrder : IsLinearOrder _≈₂_ _≲₂_ → IsLinearOrder _≈₁_ _≲₁_
+isLinearOrder O = record
   { isPartialOrder = isPartialOrder O.isPartialOrder
-  ; total          = total O.total
-  } where module O = IsTotalOrder O
+  ; linear          = linear O.linear
+  } where module O = IsLinearOrder O
 
-isDecTotalOrder : IsDecTotalOrder _≈₂_ _≲₂_ → IsDecTotalOrder _≈₁_ _≲₁_
-isDecTotalOrder O = record
-  { isTotalOrder = isTotalOrder O.isTotalOrder
+isDecLinearOrder : IsDecLinearOrder _≈₂_ _≲₂_ → IsDecLinearOrder _≈₁_ _≲₁_
+isDecLinearOrder O = record
+  { isLinearOrder = isLinearOrder O.isLinearOrder
   ; _≈?_         = EqM.dec O._≈?_
   ; _≤?_         = dec O._≤?_
-  } where module O = IsDecTotalOrder O
+  } where module O = IsDecLinearOrder O
 
 isStrictPartialOrder : IsStrictPartialOrder _≈₂_ _≲₂_ →
                        IsStrictPartialOrder _≈₁_ _≲₁_
@@ -105,9 +105,9 @@ isStrictPartialOrder O = record
   ; <-resp-≈      = resp O.<-resp-≈
   } where module O = IsStrictPartialOrder O
 
-isStrictTotalOrder : IsStrictTotalOrder _≈₂_ _≲₂_ →
-                     IsStrictTotalOrder _≈₁_ _≲₁_
-isStrictTotalOrder O = record
+isStrictLinearOrder : IsStrictLinearOrder _≈₂_ _≲₂_ →
+                     IsStrictLinearOrder _≈₁_ _≲₁_
+isStrictLinearOrder O = record
   { isStrictPartialOrder = isStrictPartialOrder O.isStrictPartialOrder
   ; compare              = compare O.compare
-  } where module O = IsStrictTotalOrder O
+  } where module O = IsStrictLinearOrder O

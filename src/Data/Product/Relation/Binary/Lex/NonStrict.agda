@@ -19,11 +19,11 @@ open import Data.Sum.Base using (inj₁; inj₂)
 open import Level using (Level)
 open import Relation.Binary.Core using (Rel; _⇒_)
 open import Relation.Binary.Bundles
-  using (Poset; DecTotalOrder; TotalOrder)
+  using (Poset; DecLinearOrder; LinearOrder)
 open import Relation.Binary.Structures
-  using (IsPartialOrder; IsEquivalence; IsTotalOrder; IsDecTotalOrder)
+  using (IsPartialOrder; IsEquivalence; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (Transitive; Symmetric; Decidable; Antisymmetric; Total; Trichotomous
+  using (Transitive; Symmetric; Decidable; Antisymmetric; Linear; Trichotomous
         ; Irreflexive; Asymmetric; _Respects₂_; tri<; tri>; tri≈)
 open import Relation.Binary.Consequences
 import Relation.Binary.Construct.NonStrictToStrict as Conv
@@ -66,19 +66,19 @@ module _ {_≈₁_ : Rel A ℓ₁} {_≤₁_ : Rel A ℓ₂} {_≤₂_ : Rel B �
       trans₂
     where open IsPartialOrder po₁
 
-  ×-total : Symmetric _≈₁_ → Decidable _≈₁_ → Antisymmetric _≈₁_ _≤₁_ →
-            Total _≤₁_ → Total _≤₂_ → Total _≤ₗₑₓ_
-  ×-total sym₁ dec₁ antisym₁ total₁ total₂ =
-    total
+  ×-linear : Symmetric _≈₁_ → Decidable _≈₁_ → Antisymmetric _≈₁_ _≤₁_ →
+            Linear _≤₁_ → Linear _≤₂_ → Linear _≤ₗₑₓ_
+  ×-linear sym₁ dec₁ antisym₁ linear₁ linear₂ =
+    linear
     where
     tri₁ : Trichotomous _≈₁_ (Conv._<_ _≈₁_ _≤₁_)
-    tri₁ = Conv.<-trichotomous _ _ sym₁ dec₁ antisym₁ total₁
+    tri₁ = Conv.<-trichotomous _ _ sym₁ dec₁ antisym₁ linear₁
 
-    total : Total _≤ₗₑₓ_
-    total x y with tri₁ (proj₁ x) (proj₁ y)
+    linear : Linear _≤ₗₑₓ_
+    linear x y with tri₁ (proj₁ x) (proj₁ y)
     ... | tri< x₁<y₁ x₁≉y₁ x₁≯y₁ = inj₁ (inj₁ x₁<y₁)
     ... | tri> x₁≮y₁ x₁≉y₁ x₁>y₁ = inj₂ (inj₁ x₁>y₁)
-    ... | tri≈ x₁≮y₁ x₁≈y₁ x₁≯y₁ with total₂ (proj₂ x) (proj₂ y)
+    ... | tri≈ x₁≮y₁ x₁≈y₁ x₁≯y₁ with linear₂ (proj₂ x) (proj₂ y)
     ...   | inj₁ x₂≤y₂ = inj₁ (inj₂ (x₁≈y₁ , x₂≤y₂))
     ...   | inj₂ x₂≥y₂ = inj₂ (inj₂ (sym₁ x₁≈y₁ , x₂≥y₂))
 
@@ -137,30 +137,30 @@ module _ {_≈₁_ : Rel A ℓ₁} {_≤₁_ : Rel A ℓ₂}
     }
     where open IsPartialOrder
 
-  ×-isTotalOrder : Decidable _≈₁_ →
-                   IsTotalOrder _≈₁_ _≤₁_ →
-                   IsTotalOrder _≈₂_ _≤₂_ →
-                   IsTotalOrder _≋_ _≤ₗₑₓ_
-  ×-isTotalOrder ≈₁-dec to₁ to₂ = record
+  ×-isLinearOrder : Decidable _≈₁_ →
+                   IsLinearOrder _≈₁_ _≤₁_ →
+                   IsLinearOrder _≈₂_ _≤₂_ →
+                   IsLinearOrder _≋_ _≤ₗₑₓ_
+  ×-isLinearOrder ≈₁-dec to₁ to₂ = record
     { isPartialOrder = ×-isPartialOrder
                          (isPartialOrder to₁) (isPartialOrder to₂)
-    ; total          = ×-total (Eq.sym to₁) ≈₁-dec
-                                             (antisym to₁) (total to₁)
-                               (total to₂)
+    ; linear          = ×-linear (Eq.sym to₁) ≈₁-dec
+                                             (antisym to₁) (linear to₁)
+                               (linear to₂)
     }
-    where open IsTotalOrder
+    where open IsLinearOrder
 
-  ×-isDecTotalOrder : IsDecTotalOrder _≈₁_ _≤₁_ →
-                      IsDecTotalOrder _≈₂_ _≤₂_ →
-                      IsDecTotalOrder _≋_ _≤ₗₑₓ_
-  ×-isDecTotalOrder to₁ to₂ = record
-    { isTotalOrder = ×-isTotalOrder (_≟_ to₁)
-                                    (isTotalOrder to₁)
-                                    (isTotalOrder to₂)
+  ×-isDecLinearOrder : IsDecLinearOrder _≈₁_ _≤₁_ →
+                      IsDecLinearOrder _≈₂_ _≤₂_ →
+                      IsDecLinearOrder _≋_ _≤ₗₑₓ_
+  ×-isDecLinearOrder to₁ to₂ = record
+    { isLinearOrder = ×-isLinearOrder (_≟_ to₁)
+                                    (isLinearOrder to₁)
+                                    (isLinearOrder to₂)
     ; _≈?_         = Pointwise.×-decidable (_≈?_ to₁) (_≈?_ to₂)
     ; _≤?_         = ×-decidable (_≈?_ to₁) (_≤?_ to₁) (_≤?_ to₂)
     }
-    where open IsDecTotalOrder
+    where open IsDecLinearOrder
 
 ------------------------------------------------------------------------
 -- Bundles
@@ -170,16 +170,16 @@ module _ {_≈₁_ : Rel A ℓ₁} {_≤₁_ : Rel A ℓ₂}
   { isPartialOrder = ×-isPartialOrder O₁.isPartialOrder O₂.isPartialOrder
   } where module O₁ = Poset p₁; module O₂ = Poset p₂
 
-×-totalOrder : DecTotalOrder a ℓ₁ ℓ₂ →
-               TotalOrder b ℓ₃ ℓ₄ →
-               TotalOrder _ _ _
-×-totalOrder t₁ t₂ = record
-  { isTotalOrder = ×-isTotalOrder T₁._≈?_ T₁.isTotalOrder T₂.isTotalOrder
-  } where module T₁ = DecTotalOrder t₁; module T₂ = TotalOrder t₂
+×-linearOrder : DecLinearOrder a ℓ₁ ℓ₂ →
+               LinearOrder b ℓ₃ ℓ₄ →
+               LinearOrder _ _ _
+×-linearOrder t₁ t₂ = record
+  { isLinearOrder = ×-isLinearOrder T₁._≈?_ T₁.isLinearOrder T₂.isLinearOrder
+  } where module T₁ = DecLinearOrder t₁; module T₂ = LinearOrder t₂
 
-×-decTotalOrder : DecTotalOrder a ℓ₁ ℓ₂ →
-                  DecTotalOrder b ℓ₃ ℓ₄ →
-                  DecTotalOrder _ _ _
-×-decTotalOrder t₁ t₂ = record
-  { isDecTotalOrder = ×-isDecTotalOrder O₁.isDecTotalOrder O₂.isDecTotalOrder
-  } where module O₁ = DecTotalOrder t₁; module O₂ = DecTotalOrder t₂
+×-decLinearOrder : DecLinearOrder a ℓ₁ ℓ₂ →
+                  DecLinearOrder b ℓ₃ ℓ₄ →
+                  DecLinearOrder _ _ _
+×-decLinearOrder t₁ t₂ = record
+  { isDecLinearOrder = ×-isDecLinearOrder O₁.isDecLinearOrder O₂.isDecLinearOrder
+  } where module O₁ = DecLinearOrder t₁; module O₂ = DecLinearOrder t₂

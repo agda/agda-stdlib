@@ -13,10 +13,10 @@
 
 {-# OPTIONS --without-K --safe #-}
 
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 
 module Data.Tree.AVL
-  {a ℓ₁ ℓ₂} (strictTotalOrder : StrictTotalOrder a ℓ₁ ℓ₂)
+  {a ℓ₁ ℓ₂} (strictLinearOrder : StrictLinearOrder a ℓ₁ ℓ₂)
   where
 
 open import Data.Bool.Base using (Bool)
@@ -34,8 +34,8 @@ private
     l : Level
     A : Set l
 
-open StrictTotalOrder strictTotalOrder renaming (Carrier to Key)
-import Data.Tree.AVL.Indexed strictTotalOrder as Indexed
+open StrictLinearOrder strictLinearOrder renaming (Carrier to Key)
+import Data.Tree.AVL.Indexed strictLinearOrder as Indexed
 open Indexed using (⊥⁺; ⊤⁺; ⊥⁺<⊤⁺; ⊥⁺<[_]<⊤⁺; ⊥⁺<[_]; [_]<⊤⁺)
 
 ------------------------------------------------------------------------

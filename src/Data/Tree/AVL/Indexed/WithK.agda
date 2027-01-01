@@ -7,18 +7,18 @@
 {-# OPTIONS --with-K --safe #-}
 
 open import Relation.Binary.Core using (Rel)
-open import Relation.Binary.Structures using (IsStrictTotalOrder)
-open import Relation.Binary.Bundles using (StrictTotalOrder)
+open import Relation.Binary.Structures using (IsStrictLinearOrder)
+open import Relation.Binary.Bundles using (StrictLinearOrder)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_; refl; subst)
 
 module Data.Tree.AVL.Indexed.WithK
        {k r} (Key : Set k) {_<_ : Rel Key r}
-       (isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_) where
+       (isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_) where
 
-strictTotalOrder : StrictTotalOrder _ _ _
-strictTotalOrder = record { isStrictTotalOrder = isStrictTotalOrder }
+strictLinearOrder : StrictLinearOrder _ _ _
+strictLinearOrder = record { isStrictLinearOrder = isStrictLinearOrder }
 
-open import Data.Tree.AVL.Indexed strictTotalOrder as AVL hiding (Value)
+open import Data.Tree.AVL.Indexed strictLinearOrder as AVL hiding (Value)
 
 module _ {v} {V′ : Key → Set v} where
 

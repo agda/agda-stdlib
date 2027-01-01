@@ -12,12 +12,12 @@ open import Data.Product.Base using (_,_; _×_)
 open import Data.Sum.Base using (inj₁; inj₂; map)
 open import Relation.Binary.Core using (Rel; _⇒_)
 open import Relation.Binary.Bundles
-  using (Preorder; Poset; DecPoset; TotalOrder; DecTotalOrder)
+  using (Preorder; Poset; DecPoset; LinearOrder; DecLinearOrder)
 open import Relation.Binary.Structures
   using (IsEquivalence; IsPreorder; IsPartialOrder; IsDecPartialOrder
-        ; IsTotalOrder; IsDecTotalOrder)
+        ; IsLinearOrder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (Symmetric; Transitive; Reflexive; Antisymmetric; Total; _Respectsʳ_
+  using (Symmetric; Transitive; Reflexive; Antisymmetric; Linear; _Respectsʳ_
         ; _Respectsˡ_; _Respects₂_; Decidable)
 
 open import Relation.Nullary.Negation using (¬_)
@@ -59,8 +59,8 @@ antisym isEq comm {x} {y} x≤y y≤x = begin
   y     ∎
   where open ≈-Reasoning (record { isEquivalence = isEq })
 
-total : Symmetric _≈_ → Transitive _≈_ → Selective _∙_ → Commutative _∙_ → Total _≤_
-total sym trans sel comm x y =
+linear : Symmetric _≈_ → Transitive _≈_ → Selective _∙_ → Commutative _∙_ → Linear _≤_
+linear sym trans sel comm x y =
   map (λ x∙y≈x → trans (sym x∙y≈x) (comm x y)) sym (sel x y)
 
 trans : IsSemigroup _∙_ → Transitive _≤_
@@ -119,17 +119,17 @@ isDecPartialOrder semilattice _≈?_ = record
   ; _≤?_           = dec _≈?_
   }
 
-isTotalOrder : IsSemilattice _∙_ → Selective _∙_ → IsTotalOrder _≈_ _≤_
-isTotalOrder latt sel  = record
+isLinearOrder : IsSemilattice _∙_ → Selective _∙_ → IsLinearOrder _≈_ _≤_
+isLinearOrder latt sel  = record
   { isPartialOrder = isPartialOrder latt
-  ; total          = total sym S.trans sel comm
+  ; linear          = linear sym S.trans sel comm
   }
   where open module S = IsSemilattice latt
 
-isDecTotalOrder : IsSemilattice _∙_ → Selective _∙_ →
-                  Decidable _≈_ → IsDecTotalOrder _≈_ _≤_
-isDecTotalOrder latt sel _≈?_ = record
-  { isTotalOrder = isTotalOrder latt sel
+isDecLinearOrder : IsSemilattice _∙_ → Selective _∙_ →
+                  Decidable _≈_ → IsDecLinearOrder _≈_ _≤_
+isDecLinearOrder latt sel _≈?_ = record
+  { isLinearOrder = isLinearOrder latt sel
   ; _≈?_         = _≈?_
   ; _≤?_         = dec _≈?_
   }
@@ -152,13 +152,13 @@ decPoset latt dec = record
   { isDecPartialOrder = isDecPartialOrder latt dec
   }
 
-totalOrder : IsSemilattice _∙_ → Selective _∙_ → TotalOrder a ℓ ℓ
-totalOrder latt sel = record
-  { isTotalOrder = isTotalOrder latt sel
+linearOrder : IsSemilattice _∙_ → Selective _∙_ → LinearOrder a ℓ ℓ
+linearOrder latt sel = record
+  { isLinearOrder = isLinearOrder latt sel
   }
 
-decTotalOrder : IsSemilattice _∙_ → Selective _∙_ →
-                Decidable _≈_ → DecTotalOrder a ℓ ℓ
-decTotalOrder latt sel dec = record
-  { isDecTotalOrder = isDecTotalOrder latt sel dec
+decLinearOrder : IsSemilattice _∙_ → Selective _∙_ →
+                Decidable _≈_ → DecLinearOrder a ℓ ℓ
+decLinearOrder latt sel dec = record
+  { isDecLinearOrder = isDecLinearOrder latt sel dec
   }

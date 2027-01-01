@@ -16,10 +16,10 @@ module Relation.Binary.Construct.Add.Extrema.NonStrict
 
 open import Function.Base
 open import Relation.Binary.Structures
-  using (IsPreorder; IsPartialOrder; IsDecPartialOrder; IsTotalOrder
-        ; IsDecTotalOrder)
+  using (IsPreorder; IsPartialOrder; IsDecPartialOrder; IsLinearOrder
+        ; IsDecLinearOrder)
 open import Relation.Binary.Definitions
-  using (Decidable; Reflexive; Transitive; Minimum; Maximum; Total; Irrelevant
+  using (Decidable; Reflexive; Transitive; Minimum; Maximum; Linear; Irrelevant
         ; Antisymmetric; _Respectsˡ_; _Respectsʳ_; _Respects₂_)
 open import Relation.Nullary.Construct.Add.Extrema using (⊥±; ⊤±; [_])
 import Relation.Nullary.Construct.Add.Infimum as I using (⊥₋; [_])
@@ -80,8 +80,8 @@ _≤⊤± : ∀ k → k ≤± ⊤±
 ≤±-dec : Decidable _≤_ → Decidable _≤±_
 ≤±-dec = Sup.≤⁺-dec ∘′ Inf.≤₋-dec
 
-≤±-total : Total _≤_ → Total _≤±_
-≤±-total = Sup.≤⁺-total ∘′ Inf.≤₋-total
+≤±-linear : Linear _≤_ → Linear _≤±_
+≤±-linear = Sup.≤⁺-linear ∘′ Inf.≤₋-linear
 
 ≤±-irrelevant : Irrelevant _≤_ → Irrelevant _≤±_
 ≤±-irrelevant = Sup.≤⁺-irrelevant ∘′ Inf.≤₋-irrelevant
@@ -138,11 +138,11 @@ module _ {e} {_≈_ : Rel A e} where
 ≤±-isDecPartialOrder-≡ : IsDecPartialOrder _≡_ _≤_ → IsDecPartialOrder _≡_ _≤±_
 ≤±-isDecPartialOrder-≡ = Sup.≤⁺-isDecPartialOrder-≡ ∘′ Inf.≤₋-isDecPartialOrder-≡
 
-≤±-isTotalOrder-≡ : IsTotalOrder _≡_ _≤_ → IsTotalOrder _≡_ _≤±_
-≤±-isTotalOrder-≡ = Sup.≤⁺-isTotalOrder-≡ ∘′ Inf.≤₋-isTotalOrder-≡
+≤±-isLinearOrder-≡ : IsLinearOrder _≡_ _≤_ → IsLinearOrder _≡_ _≤±_
+≤±-isLinearOrder-≡ = Sup.≤⁺-isLinearOrder-≡ ∘′ Inf.≤₋-isLinearOrder-≡
 
-≤±-isDecTotalOrder-≡ : IsDecTotalOrder _≡_ _≤_ → IsDecTotalOrder _≡_ _≤±_
-≤±-isDecTotalOrder-≡ = Sup.≤⁺-isDecTotalOrder-≡ ∘′ Inf.≤₋-isDecTotalOrder-≡
+≤±-isDecLinearOrder-≡ : IsDecLinearOrder _≡_ _≤_ → IsDecLinearOrder _≡_ _≤±_
+≤±-isDecLinearOrder-≡ = Sup.≤⁺-isDecLinearOrder-≡ ∘′ Inf.≤₋-isDecLinearOrder-≡
 
 ------------------------------------------------------------------------
 -- Structures + setoid equality
@@ -160,8 +160,8 @@ module _ {e} {_≈_ : Rel A e} where
   ≤±-isDecPartialOrder : IsDecPartialOrder _≈_ _≤_ → IsDecPartialOrder _≈±_ _≤±_
   ≤±-isDecPartialOrder = Sup.≤⁺-isDecPartialOrder ∘′ Inf.≤₋-isDecPartialOrder
 
-  ≤±-isTotalOrder : IsTotalOrder _≈_ _≤_ → IsTotalOrder _≈±_ _≤±_
-  ≤±-isTotalOrder = Sup.≤⁺-isTotalOrder ∘′ Inf.≤₋-isTotalOrder
+  ≤±-isLinearOrder : IsLinearOrder _≈_ _≤_ → IsLinearOrder _≈±_ _≤±_
+  ≤±-isLinearOrder = Sup.≤⁺-isLinearOrder ∘′ Inf.≤₋-isLinearOrder
 
-  ≤±-isDecTotalOrder : IsDecTotalOrder _≈_ _≤_ → IsDecTotalOrder _≈±_ _≤±_
-  ≤±-isDecTotalOrder = Sup.≤⁺-isDecTotalOrder ∘′ Inf.≤₋-isDecTotalOrder
+  ≤±-isDecLinearOrder : IsDecLinearOrder _≈_ _≤_ → IsDecLinearOrder _≈±_ _≤±_
+  ≤±-isDecLinearOrder = Sup.≤⁺-isDecLinearOrder ∘′ Inf.≤₋-isDecLinearOrder

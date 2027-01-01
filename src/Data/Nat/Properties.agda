@@ -225,8 +225,8 @@ m ≤? n = map′ (≤ᵇ⇒≤ m n) ≤⇒≤ᵇ (T? (m ≤ᵇ n))
 _≥?_ : Decidable _≥_
 _≥?_ = flip _≤?_
 
-≤-total : Total _≤_
-≤-total m n with m ≤? n
+≤-linear : Linear _≤_
+≤-linear m n with m ≤? n
 ... | true because m≤n = inj₁ (invert m≤n)
 ... | false because m≰n = inj₂ (≰⇒≥ (invert m≰n))
 
@@ -240,10 +240,10 @@ _≥?_ = flip _≤?_
   ; trans         = ≤-trans
   }
 
-≤-isTotalPreorder : IsTotalPreorder _≡_ _≤_
-≤-isTotalPreorder = record
+≤-isLinearPreorder : IsLinearPreorder _≡_ _≤_
+≤-isLinearPreorder = record
   { isPreorder = ≤-isPreorder
-  ; total      = ≤-total
+  ; linear      = ≤-linear
   }
 
 ≤-isPartialOrder : IsPartialOrder _≡_ _≤_
@@ -252,15 +252,15 @@ _≥?_ = flip _≤?_
   ; antisym    = ≤-antisym
   }
 
-≤-isTotalOrder : IsTotalOrder _≡_ _≤_
-≤-isTotalOrder = record
+≤-isLinearOrder : IsLinearOrder _≡_ _≤_
+≤-isLinearOrder = record
   { isPartialOrder = ≤-isPartialOrder
-  ; total          = ≤-total
+  ; linear          = ≤-linear
   }
 
-≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
-≤-isDecTotalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-isDecLinearOrder : IsDecLinearOrder _≡_ _≤_
+≤-isDecLinearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
@@ -273,9 +273,9 @@ _≥?_ = flip _≤?_
   { isPreorder = ≤-isPreorder
   }
 
-≤-totalPreorder : TotalPreorder 0ℓ 0ℓ 0ℓ
-≤-totalPreorder = record
-  { isTotalPreorder = ≤-isTotalPreorder
+≤-linearPreorder : LinearPreorder 0ℓ 0ℓ 0ℓ
+≤-linearPreorder = record
+  { isLinearPreorder = ≤-isLinearPreorder
   }
 
 ≤-poset : Poset 0ℓ 0ℓ 0ℓ
@@ -283,14 +283,14 @@ _≥?_ = flip _≤?_
   { isPartialOrder = ≤-isPartialOrder
   }
 
-≤-totalOrder : TotalOrder 0ℓ 0ℓ 0ℓ
-≤-totalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-linearOrder : LinearOrder 0ℓ 0ℓ 0ℓ
+≤-linearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   }
 
-≤-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
-≤-decTotalOrder = record
-  { isDecTotalOrder = ≤-isDecTotalOrder
+≤-decLinearOrder : DecLinearOrder 0ℓ 0ℓ 0ℓ
+≤-decLinearOrder = record
+  { isDecLinearOrder = ≤-isDecLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -441,8 +441,8 @@ _>?_ = flip _<?_
   ; <-resp-≈      = <-resp₂-≡
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
-<-isStrictTotalOrder = isStrictTotalOrderᶜ record
+<-isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_
+<-isStrictLinearOrder = isStrictLinearOrderᶜ record
   { isEquivalence = isEquivalence
   ; trans         = <-trans
   ; compare       = <-cmp
@@ -453,9 +453,9 @@ _>?_ = flip _<?_
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
-<-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ
-<-strictTotalOrder = record
-  { isStrictTotalOrder = <-isStrictTotalOrder
+<-strictLinearOrder : StrictLinearOrder 0ℓ 0ℓ 0ℓ
+<-strictLinearOrder = record
+  { isStrictLinearOrder = <-isStrictLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -1188,13 +1188,13 @@ m≥n⇒m⊓n≡n {zero}  {zero}  z≤n       = refl
 m≥n⇒m⊓n≡n {suc m} {zero}  z≤n       = refl
 m≥n⇒m⊓n≡n {suc m} {suc n} (s≤s m≤n) = cong suc (m≥n⇒m⊓n≡n m≤n)
 
-⊓-operator : MinOperator ≤-totalPreorder
+⊓-operator : MinOperator ≤-linearPreorder
 ⊓-operator = record
   { x≤y⇒x⊓y≈x = m≤n⇒m⊓n≡m
   ; x≥y⇒x⊓y≈y = m≥n⇒m⊓n≡n
   }
 
-⊔-operator : MaxOperator ≤-totalPreorder
+⊔-operator : MaxOperator ≤-linearPreorder
 ⊔-operator = record
   { x≤y⇒x⊔y≈y = m≤n⇒m⊔n≡n
   ; x≥y⇒x⊔y≈x = m≥n⇒m⊔n≡m
@@ -1905,7 +1905,7 @@ m≤n⇒∣m-n∣≡n∸m {n = _}     (s≤s m≤n) = m≤n⇒∣m-n∣≡n∸m 
 ∣m+n-m+o∣≡∣n-o∣ (suc m) n o = ∣m+n-m+o∣≡∣n-o∣ m n o
 
 m∸n≤∣m-n∣ : ∀ m n → m ∸ n ≤ ∣ m - n ∣
-m∸n≤∣m-n∣ m n with ≤-total m n
+m∸n≤∣m-n∣ m n with ≤-linear m n
 ... | inj₁ m≤n = subst (_≤ ∣ m - n ∣) (sym (m≤n⇒m∸n≡0 m≤n)) z≤n
 ... | inj₂ n≤m = subst (m ∸ n ≤_) (sym (m≤n⇒∣n-m∣≡n∸m n≤m)) ≤-refl
 
@@ -1915,7 +1915,7 @@ m∸n≤∣m-n∣ m n with ≤-total m n
 ∣m-n∣≤m⊔n (suc m) (suc n) = m≤n⇒m≤1+n (∣m-n∣≤m⊔n m n)
 
 ∣m-n∣≡m⊔n∸m⊓n : ∀ m n → ∣ m - n ∣ ≡ m ⊔ n ∸ m ⊓ n
-∣m-n∣≡m⊔n∸m⊓n m n with ≤-total m n
+∣m-n∣≡m⊔n∸m⊓n m n with ≤-linear m n
 ... | inj₁ m≤n = begin-equality
       ∣ m - n ∣     ≡⟨ m≤n⇒∣m-n∣≡n∸m m≤n ⟩
       n ∸ m         ≡⟨ cong₂ _∸_ (m≤n⇒m⊔n≡n m≤n) (m≤n⇒m⊓n≡m m≤n) ⟨
@@ -1942,7 +1942,7 @@ m∸n≤∣m-n∣ m n with ≤-total m n
 ∣-∣-comm (suc m) (suc n) = ∣-∣-comm m n
 
 ∣m-n∣≡[m∸n]∨[n∸m] : ∀ m n → (∣ m - n ∣ ≡ m ∸ n) ⊎ (∣ m - n ∣ ≡ n ∸ m)
-∣m-n∣≡[m∸n]∨[n∸m] m n with ≤-total m n
+∣m-n∣≡[m∸n]∨[n∸m] m n with ≤-linear m n
 ... | inj₂ n≤m = inj₁ $ m≤n⇒∣n-m∣≡n∸m n≤m
 ... | inj₁ m≤n = inj₂ $ begin-equality
   ∣ m - n ∣ ≡⟨ ∣-∣-comm m n ⟩
@@ -1950,7 +1950,7 @@ m∸n≤∣m-n∣ m n with ≤-total m n
   n ∸ m     ∎
 
 *-distribˡ-∣-∣ : _*_ DistributesOverˡ ∣_-_∣
-*-distribˡ-∣-∣ a = wlog ≤-total (comm⇒sym[distribˡ] ∣-∣-comm {_◦_ = _*_} a)
+*-distribˡ-∣-∣ a = wlog ≤-linear (comm⇒sym[distribˡ] ∣-∣-comm {_◦_ = _*_} a)
   $′ λ m n m≤n → begin-equality
     a * ∣ m - n ∣     ≡⟨ cong (a *_) (m≤n⇒∣m-n∣≡n∸m m≤n) ⟩
     a * (n ∸ m)       ≡⟨ *-distribˡ-∸ a n m ⟩

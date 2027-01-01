@@ -23,18 +23,18 @@ open import Function.Base using (_⟨_⟩_; const; id)
 open import Function.Bundles hiding (Inverse; LeftInverse; RightInverse)
 open import Induction.WellFounded using (Acc; WellFounded; acc)
 open import Level using (0ℓ; Level)
-open import Relation.Binary.Bundles using (DecSetoid; DecTotalOrder; Poset;
-  Preorder; Setoid; StrictPartialOrder; StrictTotalOrder; TotalOrder)
+open import Relation.Binary.Bundles using (DecSetoid; DecLinearOrder; Poset;
+  Preorder; Setoid; StrictPartialOrder; StrictLinearOrder; LinearOrder)
 open import Relation.Binary.Core using (_⇒_)
 open import Relation.Binary.Structures
-  using (IsPreorder; IsPartialOrder; IsTotalOrder; IsDecTotalOrder
-        ; IsStrictPartialOrder; IsStrictTotalOrder)
+  using (IsPreorder; IsPartialOrder; IsLinearOrder; IsDecLinearOrder
+        ; IsStrictPartialOrder; IsStrictLinearOrder)
 open import Relation.Binary.Bundles
-  using (Setoid; DecSetoid; Poset; Preorder; TotalOrder; DecTotalOrder
-        ; StrictPartialOrder; StrictTotalOrder)
+  using (Setoid; DecSetoid; Poset; Preorder; LinearOrder; DecLinearOrder
+        ; StrictPartialOrder; StrictLinearOrder)
 open import Relation.Binary.Definitions
   using (Decidable; DecidableEquality ; Reflexive; Transitive; Antisymmetric
-        ; Minimum; Maximum; Total; Irrelevant ; Irreflexive; Asymmetric; Trans
+        ; Minimum; Maximum; Linear; Irrelevant ; Irreflexive; Asymmetric; Trans
         ; Trichotomous; tri≈; tri<; tri>; _Respects₂_
         ; HalfLeftAdjoint; HalfRightAdjoint; Adjoint)
 open import Relation.Binary.PropositionalEquality.Core
@@ -106,9 +106,9 @@ open 𝔹 public using (≤-reflexive)
 ≤-maximum false = f≤t
 ≤-maximum true  = b≤b
 
-≤-total : Total _≤_
-≤-total false b = inj₁ (≤-minimum b)
-≤-total true  b = inj₂ (≤-maximum b)
+≤-linear : Linear _≤_
+≤-linear false b = inj₁ (≤-minimum b)
+≤-linear true  b = inj₂ (≤-maximum b)
 
 infix 4 _≤?_
 
@@ -137,15 +137,15 @@ true  ≤? true  = yes b≤b
   ; antisym    = ≤-antisym
   }
 
-≤-isTotalOrder : IsTotalOrder _≡_ _≤_
-≤-isTotalOrder = record
+≤-isLinearOrder : IsLinearOrder _≡_ _≤_
+≤-isLinearOrder = record
   { isPartialOrder = ≤-isPartialOrder
-  ; total          = ≤-total
+  ; linear          = ≤-linear
   }
 
-≤-isDecTotalOrder : IsDecTotalOrder _≡_ _≤_
-≤-isDecTotalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-isDecLinearOrder : IsDecLinearOrder _≡_ _≤_
+≤-isDecLinearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   ; _≈?_         = _≡?_
   ; _≤?_         = _≤?_
   }
@@ -162,14 +162,14 @@ true  ≤? true  = yes b≤b
   { isPreorder = ≤-isPreorder
   }
 
-≤-totalOrder : TotalOrder 0ℓ 0ℓ 0ℓ
-≤-totalOrder = record
-  { isTotalOrder = ≤-isTotalOrder
+≤-linearOrder : LinearOrder 0ℓ 0ℓ 0ℓ
+≤-linearOrder = record
+  { isLinearOrder = ≤-isLinearOrder
   }
 
-≤-decTotalOrder : DecTotalOrder 0ℓ 0ℓ 0ℓ
-≤-decTotalOrder = record
-  { isDecTotalOrder = ≤-isDecTotalOrder
+≤-decLinearOrder : DecLinearOrder 0ℓ 0ℓ 0ℓ
+≤-decLinearOrder = record
+  { isDecLinearOrder = ≤-isDecLinearOrder
   }
 
 ------------------------------------------------------------------------
@@ -227,8 +227,8 @@ true  <? _     = no  (λ())
   ; <-resp-≈      = <-resp₂-≡
   }
 
-<-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<_
-<-isStrictTotalOrder = record
+<-isStrictLinearOrder : IsStrictLinearOrder _≡_ _<_
+<-isStrictLinearOrder = record
   { isStrictPartialOrder = <-isStrictPartialOrder
   ; compare              = <-cmp
   }
@@ -240,9 +240,9 @@ true  <? _     = no  (λ())
   { isStrictPartialOrder = <-isStrictPartialOrder
   }
 
-<-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ
-<-strictTotalOrder = record
-  { isStrictTotalOrder = <-isStrictTotalOrder
+<-strictLinearOrder : StrictLinearOrder 0ℓ 0ℓ 0ℓ
+<-strictLinearOrder = record
+  { isStrictLinearOrder = <-isStrictLinearOrder
   }
 
 ------------------------------------------------------------------------

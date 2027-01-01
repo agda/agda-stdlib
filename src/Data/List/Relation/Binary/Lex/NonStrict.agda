@@ -23,11 +23,11 @@ open import Relation.Nullary using (yes; no)
 open import Relation.Binary.Core using (Rel; _⇒_)
 open import Relation.Binary.Bundles
 open import Relation.Binary.Structures
-  using (IsEquivalence; IsPartialOrder; IsStrictPartialOrder; IsTotalOrder
-        ; IsStrictTotalOrder; IsPreorder; IsDecTotalOrder)
+  using (IsEquivalence; IsPartialOrder; IsStrictPartialOrder; IsLinearOrder
+        ; IsStrictLinearOrder; IsPreorder; IsDecLinearOrder)
 open import Relation.Binary.Definitions
   using (Irreflexive; _Respects₂_; Antisymmetric; Asymmetric; Symmetric
-        ; Transitive; Decidable; Total; Trichotomous)
+        ; Transitive; Decidable; Linear; Trichotomous)
 import Relation.Binary.Construct.NonStrictToStrict as Conv
 
 import Data.List.Relation.Binary.Lex as Core
@@ -82,7 +82,7 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
     <-resp₂ eq resp = Core.respects₂ eq (Conv.<-resp-≈ _ _ eq resp)
 
     <-compare : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ →
-                Total _≼_ → Trichotomous _≋_ _<_
+                Linear _≼_ → Trichotomous _≋_ _<_
     <-compare sym _≈?_ antisym tot =
       Strict.<-compare sym (Conv.<-trichotomous _ _ sym _≈?_ antisym tot)
 
@@ -96,11 +96,11 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       Strict.<-isStrictPartialOrder
         (Conv.<-isStrictPartialOrder _ _ po)
 
-    <-isStrictTotalOrder : Decidable _≈_ → IsTotalOrder _≈_ _≼_ →
-                           IsStrictTotalOrder _≋_ _<_
-    <-isStrictTotalOrder dec tot =
-      Strict.<-isStrictTotalOrder
-        (Conv.<-isStrictTotalOrder₁ _ _ dec tot)
+    <-isStrictLinearOrder : Decidable _≈_ → IsLinearOrder _≈_ _≼_ →
+                           IsStrictLinearOrder _≋_ _<_
+    <-isStrictLinearOrder dec tot =
+      Strict.<-isStrictLinearOrder
+        (Conv.<-isStrictLinearOrder₁ _ _ dec tot)
 
 <-strictPartialOrder : ∀ {a ℓ₁ ℓ₂} → Poset a ℓ₁ ℓ₂ →
                        StrictPartialOrder _ _ _
@@ -108,11 +108,11 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
   { isStrictPartialOrder = <-isStrictPartialOrder isPartialOrder
   } where open Poset po
 
-<-strictTotalOrder : ∀ {a ℓ₁ ℓ₂} → DecTotalOrder a ℓ₁ ℓ₂ →
-                     StrictTotalOrder _ _ _
-<-strictTotalOrder dtot = record
-  { isStrictTotalOrder = <-isStrictTotalOrder _≈?_ isTotalOrder
-  } where open DecTotalOrder dtot
+<-strictLinearOrder : ∀ {a ℓ₁ ℓ₂} → DecLinearOrder a ℓ₁ ℓ₂ →
+                     StrictLinearOrder _ _ _
+<-strictLinearOrder dtot = record
+  { isStrictLinearOrder = <-isStrictLinearOrder _≈?_ isLinearOrder
+  } where open DecLinearOrder dtot
 
 ------------------------------------------------------------------------
 -- Non-strict lexicographic ordering.
@@ -153,10 +153,10 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
     ≤-decidable _≈?_ _≼?_ =
       Core.decidable (yes tt) _≈?_ (Conv.<-decidable _ _ _≈?_ _≼?_)
 
-    ≤-total : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ →
-              Total _≼_ → Total _≤_
-    ≤-total sym dec-≈ antisym tot =
-      Strict.≤-total sym (Conv.<-trichotomous _ _ sym dec-≈ antisym tot)
+    ≤-linear : Symmetric _≈_ → Decidable _≈_ → Antisymmetric _≈_ _≼_ →
+              Linear _≼_ → Linear _≤_
+    ≤-linear sym dec-≈ antisym tot =
+      Strict.≤-linear sym (Conv.<-trichotomous _ _ sym dec-≈ antisym tot)
 
     ≤-isPreorder : IsPartialOrder _≈_ _≼_ → IsPreorder _≋_ _≤_
     ≤-isPreorder po =
@@ -170,17 +170,17 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
       Strict.≤-isPartialOrder
         (Conv.<-isStrictPartialOrder _ _ po)
 
-    ≤-isTotalOrder : Decidable _≈_ → IsTotalOrder _≈_ _≼_ →
-                     IsTotalOrder _≋_ _≤_
-    ≤-isTotalOrder dec tot =
-      Strict.≤-isTotalOrder
-        (Conv.<-isStrictTotalOrder₁ _ _ dec tot)
+    ≤-isLinearOrder : Decidable _≈_ → IsLinearOrder _≈_ _≼_ →
+                     IsLinearOrder _≋_ _≤_
+    ≤-isLinearOrder dec tot =
+      Strict.≤-isLinearOrder
+        (Conv.<-isStrictLinearOrder₁ _ _ dec tot)
 
-    ≤-isDecTotalOrder : IsDecTotalOrder _≈_ _≼_ →
-                        IsDecTotalOrder _≋_ _≤_
-    ≤-isDecTotalOrder dtot =
-      Strict.≤-isDecTotalOrder
-        (Conv.<-isStrictTotalOrder₂ _ _ dtot)
+    ≤-isDecLinearOrder : IsDecLinearOrder _≈_ _≼_ →
+                        IsDecLinearOrder _≋_ _≤_
+    ≤-isDecLinearOrder dtot =
+      Strict.≤-isDecLinearOrder
+        (Conv.<-isStrictLinearOrder₂ _ _ dtot)
 
 ≤-preorder : ∀ {a ℓ₁ ℓ₂} → Poset a ℓ₁ ℓ₂ → Preorder _ _ _
 ≤-preorder po = record
@@ -192,8 +192,8 @@ module _ {a ℓ₁ ℓ₂} {A : Set a} where
   { isPartialOrder = ≤-isPartialOrder isPartialOrder
   } where open Poset po
 
-≤-decTotalOrder : ∀ {a ℓ₁ ℓ₂} → DecTotalOrder a ℓ₁ ℓ₂ →
-                  DecTotalOrder _ _ _
-≤-decTotalOrder dtot = record
-  { isDecTotalOrder = ≤-isDecTotalOrder isDecTotalOrder
-  } where open DecTotalOrder dtot
+≤-decLinearOrder : ∀ {a ℓ₁ ℓ₂} → DecLinearOrder a ℓ₁ ℓ₂ →
+                  DecLinearOrder _ _ _
+≤-decLinearOrder dtot = record
+  { isDecLinearOrder = ≤-isDecLinearOrder isDecLinearOrder
+  } where open DecLinearOrder dtot
