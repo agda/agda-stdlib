@@ -59,10 +59,10 @@ Symmetric _∼_ = Sym _∼_ _∼_
 Trans : REL A B ℓ₁ → REL B C ℓ₂ → REL A C ℓ₃ → Set _
 Trans P Q R = ∀ {x y z} → P x y → Q y z → R x z
 
-RightTrans : REL A B ℓ₁ → REL B B ℓ₂ → Set _
+RightTrans : REL A B ℓ₁ → Rel B ℓ₂ → Set _
 RightTrans R S = Trans R S R
 
-LeftTrans : REL A A ℓ₁ → REL A B ℓ₂ → Set _
+LeftTrans : Rel A ℓ₁ → REL A B ℓ₂ → Set _
 LeftTrans S R = Trans S R R
 
 -- A flipped variant of generalised transitivity.

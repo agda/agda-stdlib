@@ -19,9 +19,11 @@ open import Data.Nat.Base as ℕ using (ℕ)
 open import Data.Sum.Base using (_⊎_)
 open import Function.Base using (_on_)
 open import Level using (0ℓ)
+open import Relation.Binary.Construct.Closure.Reflexive
 open import Relation.Binary.Core using (Rel)
 open import Relation.Binary.PropositionalEquality.Core using (_≡_)
 open import Relation.Nullary.Negation.Core using (¬_)
+
 
 ------------------------------------------------------------------------
 -- Definition
@@ -36,20 +38,21 @@ data ℕᵇ : Set where
 
 infix 4 _<_ _>_ _≤_ _≥_ _≮_ _≯_ _≰_ _≱_
 
-data _<_ : Rel ℕᵇ 0ℓ  where
+data _<_ : Rel ℕᵇ 0ℓ
+_≤_ : Rel ℕᵇ 0ℓ
+_≤_ = ReflClosure _<_
+
+data _<_ where
   0<even    : ∀ {x} → zero < 2[1+ x ]
   0<odd     : ∀ {x} → zero < 1+[2 x ]
   even<even : ∀ {x y} → x < y → 2[1+ x ] < 2[1+ y ]
   even<odd  : ∀ {x y} → x < y → 2[1+ x ] < 1+[2 y ]
-  odd<even  : ∀ {x y} → x < y ⊎ x ≡ y → 1+[2 x ] < 2[1+ y ]
+  odd<even  : ∀ {x y} → x ≤ y → 1+[2 x ] < 2[1+ y ]
   odd<odd   : ∀ {x y} → x < y → 1+[2 x ] < 1+[2 y ]
   -- In these constructors "even" stands for nonzero even.
 
 _>_ : Rel ℕᵇ 0ℓ
 x > y = y < x
-
-_≤_ : Rel ℕᵇ 0ℓ
-x ≤ y = x < y ⊎ x ≡ y
 
 _≥_ : Rel ℕᵇ 0ℓ
 x ≥ y = y ≤ x
@@ -72,11 +75,11 @@ x ≱ y = ¬ (x ≥ y)
 double : ℕᵇ → ℕᵇ
 double zero     = zero
 double 2[1+ x ] = 2[1+ 1+[2 x ] ]
-double 1+[2 x ] = 2[1+ (double x) ]
+double 1+[2 x ] = 2[1+ double x ]
 
 suc : ℕᵇ → ℕᵇ
 suc zero     =  1+[2 zero ]
-suc 2[1+ x ] =  1+[2 (suc x) ]
+suc 2[1+ x ] =  1+[2 suc x ]
 suc 1+[2 x ] =  2[1+ x ]
 
 pred : ℕᵇ → ℕᵇ
@@ -94,9 +97,9 @@ _+_ : Op₂ ℕᵇ
 zero     + y        =  y
 x        + zero     =  x
 2[1+ x ] + 2[1+ y ] =  2[1+ suc (x + y) ]
-2[1+ x ] + 1+[2 y ] =  suc 2[1+ (x + y) ]
-1+[2 x ] + 2[1+ y ] =  suc 2[1+ (x + y) ]
-1+[2 x ] + 1+[2 y ] =  suc 1+[2 (x + y) ]
+2[1+ x ] + 1+[2 y ] =  suc 2[1+ x + y ]
+1+[2 x ] + 2[1+ y ] =  suc 2[1+ x + y ]
+1+[2 x ] + 1+[2 y ] =  suc 1+[2 x + y ]
 
 _*_ : Op₂ ℕᵇ
 zero     * _        =  zero

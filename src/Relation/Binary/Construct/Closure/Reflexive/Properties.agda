@@ -19,7 +19,8 @@ open import Relation.Binary.Structures
         ; IsDecStrictPartialOrder; IsDecPartialOrder; IsStrictTotalOrder
         ; IsTotalOrder; IsDecTotalOrder)
 open import Relation.Binary.Definitions
-  using (Symmetric; Transitive; Reflexive; Asymmetric; Antisymmetric
+  using (Reflexive; Symmetric; Transitive; LeftTrans; RightTrans
+        ; Asymmetric; Antisymmetric
         ; Trichotomous; Total; Decidable; DecidableEquality; tri<; tri≈; tri>
         ; _Respectsˡ_; _Respectsʳ_; _Respects_; _Respects₂_)
 open import Relation.Binary.Construct.Closure.Reflexive
@@ -58,7 +59,7 @@ module _ {_~_ : Rel A ℓ} where
   toSum [ x∼y ] = inj₂ x∼y
   toSum refl = inj₁ refl
 
-  ⊎⇔Refl : ∀ {a b} → (a ≡ b ⊎ a ~ b) ⇔ a ~ᵒ b
+  ⊎⇔Refl : ∀ {x y} → (x ≡ y ⊎ x ~ y) ⇔ x ~ᵒ y
   ⊎⇔Refl = mk⇔ fromSum toSum
 
   sym : Symmetric _~_ → Symmetric _~ᵒ_
@@ -66,10 +67,10 @@ module _ {_~_ : Rel A ℓ} where
   sym ~-sym refl    = refl
 
   trans : Transitive _~_ → Transitive _~ᵒ_
-  trans ~-trans [ x∼y ] [ x∼y₁ ] = [ ~-trans x∼y x∼y₁ ]
-  trans ~-trans [ x∼y ] refl     = [ x∼y ]
-  trans ~-trans refl    [ x∼y ]  = [ x∼y ]
-  trans ~-trans refl    refl     = refl
+  trans ~-trans [ x∼y ] [ y∼z ] = [ ~-trans x∼y y∼z ]
+  trans ~-trans [ x∼y ] refl    = [ x∼y ]
+  trans ~-trans refl    [ x∼y ] = [ x∼y ]
+  trans ~-trans refl    refl    = refl
 
   antisym : (_≈_ : Rel A p) → Reflexive _≈_ →
             Asymmetric _~_ → Antisymmetric _≈_ _~ᵒ_
