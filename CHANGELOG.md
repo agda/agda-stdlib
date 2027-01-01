@@ -399,6 +399,10 @@ Deprecated names
 New modules
 -----------
 
+* [Issue #1373](https://github.com/agda/agda-stdlib/issues/1373)
+  `Axiom.MarkovsPrinciple` together with its unsafe implementation in
+  `Axiom.MarkovsPrinciple.Unsafe`.
+
 * `Algebra.Apartness.Consequences`, relationships between definitions, given
   properties of a given apartness relation, notably `Cotransitive _#_`.
 
