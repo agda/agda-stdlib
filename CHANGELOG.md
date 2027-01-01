@@ -399,11 +399,15 @@ Deprecated names
 New modules
 -----------
 
+* `Algebra.Construct.Quotient.Group` for the definition of quotient groups.
+
 * `Algebra.Apartness.Consequences`, relationships between definitions, given
   properties of a given apartness relation, notably `Cotransitive _#_`.
 
 * `Algebra.Apartness.Definitions`, properties of algebraic operations wrt
   a given apartness relation `_#_`.
+
+* `Algebra.NormalSubgroup` for the definition of normal subgroups.
 
 * `Algebra.Apartness.Properties.HeytingField`, refactoring the existing
   `Algebra.Apartness.Properties.HeytingCommutativeRing`.
